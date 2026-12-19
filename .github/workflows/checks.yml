@@ -31,12 +31,12 @@ jobs:
           fetch-depth: 0
       - name: Path gates
         id: gates
-        uses: more-than-code/product-kit/actions/path-gates@e7ed037f7566982c651ef6d0123c728bd16b064f # actions/path-gates/v0.1.0
+        uses: more-than-code/product-kit/actions/path-gates@d9013bbb7b70493c6df2044a45d0e56e95492c93 # actions/path-gates/v0.1.1
         with:
           check: site
       # Fails when a tracked file belongs to no group in the map, or a glob matches no tracked file.
       - name: Path map coverage
-        uses: more-than-code/product-kit/actions/path-gates@e7ed037f7566982c651ef6d0123c728bd16b064f # actions/path-gates/v0.1.0
+        uses: more-than-code/product-kit/actions/path-gates@d9013bbb7b70493c6df2044a45d0e56e95492c93 # actions/path-gates/v0.1.1
         with:
           coverage: 'true'
       # The shared self-hosted runner has no Node on PATH, and pnpm's installer needs it.

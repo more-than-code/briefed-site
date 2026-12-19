@@ -15,7 +15,7 @@ and `pnpm parity <path-to-app>` when `src/app.css` or `static/brand/` change. CI
 (`.github/workflows/checks.yml`, job `site`) runs check, test and build on PRs into `dev` and `main`;
 `parity` stays local, as it needs the app's checkout.
 
-Path gates: Product Kit's `actions/path-gates` (pinned by SHA, v0.1.0; its CHANGELOG has the map
+Path gates: Product Kit's `actions/path-gates` (pinned by SHA, v0.1.1; its CHANGELOG has the map
 format) reads the path map `.github/path-gates.json` from the PR's base and decides, from the PR's
 changed files, whether job `site` runs check, test and build; the job always runs and reports. A check is skipped only when every
 changed file is in a group that may skip it, and a file in no group runs everything. Group `docs`
