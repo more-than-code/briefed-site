@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="color-scheme" content="light dark" />
+		<!-- Other sites see only this site's origin as the referrer. -->
+		<meta name="referrer" content="strict-origin" />
+		<link rel="icon" href="%sveltekit.assets%/brand/favicon.svg" type="image/svg+xml" />
+		<link rel="icon" href="%sveltekit.assets%/brand/favicon-32.png" sizes="32x32" type="image/png" />
+		<link rel="icon" href="%sveltekit.assets%/brand/favicon-16.png" sizes="16x16" type="image/png" />
+		<link rel="apple-touch-icon" href="%sveltekit.assets%/brand/apple-touch-icon.png" />
+		<script>
+			/* Runs before first paint so an explicit choice never flashes the other
+			   theme. Deliberately inline and dependency-free — anything deferred is
+			   already too late. Storage can throw in a locked-down browser, and a
+			   missing preference simply means "follow the system". */
+			try {
+				var stored = localStorage.getItem('briefed:theme');
+				if (stored === 'light' || stored === 'dark') {
+					document.documentElement.dataset.theme = stored;
+				}
+			} catch (e) {}
+		</script>
+		<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+		<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1b1c21" />
+		%sveltekit.head%
+	</head>
+	<body data-sveltekit-preload-data="hover">
+		<div style="display: contents">%sveltekit.body%</div>
+	</body>
+</html>

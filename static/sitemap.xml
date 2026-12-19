@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Only the pages meant for search (umbrella docs/marketing/seo-indexing.md, F2).
+     Add a page here when a new public page ships. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://briefed.cv/</loc></url>
+  <url><loc>https://briefed.cv/privacy</loc></url>
+  <url><loc>https://briefed.cv/terms</loc></url>
+</urlset>
