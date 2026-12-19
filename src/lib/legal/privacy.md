@@ -1,4 +1,4 @@
-_Last updated: 1 December 2026_
+_Last updated: 19 December 2026_
 
 Briefed ([briefed.cv](https://briefed.cv)) helps you prepare for job applications: your career profile, CVs, applications, interview notes and conversations with an AI assistant. Briefed is run by an individual based in New Zealand, who is responsible for your personal information under the New Zealand Privacy Act 2020. This policy explains what we collect, why, and who processes it. Questions go to [support@briefed.cv](mailto:support@briefed.cv).
 
@@ -8,7 +8,7 @@ Briefed ([briefed.cv](https://briefed.cv)) helps you prepare for job application
 - **What you put into Briefed.** Your career profile, CVs and CV drafts, job postings and applications, interview notes and chat conversations, including anything you upload or paste. If you add **where you can work** to your career profile (your work rights or visa for each country, where you're based and where you'd relocate), we keep that too.
 - **Apps you connect.** If you connect an app, such as an AI assistant, to Briefed, we keep a record of the connection: the app's name and web address, the permissions you gave it, when you connected it, when it last used them and, if you revoke it, when. We also keep an activity log of each request the app makes: which app, what kind of request, how many records it involved, when, and whether it worked. The log never contains what the app read, wrote or searched for. A note an app saves in your Library keeps the app's name, so you can see who wrote it.
 - **AI usage and resets.** How much of your plan's AI allowance you've used, and a record of each reset: when you used it and whether it came with your plan or was sent by Briefed. When Briefed sends you resets, we also record who sent them and a short internal note on why. That note isn't shown in the app, but it's included if you ask us for a copy of your data.
-- **Technical data.** A session cookie that keeps you signed in, and the request logs our hosting provider keeps to run and secure the service (such as IP address, browser and time of request). For each device you're signed in on, we keep the IP address and browser it signed in from and when it was last used, so Settings can list your devices and you can sign any of them out. That record is deleted when you sign out, sign that device out or reset your password, and soon after a device goes unused for 30 days.
+- **Technical data.** A session cookie that keeps you signed in, and the request logs our hosting providers keep to run and secure the service (such as IP address, browser and time of request). For each device you're signed in on, we keep the IP address and browser it signed in from and when it was last used, so Settings can list your devices and you can sign any of them out. That record is deleted when you sign out, sign that device out or reset your password, and soon after a device goes unused for 30 days.
 - **Usage statistics.** Vercel Web Analytics counts page visits: the kind of page (never its address, so no survey link, chat or file name), the referring site, and your country, browser, operating system and device type. It uses no cookies and stores nothing in your browser, and it cannot tell who you are or follow you to other sites.
 
 We do not use advertising or third-party tracking cookies, and we do not sell your data.
@@ -110,6 +110,7 @@ Settings → Connected apps lists each app you've connected, its permissions, wh
 ## Who processes your data
 
 - **Vercel** hosts the web app and API, and counts page visits (see Usage statistics).
+- **Cloudflare** runs the briefed.cv domain and the network in front of it, hosts the public pages (the landing page, this policy and the terms), and forwards email sent to support@briefed.cv.
 - **Supabase** hosts the database and file storage where your account, content and uploaded files are kept.
 - **Google** provides Google sign-in, if you choose it.
 - **Resend** sends account emails, such as email verification.
