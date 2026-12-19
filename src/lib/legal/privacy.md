@@ -1,0 +1,142 @@
+_Last updated: 1 December 2026_
+
+Briefed ([briefed.cv](https://briefed.cv)) helps you prepare for job applications: your career profile, CVs, applications, interview notes and conversations with an AI assistant. Briefed is run by an individual based in New Zealand, who is responsible for your personal information under the New Zealand Privacy Act 2020. This policy explains what we collect, why, and who processes it. Questions go to [support@briefed.cv](mailto:support@briefed.cv).
+
+## What we collect
+
+- **Account details.** Your name, email address and, if you sign up with email, a password stored only as a salted hash. If you continue with Google, we receive your Google account's name, email address and account identifier. We do not get your Google password or access to your other Google data. Google also issues sign-in tokens, which we store encrypted and never use. When you create an account we also record the time you confirmed you are 16 or older. That is a timestamp, not your date of birth, which we never ask for.
+- **What you put into Briefed.** Your career profile, CVs and CV drafts, job postings and applications, interview notes and chat conversations, including anything you upload or paste. If you add **where you can work** to your career profile (your work rights or visa for each country, where you're based and where you'd relocate), we keep that too.
+- **Apps you connect.** If you connect an app, such as an AI assistant, to Briefed, we keep a record of the connection: the app's name and web address, the permissions you gave it, when you connected it, when it last used them and, if you revoke it, when. We also keep an activity log of each request the app makes: which app, what kind of request, how many records it involved, when, and whether it worked. The log never contains what the app read, wrote or searched for. A note an app saves in your Library keeps the app's name, so you can see who wrote it.
+- **AI usage and resets.** How much of your plan's AI allowance you've used, and a record of each reset: when you used it and whether it came with your plan or was sent by Briefed. When Briefed sends you resets, we also record who sent them and a short internal note on why. That note isn't shown in the app, but it's included if you ask us for a copy of your data.
+- **Technical data.** A session cookie that keeps you signed in, and the request logs our hosting provider keeps to run and secure the service (such as IP address, browser and time of request). For each device you're signed in on, we keep the IP address and browser it signed in from and when it was last used, so Settings can list your devices and you can sign any of them out. That record is deleted when you sign out, sign that device out or reset your password, and soon after a device goes unused for 30 days.
+- **Usage statistics.** Vercel Web Analytics counts page visits: the kind of page (never its address, so no survey link, chat or file name), the referring site, and your country, browser, operating system and device type. It uses no cookies and stores nothing in your browser, and it cannot tell who you are or follow you to other sites.
+
+We do not use advertising or third-party tracking cookies, and we do not sell your data.
+
+## How we use it
+
+- To run your account: sign-in, email verification and Google sign-in.
+- To provide the features you use, such as drafting CVs, tracking applications and answering you in chat.
+- To keep the service secure and fix problems.
+
+Where data protection laws such as the GDPR apply, we rely on performing our contract with you to provide the service, and on our legitimate interest in keeping it secure.
+
+## AI processing
+
+When you chat with the assistant or ask it to draft or extract something, the relevant content from your account (for example your profile, a CV or a job posting) is sent to our AI model provider, Anthropic, whose Claude models generate the reply. It is used to answer that request, not to build a profile of you for anyone else.
+
+Your contact details are kept out of what we send. Your full name, email address, phone number, CV link and LinkedIn link, as saved in your career profile, are replaced with placeholders (such as `{{MY_EMAIL}}`) in everything Briefed sends to the AI provider. That includes anything you type or paste that matches them. The real details are filled in only when you view the rendered version of your own CV or print it, and that filled-in copy is never stored. Photos or screenshots you attach are sent as images, so contact details shown in them can't be replaced. Other information in your CVs and profile, such as employers and job titles, is sent as written, because the assistant needs it to do its work.
+
+Where you can work is never sent to our AI model provider. Briefed compares it with a job ad's requirements itself, only to show you a private "Check before applying" note. The note isn't stored, and nothing from it is shared or counted for other users.
+
+If you run a survey and ask Briefed to summarise its results, the answers to that survey are sent to the AI model provider to draft the summary. Respondents' names and email addresses are not. The draft is shown only to you, and nothing is shared until you publish it.
+
+Using Briefed through a connected app doesn't involve our AI model provider: Briefed sends what the app reads straight to the app, and saves what the app writes as the app sent it. What the app does with what it reads is covered under Apps you connect.
+
+## Voice input
+
+The microphone button in chat is optional. When you use it, your browser turns your speech into text, either on your device or through its maker's speech service (Apple on iPhone, iPad and in Safari, Google in Chrome elsewhere, Microsoft in Edge), under that company's privacy terms. Briefed never receives the audio, only the text. The text goes into the message box for you to check, and once you send it, it is treated like anything you type.
+
+## Surveys
+
+If you answer a survey through a Briefed survey link, you don't need an account. The answer page sets one cookie, `guest_id`, used only on survey links (`/s`), so this browser can come back to see and change its own answer; we store only a hash of it. Your name and email are optional. The person who made the survey sees your answers and can delete them, and deleting the survey deletes them too.
+
+The survey's owner may choose to share results with the people who answered:
+
+- While the survey is open, only the number of responses is shown.
+- Once it is closed, you see totals for each choice question and a summary written by Briefed that the owner has checked and approved. The summary never quotes free-text answers or describes one person.
+- Nothing is shared before 5 responses to a question.
+
+If you're signed in, your answer is anonymous unless you untick "Answer anonymously": your account's name and email are then filled in for you to check and change before you submit. Being signed in never adds them on its own.
+
+If you're signed in, you can choose to keep your answer with your Briefed account, so its results appear under Surveys. You can undo that at any time, and your answer stays with the survey as it was. The survey's owner never sees which account, if any, an answer is kept with. If you delete your account, that link is removed, but your answer stays with the survey, as answers given without an account do; to have it removed, ask the survey's owner or contact us. Deleting the survey deletes its results, its summary and every link to it.
+
+If you make a survey, you choose who sees that it's yours:
+
+- You can show your name and photo on the survey, to anyone with its link.
+- You can list an open survey in Public surveys. Signed-in Briefed users then see its title, intro and questions, and your name and photo only if you chose to show them.
+- You can also let people who open your public or named surveys read your career profile (Settings → Sharing). Your contact details and where you can work are never shown.
+- Answering a public survey is the same as answering by link: the person who made it never learns who browsed the list.
+
+## Sharing
+
+Some features let you share something with other Briefed users. Each one is off until you choose it, you choose each one separately, and you can stop at any time in Settings → Sharing.
+
+### Job ads
+
+You choose how the job ads you save are shared, in Settings → Sharing: ask each time (the default), always allow, or don't allow. Choosing always allow also shares the job ads you saved before. When you share a job ad, the ad itself becomes visible to other signed-in Briefed users, in their Job postings list and when they save the same job. That means its title, company, location, advertised pay, the link to it, the dates it was posted, and its original text as published. Anything printed in the ad itself, such as a recruiter's name, email address or phone number, is part of that text, so other signed-in users can see it too. It is already public in the ad.
+
+We never share who saved an ad, and we don't show how many people saved it unless at least 10 people who share it have saved it, so no one can be picked out. Your applications, their status, your CVs, your notes and your remarks are never shared. If your own name or contact details appear in what you pasted, they are removed before anything is shared.
+
+If someone else has already shared the same job, saving it links you to that shared ad. Your own status, notes and changes stay private to you. If you choose don't allow, or delete your account, an ad that only you shared is no longer shown to anyone else; an ad that other people have also shared stays visible through them. Your own links to shared ads stay yours. You can stop sharing any one ad with the switch on its page. An ad only you shared is then no longer shown to anyone else. If you need a shared ad removed for another reason, contact us. Shared ads are visible only to signed-in Briefed users; they are not published on the open web.
+
+### Marks on job ads
+
+You can mark what happened with a job ad by picking a reason, such as "No reply" or "Asked for payment or ID". There's no free text.
+
+Marks about your application (how it ended) are shared only if you choose, in Settings → Sharing → What happened with my applications: ask each time (the default), always allow, or don't allow. Always allow shares the marks you make from then on, not earlier ones. Marks about the ad itself are shared when you share that ad, or when you share all the job ads you save.
+
+Other signed-in Briefed users see only a count for each reason, on that job ad, and only once enough people have chosen it: 10 for a reason about how applications ended, 3 for a reason about the ad. We never show who marked an ad, when, or anything about your application. Counts are what users reported, not Briefed's judgement of an employer.
+
+If you choose don't allow, or delete your account, your shared marks stop counting straight away. Your own marks stay visible to you, and you can change or remove any of them at any time.
+
+## Apps you connect
+
+You can connect an app, such as an AI assistant you already use, to your Briefed account. Nothing is connected unless you do it. The app asks on a Briefed page, which shows the app's name, where it will send you back to, and that Briefed hasn't verified the app. You tick each permission you agree to, and you can give fewer than it asks for or say no.
+
+What an app can do depends on the permissions you give it:
+
+- **Read your job postings, career profile and Library:** your saved job postings with their ad text, your career profile pages, and the folders and notes in your Library, including the text of PDFs you added. It can also search across them.
+- **Save notes to your Library:** create folders and Markdown notes, and change or add to the notes that same app wrote. Each note it saves shows "Written by" and the app's name, and counts toward your Library's 50 MB limit. It can't rename or delete anything, and it can't change your own notes, notes another app wrote, or files you added. Its notes stay in your Library if you revoke the app, and you can edit or delete them like any other note.
+- **Track your applications:** see your job applications (the job, status, dates, where you applied, your notes, and the name of the CV and cover letter each went out with), record a new application for one of your saved job postings, add a dated status step to one, and change where you applied, your notes, and which CV and cover letter it went out with. It can't delete an application, edit or delete a step, mark how an application ended, or read the text of your CVs and cover letters.
+- **Read your CVs and cover letters:** the CVs and cover letters you saved, with the job each was written for, your CV templates, and Briefed's CV writing guide. Your name and contact details in them appear as placeholders. Other people's details you wrote into them, such as a referee's, are sent as written. It can't read drafts or change anything.
+- **Save CVs and cover letters:** save a new CV or cover letter for one of your saved job postings, with your contact details kept as placeholders. It can't change, replace or delete a CV or cover letter you already have, attach one to an application, or read the text of your others.
+- **Revise CVs and cover letters:** edit the text and title of a CV or cover letter you saved, with your contact details kept as placeholders, and read the text it replaces. Ones sent with an application you've marked Submitted or later stay locked. It can't save over changes you made after it read the document, attach one to an application, or delete anything.
+- **Save job postings:** save a job ad as a new job posting, with its details. It can't change, share for you, or delete postings you already have.
+- **Save and edit CV templates:** save a new CV template, and change the text of one you have, with your contact details kept as placeholders. It can only save a template Briefed can read, it can't save over changes you made after it read the template, and it can't rename or delete a template. CVs you already saved don't change.
+
+An app can't change anything in your account unless you give it a permission that says so.
+
+Apps can't read your drafts or chat conversations with Briefed, or your applications, CVs and cover letters unless you allow it. Some other things are never shared with an app, whatever permissions it has:
+
+- **Your contact details.** Your full name, email address, phone number, CV link and LinkedIn link appear as placeholders (such as `{{MY_EMAIL}}`), the same way they are kept from our AI model provider.
+- **Where you can work.** Your work rights, where you're based and where you'd relocate, as saved in your career profile, are not sent to apps. Anything you have written into a profile page or a Library note yourself is sent as written.
+- **A recruiter's contact details.** The recruiter email and phone number saved with a job posting are left out, including where the ad text repeats them.
+
+When you connect an app, you choose to send it what it reads. The app, and any AI provider it uses, handles that information under its own terms and privacy policy, not ours. They are not our processors, and we don't control what they keep or how they use it. Check an app's terms before you connect it.
+
+Settings → Connected apps lists each app you've connected, its permissions, when it was last used and its recent activity. Revoke an app there and it loses access at once. Otherwise an app keeps its access until you revoke it or your account is deleted.
+
+## Who processes your data
+
+- **Vercel** hosts the web app and API, and counts page visits (see Usage statistics).
+- **Supabase** hosts the database and file storage where your account, content and uploaded files are kept.
+- **Google** provides Google sign-in, if you choose it.
+- **Resend** sends account emails, such as email verification.
+- **Anthropic** runs the Claude models that generate assistant replies, as described above.
+
+Each provider processes data only to provide its service to Briefed. Your data may be stored and processed outside your country, including in Australia and the United States, and AI requests may be processed in any region. We use providers that apply recognised safeguards for international transfers. Apps you connect to Briefed are not on this list: you choose them, and they handle what they read under their own terms (see Apps you connect).
+
+## How long we keep it
+
+We keep your data for as long as your account exists. When you delete content, it is removed from Briefed. To delete your account and everything in it, email us from the address on the account and we will do so within 30 days. Deleted data can remain in database backups and hosting logs for up to 30 more days before it is overwritten.
+
+If you connect an app, we keep the record of that connection until 180 days after you revoke it, or until your account is deleted. We delete app activity log entries after 180 days.
+
+## Your choices and rights
+
+You can view and edit your content in Briefed at any time. You can ask us for a copy of your data, to correct it, or to delete it by emailing [support@briefed.cv](mailto:support@briefed.cv). Depending on where you live, you may have further rights under local data protection law, including the right to complain to your data protection authority. In New Zealand, that is the Office of the Privacy Commissioner.
+
+## Security
+
+Connections are encrypted, passwords are hashed, and each account can only see its own data. No system is perfectly secure, so please use a strong password.
+
+## Children
+
+Briefed is not intended for anyone under 16.
+
+## Changes
+
+If we change this policy in a meaningful way, we will update the date above and, where appropriate, tell you in the app or by email.
+
+See also our [Terms of Service](/terms).
