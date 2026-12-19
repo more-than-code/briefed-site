@@ -1,0 +1,3 @@
+# esbuild's postinstall resolves its platform binary; vite depends on it.
+allowBuilds:
+  esbuild: true
