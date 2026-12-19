@@ -3,9 +3,9 @@ name: Checks
 # The site's gates (AGENTS.md): type check, tests and build, on every PR into dev or main and on
 # main itself. Deploys nothing: Cloudflare Pages builds main. No secrets.
 #
-# Path gates (.github/path-gates.json, AGENTS.md): job site always runs and reports under its
-# name, and its first step decides from the PR's changed files which checks run. A push to main or
-# a manual run runs everything.
+# Path gates (.github/path-gates.json, AGENTS.md; Product Kit actions/path-gates): job site always
+# runs and reports under its name, and its first step decides from the PR's changed files whether
+# its checks run. The map is read from the PR's base. A push to main or a manual run runs everything.
 
 on:
   pull_request:
@@ -29,36 +29,39 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      # The shared self-hosted runner has no Node on PATH, and pnpm's installer needs it.
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
       - name: Path gates
         id: gates
-        env:
-          BASE: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || '' }}
-        run: node .github/path-gates.mjs "$BASE"
-      # Fails when a tracked file belongs to no group in the map.
-      - name: Path map tests
-        run: node --test .github/path-gates.test.mjs
+        uses: more-than-code/product-kit/actions/path-gates@e7ed037f7566982c651ef6d0123c728bd16b064f # actions/path-gates/v0.1.0
+        with:
+          check: site
+      # Fails when a tracked file belongs to no group in the map, or a glob matches no tracked file.
+      - name: Path map coverage
+        uses: more-than-code/product-kit/actions/path-gates@e7ed037f7566982c651ef6d0123c728bd16b064f # actions/path-gates/v0.1.0
+        with:
+          coverage: 'true'
+      # The shared self-hosted runner has no Node on PATH, and pnpm's installer needs it.
+      - uses: actions/setup-node@v4
+        if: steps.gates.outputs.run == 'true'
+        with:
+          node-version: 24
       - uses: pnpm/action-setup@v4
-        if: steps.gates.outputs.check == 'run' || steps.gates.outputs.test == 'run' || steps.gates.outputs.build == 'run'
+        if: steps.gates.outputs.run == 'true'
         with:
           version: 12.5.1
       - uses: actions/setup-node@v4
-        if: steps.gates.outputs.check == 'run' || steps.gates.outputs.test == 'run' || steps.gates.outputs.build == 'run'
+        if: steps.gates.outputs.run == 'true'
         with:
           node-version: 24
           cache: pnpm
       - name: Install
-        if: steps.gates.outputs.check == 'run' || steps.gates.outputs.test == 'run' || steps.gates.outputs.build == 'run'
+        if: steps.gates.outputs.run == 'true'
         run: pnpm install --frozen-lockfile
       - name: check
-        if: steps.gates.outputs.check == 'run'
+        if: steps.gates.outputs.run == 'true'
         run: pnpm check
       - name: test
-        if: steps.gates.outputs.test == 'run'
+        if: steps.gates.outputs.run == 'true'
         run: pnpm test
       - name: build
-        if: steps.gates.outputs.build == 'run'
+        if: steps.gates.outputs.run == 'true'
         run: pnpm build

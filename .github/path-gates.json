@@ -1,10 +1,16 @@
 {
-  "checks": ["check", "test", "build"],
   "groups": [
     {
       "name": "docs",
-      "paths": ["docs/**", "README.md", "AGENTS.md", "CLAUDE.md"],
-      "skip": ["check", "test", "build"]
+      "paths": [
+        "docs/**",
+        "README.md",
+        "AGENTS.md",
+        "CLAUDE.md"
+      ],
+      "skip": [
+        "site"
+      ]
     },
     {
       "name": "site",
@@ -22,7 +28,14 @@
     },
     {
       "name": "ci",
-      "paths": [".github/**", ".gitignore", ".npmrc", "package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml"],
+      "paths": [
+        ".github/**",
+        ".gitignore",
+        ".npmrc",
+        "package.json",
+        "pnpm-lock.yaml",
+        "pnpm-workspace.yaml"
+      ],
       "skip": []
     }
   ]
