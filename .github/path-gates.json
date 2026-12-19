@@ -1,0 +1,29 @@
+{
+  "checks": ["check", "test", "build"],
+  "groups": [
+    {
+      "name": "docs",
+      "paths": ["docs/**", "README.md", "AGENTS.md", "CLAUDE.md"],
+      "skip": ["check", "test", "build"]
+    },
+    {
+      "name": "site",
+      "paths": [
+        "src/**",
+        "static/**",
+        "functions/**",
+        "scripts/**",
+        "svelte.config.js",
+        "vite.config.ts",
+        "vitest.config.ts",
+        "tsconfig.json"
+      ],
+      "skip": []
+    },
+    {
+      "name": "ci",
+      "paths": [".github/**", ".gitignore", ".npmrc", "package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml"],
+      "skip": []
+    }
+  ]
+}

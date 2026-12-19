@@ -11,7 +11,17 @@ merges `dev` into `main`, which deploys.
 ## Gates
 
 `pnpm check`, `pnpm test`, `pnpm build` (fails on a link to a path this site does not serve),
-and `pnpm parity <path-to-app>` when `src/app.css` or `static/brand/` change.
+and `pnpm parity <path-to-app>` when `src/app.css` or `static/brand/` change. CI
+(`.github/workflows/checks.yml`, job `site`) runs check, test and build on PRs into `dev` and `main`;
+`parity` stays local, as it needs the app's checkout.
+
+Path gates: the path map `.github/path-gates.json` picks, from a PR's changed files, which of
+check, test and build run; job `site` always runs and reports. A check is skipped only when every
+changed file is in a group that may skip it, and a file in no group runs everything. Group `docs`
+(`docs/**`, `README.md`, `AGENTS.md`, `CLAUDE.md`) skips all three; site code (`src/**`, including
+`src/lib/legal/*.md`, `static/**`, `functions/**`, `scripts/**`, the configs) and `ci` (`.github/**`,
+the pnpm manifests, `.npmrc`, `.gitignore`) skip nothing. A new top-level file or folder needs a
+group: `node --test .github/path-gates.test.mjs` fails when a tracked file is in none.
 
 ## Rules
 
