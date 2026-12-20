@@ -11,7 +11,19 @@ merges `dev` into `main`, which deploys.
 ## Gates
 
 `pnpm check`, `pnpm test`, `pnpm build` (fails on a link to a path this site does not serve),
-and `pnpm parity <path-to-app>` when `src/app.css` or `static/brand/` change.
+and `pnpm parity <path-to-app>` when `src/app.css` or `static/brand/` change. CI
+(`.github/workflows/checks.yml`, job `site`) runs check, test and build on PRs into `dev` and `main`;
+`parity` stays local, as it needs the app's checkout.
+
+Path gates: Product Kit's `actions/path-gates` (pinned by SHA, v0.1.1; its CHANGELOG has the map
+format) reads the path map `.github/path-gates.json` from the PR's base and decides, from the PR's
+changed files, whether job `site` runs check, test and build; the job always runs and reports. A check is skipped only when every
+changed file is in a group that may skip it, and a file in no group runs everything. Group `docs`
+(`docs/**`, `README.md`, `AGENTS.md`, `CLAUDE.md`) skips `site`; site code (`src/**`, including
+`src/lib/legal/*.md`, `static/**`, `functions/**`, `scripts/**`, the configs) and `ci` (`.github/**`,
+the pnpm manifests, `.npmrc`, `.gitignore`) skip nothing. A new top-level file or folder needs a
+group: the job's "Path map coverage" step (the action with `coverage: 'true'`) fails when a tracked
+file is in none or a glob matches nothing.
 
 ## Rules
 
@@ -20,3 +32,5 @@ and `pnpm parity <path-to-app>` when `src/app.css` or `static/brand/` change.
 - `src/app.css` and `static/brand/` stay byte-identical with the app's; change them there first.
 - UI primitives come from Product Kit (`@more-than-code/product-kit-web/<name>`), frozen here.
 - Use pnpm 12.5.1 (`packageManager`); keep svelte on 5.57.x as the app does.
+- This repo is public, so CI runs on GitHub-hosted runners (`runs-on: ubuntu-latest`), never the
+  more-than-code shared self-hosted runner, where a fork PR could run code (Joe, 2026-12-20).
