@@ -23,7 +23,9 @@ concurrency:
 
 jobs:
   site:
-    runs-on: [self-hosted, linux, x64, shared-ci]
+    # A public repo runs on GitHub-hosted runners, never the shared self-hosted one (a fork PR
+    # could run code there).
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -39,7 +41,7 @@ jobs:
         uses: more-than-code/product-kit/actions/path-gates@d9013bbb7b70493c6df2044a45d0e56e95492c93 # actions/path-gates/v0.1.1
         with:
           coverage: 'true'
-      # The shared self-hosted runner has no Node on PATH, and pnpm's installer needs it.
+      # Node 24 for pnpm's installer and the build.
       - uses: actions/setup-node@v4
         if: steps.gates.outputs.run == 'true'
         with:

@@ -32,3 +32,5 @@ file is in none or a glob matches nothing.
 - `src/app.css` and `static/brand/` stay byte-identical with the app's; change them there first.
 - UI primitives come from Product Kit (`@more-than-code/product-kit-web/<name>`), frozen here.
 - Use pnpm 12.5.1 (`packageManager`); keep svelte on 5.57.x as the app does.
+- This repo is public, so CI runs on GitHub-hosted runners (`runs-on: ubuntu-latest`), never the
+  more-than-code shared self-hosted runner, where a fork PR could run code (Joe, 2026-12-20).
