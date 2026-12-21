@@ -1,4 +1,4 @@
-_Last updated: 19 December 2026_
+_Last updated: 21 December 2026_
 
 Briefed ([briefed.cv](https://briefed.cv)) helps you prepare for job applications: your career profile, CVs, applications, interview notes and conversations with an AI assistant. Briefed is run by an individual based in New Zealand, who is responsible for your personal information under the New Zealand Privacy Act 2020. This policy explains what we collect, why, and who processes it. Questions go to [support@briefed.cv](mailto:support@briefed.cv).
 
@@ -93,6 +93,7 @@ What an app can do depends on the permissions you give it:
 - **Save CVs and cover letters:** save a new CV or cover letter for one of your saved job postings, with your contact details kept as placeholders. It can't change, replace or delete a CV or cover letter you already have, attach one to an application, or read the text of your others.
 - **Revise CVs and cover letters:** edit the text and title of a CV or cover letter you saved, with your contact details kept as placeholders, and read the text it replaces. Ones sent with an application you've marked Submitted or later stay locked. It can't save over changes you made after it read the document, attach one to an application, or delete anything.
 - **Save job postings:** save a job ad as a new job posting, with its details. It can't change, share for you, or delete postings you already have.
+- **Edit job postings:** fill in and correct a job posting you saved: its ad text, where it came from, its location, dates, job type, salary, stack, description, requirements, reference and channel. It can't rename a posting, share it for you, or delete it, and it can't save over changes you made after it read the posting.
 - **Save and edit CV templates:** save a new CV template, and change the text of one you have, with your contact details kept as placeholders. It can only save a template Briefed can read, it can't save over changes you made after it read the template, and it can't rename or delete a template. CVs you already saved don't change.
 
 An app can't change anything in your account unless you give it a permission that says so.
