@@ -2,6 +2,9 @@
   import ArrowLeftIcon from '@lucide/svelte/icons/arrow-left';
   import { Button } from '@more-than-code/product-kit-web/button';
   import Markdown from '$lib/components/Markdown.svelte';
+  import SiteFooter from '$lib/components/SiteFooter.svelte';
+  import SiteHead from '$lib/components/SiteHead.svelte';
+  import SiteHeader from '$lib/components/SiteHeader.svelte';
 
   /**
    * The Privacy Policy and Terms of Service, as full pages. They are read from
@@ -9,7 +12,7 @@
    * which link here absolutely. Back returns to the landing page here, or to
    * the page before when that was one of this site's own.
    */
-  let { title, text }: { title: string; text: string } = $props();
+  let { title, path, description, text }: { title: string; path: string; description: string; text: string } = $props();
 
   function goBack(event: MouseEvent): void {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
@@ -25,15 +28,10 @@
   }
 </script>
 
-<svelte:head><title>{title} · Briefed</title></svelte:head>
+<SiteHead title="{title} · Briefed" {description} {path} />
 
 <div class="min-h-dvh bg-background text-foreground">
-  <header class="mx-auto flex w-full max-w-3xl items-center px-4 py-4 sm:px-6">
-    <a href="/" class="inline-flex min-h-11 items-center" aria-label="Briefed home">
-      <img src="/brand/lockup-light.svg" alt="" class="h-7 w-auto dark:hidden" />
-      <img src="/brand/lockup-dark.svg" alt="" class="hidden h-7 w-auto dark:block" />
-    </a>
-  </header>
+  <SiteHeader />
   <main class="mx-auto w-full max-w-3xl px-4 pt-6 pb-16 sm:px-6">
     <Button
       href="/"
@@ -47,4 +45,5 @@
     <h1 class="mb-5 text-xl font-semibold tracking-tight">{title}</h1>
     <Markdown {text} breaks={false} class="doc-prose text-sm leading-relaxed text-foreground" />
   </main>
+  <SiteFooter />
 </div>

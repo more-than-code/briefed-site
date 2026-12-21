@@ -1,9 +1,15 @@
 # Behaviour
 
 Ported from bfd-webapp's landing, privacy and terms pages (Landing.svelte, LegalPage.svelte,
-`src/lib/legal/`). The copy, the drawings and the preview screenshots are unchanged; the landing
-and privacy copy rests on bfd-backend behaviour (contact details reach the AI only as
-`{{MY_*}}` placeholders), so a change there changes this copy too.
+`src/lib/legal/`). The landing was rewritten on 2026-12-21 with Skill Forge's `landing-page`
+skill: its sections, header, claims and checks are in [landing.md](landing.md) and
+[claims.md](claims.md). The landing and privacy copy rests on bfd-backend behaviour (contact
+details reach the AI only as `{{MY_*}}` placeholders), so a change there changes this copy too.
+
+Every page shares one header (`SiteHeader.svelte`: brand, How it works, AI assistants, Sign in,
+and a Menu at 640 px and below), one footer (`SiteFooter.svelte`: Privacy Policy, Terms of
+Service, llms.txt, Site source, Updated date) and one head (`SiteHead.svelte`: title,
+description, canonical and link previews). `/llms.txt` is a static file.
 
 What changed with the move to its own site (Joe, 2026-12-19, phase 7 Q4):
 
