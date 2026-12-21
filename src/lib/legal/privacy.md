@@ -95,6 +95,7 @@ What an app can do depends on the permissions you give it:
 - **Save job postings:** save a job ad as a new job posting, with its details. It can't change, share for you, or delete postings you already have.
 - **Edit job postings:** fill in and correct a job posting you saved: its ad text, where it came from, its location, dates, job type, salary, stack, description, requirements, reference and channel. It can't rename a posting, share it for you, or delete it, and it can't save over changes you made after it read the posting.
 - **Save and edit CV templates:** save a new CV template, and change the text of one you have, with your contact details kept as placeholders. It can only save a template Briefed can read, it can't save over changes you made after it read the template, and it can't rename or delete a template. CVs you already saved don't change.
+- **Delete job postings, CVs and cover letters:** delete a job posting, CV or cover letter you saved, after the app asks you to confirm it. It can't delete a posting that has an application or saved CVs or cover letters, a CV or cover letter that went out with an application you've marked Submitted or later, or anything else. Deleting can't be undone.
 
 An app can't change anything in your account unless you give it a permission that says so.
 
