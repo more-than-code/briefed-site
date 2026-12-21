@@ -1,7 +1,11 @@
 name: Checks
 
-# The site's gates (AGENTS.md): type check, tests and build, on every PR into dev or main and on
+# The site's gates (AGENTS.md): type check, tests and build, on release PRs (dev into main) and on
 # main itself. Deploys nothing: Cloudflare Pages builds main. No secrets.
+#
+# PRs into dev run no CI (Joe, 2026-12-21, Briefed DD k866): before merging one, the review thread
+# merges it into the latest origin/dev locally and runs the gates its changed paths select, from
+# the same path map (AGENTS.md, "Merging into dev").
 #
 # Path gates (.github/path-gates.json, AGENTS.md; Product Kit actions/path-gates): job site always
 # runs and reports under its name, and its first step decides from the PR's changed files whether
@@ -9,7 +13,7 @@ name: Checks
 
 on:
   pull_request:
-    branches: [dev, main]
+    branches: [main]
   push:
     branches: [main]
   workflow_dispatch:
