@@ -44,7 +44,7 @@ describe('_routes.json', () => {
   it('runs the redirect on every path but the site files', () => {
     expect(routes.version).toBe(1);
     expect(routes.include).toEqual(['/*']);
-    for (const path of ['/', '/privacy', '/terms', '/_app/*', '/brand/*', '/marketing/*', '/robots.txt', '/sitemap.xml']) {
+    for (const path of ['/', '/privacy', '/terms', '/_app/*', '/brand/*', '/marketing/*', '/robots.txt', '/sitemap.xml', '/llms.txt']) {
       expect(routes.exclude).toContain(path);
     }
     expect(routes.include.length + routes.exclude.length).toBeLessThanOrEqual(100);
