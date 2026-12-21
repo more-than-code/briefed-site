@@ -17,8 +17,17 @@ merges `dev` into `main`, which deploys.
 `pnpm check`, `pnpm test`, `pnpm build` (fails on a link to a path this site does not serve, or
 when `scripts/check-site.mjs` finds the sections, header, link previews or llms.txt out of step),
 and `pnpm parity <path-to-app>` when `src/app.css` or `static/brand/` change. CI
-(`.github/workflows/checks.yml`, job `site`) runs check, test and build on PRs into `dev` and `main`;
-`parity` stays local, as it needs the app's checkout.
+(`.github/workflows/checks.yml`, job `site`) runs check, test and build on release PRs (`dev` into
+`main`), on `main` and by hand, not on PRs into `dev`; `parity` stays local, as it needs the app's
+checkout.
+
+Merging into `dev` (Joe, 2026-12-21, Briefed DD k866): a PR into `dev` gets no CI, so the review
+thread runs the gates itself before it merges. Fetch `dev`, check out the latest `origin/dev`, merge
+the PR's head into it locally (`git merge --no-ff`), and there run `pnpm install --frozen-lockfile`,
+`pnpm check`, `pnpm test` and `pnpm build` in full whatever the PR changed (the path map's skips are
+for CI), plus `pnpm parity` when the PR touches `src/app.css` or `static/brand/`. Merge only when they
+pass on that tree and the PR's head is still the one tested; if `dev` moves first, test again. Put
+the commands and results in the PR's review.
 
 Path gates: Product Kit's `actions/path-gates` (pinned by SHA, v0.1.1; its CHANGELOG has the map
 format) reads the path map `.github/path-gates.json` from the PR's base and decides, from the PR's
