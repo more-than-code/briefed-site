@@ -21,13 +21,28 @@ and `pnpm parity <path-to-app>` when `src/app.css` or `static/brand/` change. CI
 `main`), on `main` and by hand, not on PRs into `dev`; `parity` stays local, as it needs the app's
 checkout.
 
-Merging into `dev` (Joe, 2026-12-21, Briefed DD k866): a PR into `dev` gets no CI, so the review
-thread runs the gates itself before it merges. Fetch `dev`, check out the latest `origin/dev`, merge
-the PR's head into it locally (`git merge --no-ff`), and there run `pnpm install --frozen-lockfile`,
-`pnpm check`, `pnpm test` and `pnpm build` in full whatever the PR changed (the path map's skips are
-for CI), plus `pnpm parity` when the PR touches `src/app.css` or `static/brand/`. Merge only when they
-pass on that tree and the PR's head is still the one tested; if `dev` moves first, test again. Put
-the commands and results in the PR's review.
+Merging into `dev` (Joe, 2026-12-21, Briefed DD k866). PRs into `dev` run no CI and no check is
+required on `dev` (no ruleset or branch protection covers it), so the gates run by hand, picked by
+the same path map release CI reads:
+
+- **Picking the gates.** List the PR's changed files with `git diff --name-only origin/dev...<head>`.
+  Match each file to its group in `.github/path-gates.json`. Check `site` runs unless every changed
+  file is in a group whose `skip` lists `site`; a file in no group runs it. Today only group `docs`
+  (`docs/**`, `README.md`, `AGENTS.md`, `CLAUDE.md`) skips it.
+- **Gate `site`**: `pnpm install --frozen-lockfile`, `pnpm check`, `pnpm test`, `pnpm build`, plus
+  `pnpm parity <path-to-app>` when `src/app.css` or `static/brand/` change.
+- **Author.** Before opening the PR, the authoring thread merges the latest `origin/dev` into its
+  branch (its branch starts from `origin/dev`) and runs the gates its changed paths select there. It
+  lists them in the PR's gate table.
+- **Review and merge.** An independent review thread, never the author, merges the PR's head into the
+  latest `origin/dev` on its own machine (`git checkout --detach origin/dev && git merge --no-ff
+  <head>`), runs the gates the PR's changed paths select on that tree, and merges only if all pass
+  and the PR's head is still the one tested. If `dev` moves before the merge, it merges the new `dev`
+  in and tests again. Nobody rebases or force-pushes a pushed branch. Put the commands and results in
+  the review.
+- **Release.** A `dev` into `main` PR runs CI's path-selected gates once on the combined diff. A red
+  release run means a `dev` merge skipped the step above: fix it on `dev` first, then re-run the
+  release.
 
 Path gates: Product Kit's `actions/path-gates` (pinned by SHA, v0.1.1; its CHANGELOG has the map
 format) reads the path map `.github/path-gates.json` from the PR's base and decides, from the PR's
