@@ -29,3 +29,18 @@ export function promptUrl(text: string): string {
   if (!message) return REGISTER_URL;
   return `${REGISTER_URL}#prompt=${encodeURIComponent(message)}`;
 }
+
+/** The product's name, as Joe writes it: the header brand, titles, og:site_name and llms.txt. */
+export const PRODUCT_NAME = 'Briefed';
+
+/** Briefed's MCP server. The page and /llms.txt both name it; a build check keeps them equal. */
+export const MCP_URL = 'https://mcp.briefed.cv/mcp';
+
+/** The prompt a visitor pastes into their own assistant (landing-page skill 5a). */
+export const LLMS_PROMPT = `Read ${SITE_ORIGIN}/llms.txt and help me set up Briefed.`;
+
+/** This site's own source (public). Briefed's product repo is private, so the header has no GitHub entry. */
+export const SITE_SOURCE_URL = 'https://github.com/more-than-code/briefed-site';
+
+/** The link-preview card: one 1200x630 image for every page (static/marketing/og-image.svg is its source). */
+export const OG_IMAGE_URL = `${SITE_ORIGIN}/marketing/og-image.png`;
