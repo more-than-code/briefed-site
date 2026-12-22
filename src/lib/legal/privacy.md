@@ -1,10 +1,10 @@
-_Last updated: 21 December 2026_
+_Last updated: 22 December 2026_
 
 Briefed ([briefed.cv](https://briefed.cv)) helps you prepare for job applications: your career profile, CVs, applications, interview notes and conversations with an AI assistant. Briefed is run by an individual based in New Zealand, who is responsible for your personal information under the New Zealand Privacy Act 2020. This policy explains what we collect, why, and who processes it. Questions go to [support@briefed.cv](mailto:support@briefed.cv).
 
 ## What we collect
 
-- **Account details.** Your name, email address and, if you sign up with email, a password stored only as a salted hash. If you continue with Google, we receive your Google account's name, email address and account identifier. We do not get your Google password or access to your other Google data. Google also issues sign-in tokens, which we store encrypted and never use. When you create an account we also record the time you confirmed you are 16 or older. That is a timestamp, not your date of birth, which we never ask for.
+- **Account details.** Your name, email address and, if you sign up with email, a password stored only as a salted hash. If you continue with Google, we receive your Google account's name, email address and account identifier. We do not get your Google password, and signing in gives us no access to your other Google data (connecting Gmail is a separate choice, see Gmail below). Google also issues sign-in tokens, which we store encrypted and never use. When you create an account we also record the time you confirmed you are 16 or older. That is a timestamp, not your date of birth, which we never ask for.
 - **What you put into Briefed.** Your career profile, CVs and CV drafts, job postings and applications, interview notes and chat conversations, including anything you upload or paste. If you add **where you can work** to your career profile (your work rights or visa for each country, where you're based and where you'd relocate), we keep that too.
 - **Apps you connect.** If you connect an app, such as an AI assistant, to Briefed, we keep a record of the connection: the app's name and web address, the permissions you gave it, when you connected it, when it last used them and, if you revoke it, when. We also keep an activity log of each request the app makes: which app, what kind of request, how many records it involved, when, and whether it worked. The log never contains what the app read, wrote or searched for. A note an app saves in your Library keeps the app's name, so you can see who wrote it.
 - **AI usage and resets.** How much of your plan's AI allowance you've used, and a record of each reset: when you used it and whether it came with your plan or was sent by Briefed. When Briefed sends you resets, we also record who sent them and a short internal note on why. That note isn't shown in the app, but it's included if you ask us for a copy of your data.
@@ -112,12 +112,24 @@ When you connect an app, you choose to send it what it reads. The app, and any A
 
 Settings → Connected apps lists each app you've connected, its permissions, when it was last used and its recent activity. Revoke an app there and it loses access at once. Otherwise an app keeps its access until you revoke it or your account is deleted.
 
+## Gmail (optional)
+
+You can connect your Gmail account in Settings → Connected apps so Briefed's assistant can look through your job mail, such as job alerts and replies from employers. It's off until you connect it, and for now it's offered only to some accounts.
+
+- **What Briefed can do.** Read your mail, nothing more: Google's permission is read-only, so Briefed can't send, change, label or delete anything in Gmail.
+- **When it reads.** Only when you ask the assistant in chat, such as "check my job mail". It searches your recent mail (the last 30 days unless you ask for up to 90), sees the sender, subject, date and a short snippet of at most 20 conversations, and opens at most the newest 5 messages of a conversation you or it picks.
+- **Where it goes.** What it reads is sent to our AI model provider, Anthropic, for that request only, so the assistant can tell you what it found and suggest a job posting to save or a status step for one of your applications. Nothing is saved until you press the suggestion, and then only what the suggestion shows.
+- **What we keep.** The Gmail address you connected, Google's account identifier for it, the permission you gave, when you connected and when Briefed last used it, and the token Google issues for that access, stored encrypted. We don't store your mail. The assistant's reply in chat, which can mention what it found, is kept with the chat like any other reply.
+- **Disconnecting.** Disconnect in Settings → Connected apps: Briefed asks Google to withdraw its access and deletes the token and the connection record. You can also remove Briefed in your Google account's security settings; Briefed then drops the connection the next time it tries to use it.
+
+Briefed's use and transfer of information received from Google APIs adheres to the Google API Services User Data Policy, including the Limited Use requirements. Your Gmail data is used only to provide this feature to you. It is not used for advertising, not sold, not read by people except with your permission, for security or where the law requires, and not used to train AI models.
+
 ## Who processes your data
 
 - **Vercel** hosts the web app and API, and counts page visits (see Usage statistics).
 - **Cloudflare** runs the briefed.cv domain and the network in front of it, hosts the public pages (the landing page, this policy and the terms), and forwards email sent to support@briefed.cv.
 - **Supabase** hosts the database and file storage where your account, content and uploaded files are kept.
-- **Google** provides Google sign-in, if you choose it.
+- **Google** provides Google sign-in, if you choose it, and Gmail, if you connect it.
 - **Resend** sends account emails, such as email verification.
 - **Anthropic** runs the Claude models that generate assistant replies, as described above.
 
@@ -128,6 +140,8 @@ Each provider processes data only to provide its service to Briefed. Your data m
 We keep your data for as long as your account exists. When you delete content, it is removed from Briefed. To delete your account and everything in it, email us from the address on the account and we will do so within 30 days. Deleted data can remain in database backups and hosting logs for up to 30 more days before it is overwritten.
 
 If you connect an app, we keep the record of that connection until 180 days after you revoke it, or until your account is deleted. We delete app activity log entries after 180 days.
+
+If you connect Gmail, we keep the connection until you disconnect it or your account is deleted, and then delete it at once.
 
 ## Your choices and rights
 
