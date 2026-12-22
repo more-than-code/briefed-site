@@ -132,7 +132,7 @@ Briefed's use and transfer of information received from Google APIs adheres to t
 
 - **Vercel** hosts the web app and API, and counts page visits (see Usage statistics).
 - **Cloudflare** runs the briefed.cv domain and the network in front of it, hosts the public pages (the landing page, this policy and the terms), and forwards email sent to support@briefed.cv.
-- **Supabase** hosts the database and file storage where your account, content and uploaded files are kept.
+- **Supabase** hosts the database and file storage where your account, content and uploaded files are kept. It also tells a chat you have open that something in it changed. For that, your browser connects to Supabase directly while the chat is open and in view, so Supabase receives your IP address and browser details. The signal says only that the chat changed. It carries none of the chat's text and no name or email.
 - **Google** provides Google sign-in, if you choose it, and Gmail, if you connect it.
 - **Resend** sends account emails, such as email verification.
 - **Anthropic** runs the Claude models that generate assistant replies, as described above.
