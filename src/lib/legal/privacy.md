@@ -142,7 +142,7 @@ Each provider processes data only to provide its service to Briefed. Your data m
 
 ## How long we keep it
 
-We keep your data for as long as your account exists. When you delete content, it is removed from Briefed. To delete your account and everything in it, email us from the address on the account and we will do so within 30 days. Deleted data can remain in database backups and hosting logs for up to 30 more days before it is overwritten. A report you sent about Briefed stays in Defect Drainer, where nothing links it to you.
+We keep your data for as long as your account exists. When you delete content, it is removed from Briefed. To delete your account and everything in it, email us from the address on the account and we will do so within 30 days. Deleted data can remain in database backups and hosting logs for up to 30 more days before it is overwritten. A report you sent about Briefed stays in Defect Drainer, without your name or email.
 
 If you connect an app, we keep the record of that connection until 180 days after you revoke it, or until your account is deleted. We delete app activity log entries after 180 days.
 
