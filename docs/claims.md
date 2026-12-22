@@ -19,7 +19,7 @@ app.briefed.cv on 2026-12-21). A claim with no proof does not ship. Paths are bf
 | Briefed's agent proposes each posting, CV or profile page, and you approve it in chat | MCP server instructions ("anything it proposes waits for the user to approve it"), chat proposal tools |
 | Connected assistants get only the permissions you tick; each starts unticked; disconnect in Settings, Connected apps | release notes 0.19.0 ("Each permission starts unticked"), `docs/mcp.md` (revoking in Settings → Connected apps) |
 | MCP server `https://mcp.briefed.cv/mcp`, Streamable HTTP, OAuth sign-in | live `/.well-known/oauth-protected-resource/mcp` (checked 2026-12-21), `docs/mcp.md` ("Streamable HTTP"), `web/src/routes/settings/mcp` |
-| What a connected assistant can do (read postings, profile, Library; with permission save CVs, track applications, export PDF, chat with Briefed's agent, and the rest in llms.txt) | live `scopes_supported` (13 scopes), `docs/mcp.md`, privacy policy section on connected apps |
+| What a connected assistant can do (read postings, profile, Library; with permission save CVs, track applications, export PDF, chat with Briefed's agent, and the rest in llms.txt) | live `scopes_supported` (14 scopes), `docs/mcp.md`, privacy policy section on connected apps |
 | Free plan with a monthly AI allowance; Briefed shows how much is used | `server/internal/plans`, `docs/usage-resets.md`, usage meter (`GET /api/usage`); "free account" wording: Joe, 2026-12-21 |
 | Runs on Claude, from Anthropic; data used to answer the request, not to profile you for anyone else | AGENTS.md "only model provider", privacy policy (AI section) |
 | Only you see your CVs and applications; shared job ads never show who saved them | privacy policy, Sharing |
