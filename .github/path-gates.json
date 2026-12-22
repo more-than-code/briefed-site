@@ -1,4 +1,15 @@
 {
+  "checks": [
+    "site"
+  ],
+  "commands": {
+    "site": [
+      "pnpm install --frozen-lockfile",
+      "pnpm check",
+      "pnpm test",
+      "pnpm build"
+    ]
+  },
   "groups": [
     {
       "name": "docs",
