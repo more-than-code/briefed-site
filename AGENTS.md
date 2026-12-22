@@ -25,12 +25,22 @@ Merging into `dev` (Joe, 2026-12-21, Briefed DD k866). PRs into `dev` run no CI 
 required on `dev` (no ruleset or branch protection covers it), so the gates run by hand, picked by
 the same path map release CI reads:
 
-- **Picking the gates.** List the PR's changed files with `git diff --name-only origin/dev...<head>`.
-  Match each file to its group in `.github/path-gates.json`. Check `site` runs unless every changed
-  file is in a group whose `skip` lists `site`; a file in no group runs it. Today only group `docs`
-  (`docs/**`, `README.md`, `AGENTS.md`, `CLAUDE.md`) skips it.
-- **Gate `site`**: `pnpm install --frozen-lockfile`, `pnpm check`, `pnpm test`, `pnpm build`, plus
-  `pnpm parity <path-to-app>` when `src/app.css` or `static/brand/` change.
+- **Running the gates.** `.github/path-gates.json` names each check's commands (`commands`, CI's
+  steps); Product Kit's `actions/path-gates` (v0.3.0 and up) picks the checks a branch's changed
+  paths select, with the map from `origin/dev`, and runs them, at the version the workflow pins:
+
+  ```bash
+  git fetch origin dev && git merge origin/dev
+  pin=$(grep -rhoE 'actions/path-gates@[0-9a-f]{40}' .github/workflows | head -n1 | cut -d@ -f2)
+  gates=$(cd "$(mktemp -d)" && pwd -P)/path-gates.mjs   # no symlink in the path (Product Kit 1jcl)
+  curl -fsSL "https://raw.githubusercontent.com/more-than-code/product-kit/$pin/actions/path-gates/index.mjs" -o "$gates"
+  node "$gates" run          # exit 0 only if every selected check passed; paste its table (no table means nothing ran: not a pass)
+  ```
+
+  When a branch changes a command, `run` prints both versions and runs nothing: read the change, then
+  run again with `--accept-commands`. Today only group `docs` (`docs/**`, `README.md`, `AGENTS.md`,
+  `CLAUDE.md`) skips `site`. Also run `pnpm parity <path-to-app>` when `src/app.css` or
+  `static/brand/` change.
 - **Author.** Before opening the PR, the authoring thread merges the latest `origin/dev` into its
   branch (its branch starts from `origin/dev`) and runs the gates its changed paths select there. It
   lists them in the PR's gate table.
@@ -40,11 +50,12 @@ the same path map release CI reads:
   and the PR's head is still the one tested. If `dev` moves before the merge, it merges the new `dev`
   in and tests again. Nobody rebases or force-pushes a pushed branch. Put the commands and results in
   the review.
-- **Release.** A `dev` into `main` PR runs CI's path-selected gates once on the combined diff. A red
-  release run means a `dev` merge skipped the step above: fix it on `dev` first, then re-run the
-  release.
+- **Release.** CI runs once per release, on the `dev` into `main` PR (Joe, 2026-12-22): open it
+  only once every PR of the release is merged into `dev`, and never start Checks by hand on a branch
+  or on `dev` as well. A red release run means a `dev` merge skipped the step above: fix it on `dev`
+  first, then re-run the release.
 
-Path gates: Product Kit's `actions/path-gates` (pinned by SHA, v0.1.1; its CHANGELOG has the map
+Path gates: Product Kit's `actions/path-gates` (pinned by SHA, v0.3.0; its CHANGELOG has the map
 format) reads the path map `.github/path-gates.json` from the PR's base and decides, from the PR's
 changed files, whether job `site` runs check, test and build; the job always runs and reports. A check is skipped only when every
 changed file is in a group that may skip it, and a file in no group runs everything. Group `docs`
