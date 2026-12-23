@@ -1,7 +1,7 @@
 # Claims ledger
 
-One row per claim on the landing page (`src/lib/components/Landing.svelte`) and in
-`static/llms.txt`, with what proves it on bfd-backend `main` (release 0.27.0, live at
+One row per claim on the landing page (`src/lib/components/Landing.svelte`), in
+its video (`PitchVideo.svelte`) and in `static/llms.txt`, with what proves it on bfd-backend `main` (release 0.27.0, live at
 app.briefed.cv on 2026-12-21). A claim with no proof does not ship. Paths are bfd-backend's.
 
 | Claim | Proof |
@@ -18,6 +18,10 @@ app.briefed.cv on 2026-12-21). A claim with no proof does not ship. Paths are bf
 | Contact details reach the AI only as placeholders; real ones only on the printed or downloaded CV | `docs/account-pii-placeholders.md`; MCP server instructions; privacy policy |
 | Briefed's agent proposes each posting, CV or profile page, and you approve it in chat | MCP server instructions ("anything it proposes waits for the user to approve it"), chat proposal tools |
 | Connected assistants get only the permissions you tick; each starts unticked; disconnect in Settings, Connected apps | release notes 0.19.0 ("Each permission starts unticked"), `docs/mcp.md` (revoking in Settings → Connected apps) |
+| Video: Briefed briefs you on the job: what it asks for, and what to check before you apply | `docs/career.md` (Job postings: company, role, requirements; "Check before applying"), checked on 0.35.0 |
+| Video: a CV for each job from your real record, with what the record doesn't back up pointed out | the CV writing and accuracy rows above, `server/internal/cvreview/rubric.json`, checked on 0.35.0 |
+| Video: you see where every application stands | the applications row above, checked on 0.35.0 |
+| Video: get briefed for the interview, with practice from your own notes | the interview rehearsal row above (preparing and practising from your notes, not the interview briefing left out below), checked on 0.35.0 |
 | MCP server `https://mcp.briefed.cv/mcp`, Streamable HTTP, OAuth sign-in | live `/.well-known/oauth-protected-resource/mcp` (checked 2026-12-21), `docs/mcp.md` ("Streamable HTTP"), `web/src/routes/settings/mcp` |
 | What a connected assistant can do (read postings, profile, Library; with permission save CVs, track applications, export PDF, chat with Briefed's agent, and the rest in llms.txt) | live `scopes_supported`, `docs/mcp.md`, privacy policy section on connected apps |
 | Free plan with a monthly AI allowance; Briefed shows how much is used | `server/internal/plans`, `docs/usage-resets.md`, usage meter (`GET /api/usage`); "free account" wording: Joe, 2026-12-21 |
