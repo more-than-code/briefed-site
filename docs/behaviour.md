@@ -11,6 +11,9 @@ and a Menu at 640 px and below), one footer (`SiteFooter.svelte`: Privacy Policy
 Service, llms.txt, Site source, Updated date) and one head (`SiteHead.svelte`: title,
 description, canonical and link previews). `/llms.txt` is a static file.
 
+The landing's video (`PitchVideo.svelte`) plays only when the visitor starts it, has captions and a
+text version, and is served from this site, so no other host learns who watched it.
+
 What changed with the move to its own site (Joe, 2026-12-19, phase 7 Q4):
 
 - The landing has no sign-in dialog and no Google button. **Sign in** links to the app's home,
