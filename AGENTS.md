@@ -60,14 +60,15 @@ format) reads the path map `.github/path-gates.json` from the PR's base and deci
 changed files, whether job `site` runs check, test and build; the job always runs and reports. A check is skipped only when every
 changed file is in a group that may skip it, and a file in no group runs everything. Group `docs`
 (`docs/**`, `README.md`, `AGENTS.md`, `CLAUDE.md`) skips `site`; site code (`src/**`, including
-`src/lib/legal/*.md`, `static/**`, `functions/**`, `scripts/**`, the configs) and `ci` (`.github/**`,
+`src/lib/legal/*.md`, `static/**`, `functions/**`, `scripts/**`, `workers/**`, the configs) and `ci` (`.github/**`,
 the pnpm manifests, `.npmrc`, `.gitignore`) skip nothing. A new top-level file or folder needs a
 group: the job's "Path map coverage" step (the action with `coverage: 'true'`) fails when a tracked
 file is in none or a glob matches nothing.
 
 ## Rules
 
-- No `/api` call, no cookie, no session, and no analytics code in this repo. Cloudflare adds its Web
+- No `/api` call, no cookie, no session, and no analytics code in this repo. One exception, which is not part of the site:
+  `workers/cv-pages/` asks the app's API for a published CV (`docs/hosting.md`, Public CV pages; Joe, 2026-12-23). Cloudflare adds its Web
   Analytics script when it serves the pages; the privacy policy names it (`docs/hosting.md`, Web
   Analytics). Links into the app are absolute, from `src/lib/site.ts`.
 - `src/app.css` and `static/brand/` stay byte-identical with the app's; change them there first.
