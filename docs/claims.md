@@ -7,11 +7,11 @@ One row per claim on the landing page (`src/lib/components/Landing.svelte`), the
 
 | Claim | Proof |
 |---|---|
-| Saves a job ad from pasted text, a link or a PDF, and fills in company, role, location and dates to check | home chat posting tools (`server/internal/routes/hometools*.go`), `server/internal/pdftext`; release notes 0.19.0 (country check) |
+| Saves a job ad from pasted text, a link or a PDF, and fills in company, role, location, dates and what they ask for | home chat posting tools (`server/internal/routes/hometools*.go`), `server/internal/pdftext`; release notes 0.19.0 (country check); `requirementsQualifications` in `docs/career.md` and `web/src/lib/components/PostingSections.svelte` |
 | Quotes warning signs, such as a request for money: no employer named, pay below the legal minimum wage, money/ID/bank details before an interview, personal messaging app only | `docs/posting-checks.md` (approved 2026-11-01, minimum wage only), `server/internal/postings/checks.go` |
 | Writes a CV and cover letter for a job from the career profile and a CV template | `docs/cover-letters.md`, `docs/cv-template-precedence.md`, CV writing skill (`docs/skills.md`) |
 | Scores a saved CV out of 100 for accuracy, fit, coverage, and length and format, quoting lines to fix | `docs/cv-scores.md`, `server/internal/cvreview/rubric.json` |
-| A line the profile doesn't back up counts against accuracy (is flagged) | `rubric.json` accuracy checks ("…the profile does not support") |
+| Briefed checks the CV against the career profile and points out lines it doesn't back up | while writing: `server/internal/routes/hometools_cv.go` (`workGroundingVerdict`, `workGroundingNote`: "Tell the user each one"); when scoring: `rubric.json` accuracy checks ("…the profile does not support") |
 | Downloads a CV or cover letter as a PDF named after you, the role and the date | release notes 0.26.0 (Download PDF), 0.21.1 (file name) and 0.35.0 (cover letters, live 2026-12-23), `server/internal/cvpdf` |
 | Tracks applications: Draft, Submitted, In review, Interviewing, Offer, Rejected, Withdrawn, No reply | `docs/career.md` (Applications, migration 053) |
 | Interview rehearsal: prepare from your notes, then a mock interview in chat | `web/src/lib/skill-command.ts` (Rehearsal skill), `server/internal/skills/files/rehearsal/SKILL.md` |
@@ -19,7 +19,8 @@ One row per claim on the landing page (`src/lib/components/Landing.svelte`), the
 | Contact details reach the AI only as placeholders; real ones appear when you view, print or download a CV or cover letter | `docs/account-pii-placeholders.md`; `server/internal/cvpdf`; MCP server instructions; privacy policy |
 | Briefed's agent proposes each posting, CV or profile page, and you approve it in chat | MCP server instructions ("anything it proposes waits for the user to approve it"), chat proposal tools |
 | Connected assistants get only the permissions you tick; only reading job postings, profile and Library starts ticked; disconnect in Settings, Connected apps | `web/src/routes/oauth/consent/+page.svelte` (`checked={scope === 'record:read'}`), `docs/mcp.md` (scopes; revoking in Settings → Connected apps). Corrected 2026-12-23: the page said each permission starts unticked |
-| A connected assistant's edits and deletes wait for your approval by default; new records save at once | release notes 0.28.0 (Approve MCP changes in Briefed), `docs/mcp.md` (Approving changes) |
+| A connected assistant's edits and deletes wait for your approval by default; new records save at once | release notes 0.28.0 (Approve MCP changes in Briefed), `docs/mcp.md` (Approving changes), `server/migrations/077_mcp_pending_changes.sql` (`users.mcp_approvals`: edits and deletes on, creates off); read again on 0.35.0, 2026-12-23 |
+| A connected assistant can't delete a job posting with something attached, or a CV or cover letter that has been sent | `server/internal/routes/mcptools_delete.go` (`deletePostingIfFree`, `deleteDocumentIfUnsent`) |
 | Quotes lines to check before you apply, such as a visa rule once you say where you can work (needs the profile's "Where you can work") | `docs/check-before-applying.md`, `server/internal/postings/fit.go`, `web/src/lib/components/FitCheckBox.svelte` |
 | The CV sent with an application stays unchanged | `docs/career.md` ("Keep never changes a document that went out with an application past Draft"), release notes 0.32.0 and 0.33.0 |
 | A written mock interview, with the answers that need more work | `server/internal/skills/files/rehearsal/SKILL.md` (Drill; "a short list of answers that were thin") |
@@ -31,10 +32,11 @@ One row per claim on the landing page (`src/lib/components/Landing.svelte`), the
 | Video: get briefed for the interview, with practice from your own notes | the interview rehearsal row above (preparing and practising from your notes, not the interview briefing left out below), checked on 0.35.0 |
 | MCP server `https://mcp.briefed.cv/mcp`, Streamable HTTP, OAuth sign-in | live `/.well-known/oauth-protected-resource/mcp` (checked 2026-12-21), `docs/mcp.md` ("Streamable HTTP"), `web/src/routes/settings/mcp` |
 | What a connected assistant can do (read postings, profile, Library; with permission save CVs, track applications, export a CV or cover letter as a PDF, chat with Briefed's agent, and the rest in llms.txt) | live `scopes_supported` (`documents:export`, `cover_letters:export`, checked 2026-12-23), `docs/mcp.md`, privacy policy section on connected apps |
-| Free plan with a monthly AI allowance; Briefed shows how much is used | `server/internal/plans`, `docs/usage-resets.md`, usage meter (`GET /api/usage`); "free account" wording: Joe, 2026-12-21 |
+| Free plan with a monthly AI allowance; Briefed shows how much is used | `server/internal/plans`, `docs/usage-resets.md`, usage meter (`GET /api/usage`); when it runs out, AI requests answer 402 until it renews (`server/internal/plans/quota.go`, `Check`), and reading saved records needs no allowance; "free account" wording: Joe, 2026-12-21 |
 | Runs on Claude, from Anthropic; data used to answer the request, not to profile you for anyone else | AGENTS.md "only model provider", privacy policy (AI section) |
-| Only you see your CVs and applications; shared job ads never show who saved them | privacy policy, Sharing |
-| Delete postings, CVs and letters any time; account deletion by email within 30 days | privacy policy, retention; `docs/career.md` DELETE routes |
+| CVs, applications and notes are private to the account; by choice you share job ads (never who saved them), how an application ended (as a count) and your career profile with people who open your surveys; a connected assistant sees what you allow | privacy policy, Sharing, surveys and connected apps; `web/src/routes/settings/sharing/+page.svelte`, `docs/posting-marks.md` |
+| Delete postings (with their application, CVs and letters), CVs and letters any time | `deleteJobPosting` (`server/internal/routes/jobpostings.go`, `cascade`), `server/internal/routes/cvs.go`, the two pages' Delete dialogs |
+| Account deletion by email within 30 days | a promise Briefed keeps by hand: privacy policy, retention. No delete-account route exists in 0.35.0 (`docs/survey-results.md`), so no code sets the 30 days; deleting the `users` row cascades to the user's tables |
 | Sign up with email or Google | auth (`internal/signin`), memory go-live 2026-10-19 |
 
 Left out (no proof, or planned): shared "marked by real applicants" counts (shown only from 10 or 3

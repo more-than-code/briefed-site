@@ -20,13 +20,13 @@
 
   const pageTitle = 'Briefed · Get briefed for every job';
   const pageDescription =
-    'Applying for many jobs? Briefed sums up each job ad, writes a CV and cover letter from your own career record, tracks every application and helps you practise for the interview.';
+    'Applying for many jobs? Briefed sums up each job ad, writes a CV and cover letter from your career profile, tracks every application and helps you practise for the interview.';
 
   /* How it works: one step per stage, cool to warm. */
   const steps = [
     {
       name: 'Tell Briefed about your work',
-      text: 'Paste a CV or answer questions in chat.'
+      text: 'Paste a CV or answer questions in chat. This builds your career profile.'
     },
     {
       name: 'Add a job ad',
@@ -44,12 +44,12 @@
 
   const limits = [
     {
-      lead: "Briefed's AI saves nothing without your yes.",
+      lead: "Briefed's own AI saves nothing without your yes.",
       text: 'It proposes each job ad, CV or profile page in chat, and you approve it.'
     },
     {
       lead: 'It does not see your saved contact details.',
-      text: 'It sees stand-ins such as {{MY_NAME}}. The real ones appear when you view, print or download your CV or cover letter.'
+      text: 'It sees stand-ins instead of your name, email and phone number. The real ones appear when you view, print or download your CV or cover letter.'
     },
     {
       lead: 'It does not find jobs or apply for you.',
@@ -57,14 +57,14 @@
     },
     {
       lead: 'It can make mistakes.',
-      text: 'It is told to write only from your career profile, but read each draft before you send it.'
+      text: 'Read every draft before you send it.'
     }
   ];
 
   const faq = [
     {
       q: 'Is Briefed free?',
-      a: "You can use Briefed on the Free plan, which comes with a monthly AI allowance. Briefed shows how much of it you've used."
+      a: "Yes, on the Free plan, which comes with a monthly AI allowance. Briefed shows how much of it you've used. If it runs out, the AI stops until the allowance renews. You can still open everything you saved."
     },
     {
       q: 'Which AI does Briefed use?',
@@ -72,22 +72,27 @@
     },
     {
       q: 'Who can see my CVs and applications?',
-      a: 'Your CVs, applications and notes are private to your account. If you choose to share the job ads you save, other users see the ad itself, never who saved it.'
+      a: 'They are private to your account, and never shared with other users. Some other things you can choose to share: job ads you save (never who saved them), how an application ended (only as a count), and your career profile with people who open your surveys. An AI assistant you connect sees what you allow.'
     },
     {
       q: 'Can I delete my data?',
-      a: 'You can delete a job ad, CV or cover letter at any time. To delete your account and everything in it, email us from the address on the account and we do it within 30 days.'
+      a: 'You can delete a job ad, CV or cover letter at any time. Deleting a job ad also deletes its application, CVs and cover letters. To delete your account and everything in it, email us from the address on the account and we do it within 30 days.'
     }
   ];
 
   const starters = [
     'Help me set up my career profile',
-    'Tailor my CV for a backend developer role',
-    'Rehearse a system design interview I have next week'
+    'Tailor my CV for an office manager role',
+    'Practise for an interview I have next week'
   ];
 
-  const previewAlt =
-    'Briefed in use: a request to tailor a saved CV for a job ad, and beside it the tailored CV draft.';
+  /* The same screen twice: the chat and the draft on wide screens, the draft's card alone on phones,
+     where the whole screen would be too small to read. */
+  const screens = [
+    { theme: 'light', show: 'dark:hidden' },
+    { theme: 'dark', show: 'hidden dark:block' }
+  ];
+  const previewAlt = 'Briefed in use: a request to tailor a saved CV for a job ad, and the CV draft it wrote, ready to read.';
 
   let prompt = $state('');
 
@@ -115,9 +120,8 @@
     <div data-hero class="mx-auto w-full max-w-5xl px-4 pt-8 pb-8 sm:px-6 sm:pt-12">
       <h1 class="text-3xl font-semibold tracking-tight text-balance sm:text-5xl">Get briefed for every job.</h1>
       <p class="mt-4 max-w-3xl text-base text-muted-foreground sm:text-lg">
-        Applying for many jobs means tailoring, tracking and preparing, again and again. Briefed sums up each job ad,
-        writes a CV from your real work record and points out what the record doesn't back up, shows where every application
-        stands and helps you practise for the interview.
+        Briefed helps you apply for jobs. It sums up each ad, writes a CV and cover letter from your career profile,
+        tracks every application and helps you practise for interviews.
       </p>
       <div class="mt-6 flex flex-wrap gap-3">
         <Button href={REGISTER_URL} size="lg" class="min-h-11" data-hero-primary>Create a free account</Button>
@@ -138,15 +142,15 @@
             <div class="value-text">
               <h3>Sums up the job ad</h3>
               <p>
-                The company, role, location and dates, plus lines to check before you apply, such as a request for money
-                or, once you say where you can work, a visa rule.
+                Who is hiring, what they ask for and when it closes, plus lines to check first, such as a request for money.
               </p>
             </div>
-            <div class="value-art" role="img" aria-label="Example: a job ad summed up, with one line that asks for a 50 dollar fee marked to check first.">
+            <div class="value-art" role="img" aria-label="Example: a job ad for a front desk lead summed up. They want two years on a busy front desk. One line that asks for a 50 dollar fee is marked to check first.">
               <div class="paper">
-                <p class="font-semibold">Support lead</p>
+                <p class="font-semibold">Front desk lead</p>
                 <p class="text-muted-foreground">Bluegum Desk · Brisbane</p>
                 <p class="text-muted-foreground">Closes 16 January</p>
+                <p class="mt-2"><span class="font-semibold">They want:</span> two years on a busy front desk, weekend shifts</p>
                 <p class="mt-2 rounded-control bg-warning-muted px-2 py-1.5 text-warning">
                   <span class="font-semibold">Check first:</span> “Pay a $50 registration fee with your application.”
                 </p>
@@ -156,13 +160,13 @@
           <li class="value-card">
             <div class="value-text">
               <h3>Writes a CV and cover letter for it</h3>
-              <p>Both come from your own career profile. Score the CV, and Briefed quotes lines your profile doesn't back up.</p>
+              <p>Both come from your career profile. Briefed checks the CV against it and points out lines it doesn't back up.</p>
             </div>
             <div class="value-art" role="img" aria-label="Example: two CV lines. One is backed up by the profile. The other, led a team of 12, is not in the profile and is marked to fix.">
               <div class="paper">
-                <p class="font-semibold">CV for Backend developer</p>
+                <p class="font-semibold">CV for Front desk lead</p>
                 <p class="mt-2 rounded-control bg-success-muted px-2 py-1.5 text-success">
-                  “Built the booking service in Go” <span class="font-semibold whitespace-nowrap">In your profile</span>
+                  “Ran a hotel front desk for three years” <span class="font-semibold whitespace-nowrap">In your profile</span>
                 </p>
                 <p class="mt-2 rounded-control bg-danger-muted px-2 py-1.5 text-danger">
                   “Led a team of 12” <span class="font-semibold whitespace-nowrap">Not in your profile</span>
@@ -175,10 +179,10 @@
               <h3>Shows where every application stands</h3>
               <p>One list for all of them, from Draft to Offer. The CV you sent stays with it, unchanged.</p>
             </div>
-            <div class="value-art" role="img" aria-label="Example: three applications. Backend developer is interviewing, Support lead is submitted, Team mentor has an offer.">
+            <div class="value-art" role="img" aria-label="Example: three applications. Office manager is interviewing, Front desk lead is submitted, Team mentor has an offer.">
               <div class="paper divide-y divide-border">
-                <p class="row"><span>Backend developer</span><span class="chip bg-warning-muted text-warning">Interviewing</span></p>
-                <p class="row"><span>Support lead</span><span class="chip bg-info-muted text-info">Submitted</span></p>
+                <p class="row"><span>Office manager</span><span class="chip bg-warning-muted text-warning">Interviewing</span></p>
+                <p class="row"><span>Front desk lead</span><span class="chip bg-info-muted text-info">Submitted</span></p>
                 <p class="row"><span>Team mentor</span><span class="chip bg-success-muted text-success">Offer</span></p>
               </div>
             </div>
@@ -188,10 +192,10 @@
               <h3>Helps you practise for the interview</h3>
               <p>A written mock interview in chat, with questions made from your own notes, and the answers that need more work.</p>
             </div>
-            <div class="value-art" role="img" aria-label="Example: a mock interview. Briefed asks about the booking service, and Riley answers.">
+            <div class="value-art" role="img" aria-label="Example: a mock interview. Briefed asks about a busy morning at the front desk, and Riley answers.">
               <div class="flex flex-col gap-2">
-                <p class="bubble self-start border border-border bg-background">What was hard about the booking service?</p>
-                <p class="bubble self-end bg-accent-muted text-foreground">Two people could book the same slot, so I…</p>
+                <p class="bubble self-start border border-border bg-background">How did you handle a busy morning at the front desk?</p>
+                <p class="bubble self-end bg-accent-muted text-foreground">Two guests had the same booking, so I…</p>
               </div>
             </div>
           </li>
@@ -200,7 +204,7 @@
       </section>
 
       <!-- Rank 2: what the visitor does, then one real screen with a made-up
-           person's data (Riley Tane), 1280×800 at 2×, light and dark. -->
+           person's data (Riley Tane), at 2×, light and dark. -->
       <section id="how-it-works" data-section aria-labelledby="how-it-works-title" class="rounded-card border border-border bg-surface p-4 sm:p-6">
         <h2 id="how-it-works-title" class="text-xl font-semibold tracking-tight sm:text-2xl">How to use Briefed, step by step</h2>
         <ol class="steps mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -217,29 +221,22 @@
           {/each}
         </ol>
         <figure class="mt-6">
-          <div class="relative">
-            <img
-              src="/marketing/landing-preview-light.webp"
-              alt={previewAlt}
-              width="2560"
-              height="1600"
-              loading="lazy"
-              decoding="async"
-              class="h-auto w-full max-sm:aspect-[3/4] max-sm:object-cover max-sm:object-right rounded-card border border-border dark:hidden"
-            />
-            <img
-              src="/marketing/landing-preview-dark.webp"
-              alt={previewAlt}
-              width="2560"
-              height="1600"
-              loading="lazy"
-              decoding="async"
-              class="hidden h-auto w-full max-sm:aspect-[3/4] max-sm:object-cover max-sm:object-right rounded-card border border-border dark:block"
-            />
-          </div>
+          {#each screens as { theme, show } (theme)}
+            <picture class={show}>
+              <source media="(max-width: 639px)" srcset="/marketing/landing-card-{theme}.webp" width="840" height="1180" />
+              <img
+                src="/marketing/landing-screen-{theme}.webp"
+                alt={previewAlt}
+                width="2048"
+                height="1192"
+                loading="lazy"
+                decoding="async"
+                class="screen h-auto w-full rounded-card border border-border"
+              />
+            </picture>
+          {/each}
           <figcaption class="mt-2 text-sm text-muted-foreground">
-            Illustrative interface. Step 3: a made-up applicant, Riley, reads a CV draft. It is saved only when Riley
-            says so.
+            Illustrative interface. Step 3: a made-up applicant, Riley, gets a CV draft to read.
           </figcaption>
         </figure>
       </section>
@@ -253,6 +250,10 @@
         <p class="mt-3 max-w-3xl text-muted-foreground">
           Already use an AI assistant? If it can connect to other apps, it can read your saved jobs and profile in
           Briefed and, with the permissions you tick, save CVs and update your applications.
+        </p>
+        <p class="mt-3 max-w-3xl text-muted-foreground">
+          New records it adds are saved at once, unless you turn on approval for them. By default, its edits and deletes wait
+          for your approval in Briefed.
         </p>
         <div class="where mt-5" role="img" aria-label="You work in your browser or your AI assistant. Both use Briefed, which keeps your career profile, job ads, CVs and applications. You send each application to the employer yourself.">
           <div class="grid gap-3">
@@ -365,7 +366,6 @@
     border-radius: var(--radius-card);
   }
   .value-text {
-    flex: 1;
     padding: 1.25rem;
   }
   .value-text h3 {
@@ -377,6 +377,7 @@
   }
   .value-art {
     display: grid;
+    flex: 1;
     min-height: 11.5rem;
     align-content: center;
     padding: 1.25rem;
@@ -407,6 +408,13 @@
     max-width: 85%;
     padding: 0.5rem 0.875rem;
     border-radius: 1rem;
+  }
+
+  /* The wide screen is cut off at the bottom: fade it out, so it reads as going on. */
+  @media (min-width: 640px) {
+    .screen {
+      mask-image: linear-gradient(#000 82%, transparent);
+    }
   }
 
   /* Where it runs: left to right on wide screens, top to bottom on phones. */
