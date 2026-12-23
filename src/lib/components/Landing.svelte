@@ -26,11 +26,11 @@
   const steps = [
     {
       name: 'Tell Briefed about your work',
-      text: 'Paste a CV or answer questions in chat to fill in your career profile.'
+      text: 'Paste a CV or answer questions in chat.'
     },
     {
       name: 'Add a job ad',
-      text: 'Paste the text, a link or a PDF, and check what Briefed read from it.'
+      text: 'Paste text, a link or a PDF, then check what Briefed read.'
     },
     {
       name: 'Read the draft',
@@ -38,7 +38,7 @@
     },
     {
       name: 'Apply, then keep it up to date',
-      text: 'Download the PDF and apply. Update the status when you hear back.'
+      text: 'Download the PDF and apply. Then update the status.'
     }
   ];
 
@@ -262,7 +262,7 @@
           <span class="arrow">↔</span>
           <div class="box box-main"><strong>Briefed</strong><span>Your career profile, job ads, CVs, cover letters and applications</span></div>
           <span class="arrow">→</span>
-          <div class="box"><strong>The employer</strong><span>You send each application yourself</span></div>
+          <div class="box"><strong>The employer</strong><span>Gets the CV and letter you send</span></div>
         </div>
         <Button href="/docs#assistant" variant="outline" class="mt-5 min-h-11">Connect your AI assistant</Button>
       </section>
