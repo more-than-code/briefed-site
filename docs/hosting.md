@@ -72,7 +72,8 @@ curl -sI https://briefed.cv/_app/immutable/missing.js | grep -iE '^HTTP|cache-co
 
 ## Links
 
-Every way into the app is absolute (`src/lib/site.ts`): Sign in goes to `https://app.briefed.cv/`,
+Every way into the app is absolute (`src/lib/site.ts`): Sign in goes to `https://app.briefed.cv/login`
+(never the app's `/`, which sends a signed-out visitor back to this site),
 Create account to `https://app.briefed.cv/login?mode=register`, and a prompt typed or picked on
 the landing to `https://app.briefed.cv/login?mode=register#prompt=<text>`. `pnpm build` fails
 when a built page links to a path this site does not serve (`scripts/check-links.mjs`).
