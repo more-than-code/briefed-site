@@ -39,6 +39,20 @@ of permissions and tools stays in the app (`/settings/mcp`), which needs a sign-
 so. There is no detailed architecture diagram: Briefed has nothing to install, and the landing page's
 simple one covers what a visitor meets.
 
+## Overview video
+
+`PitchVideo.svelte`, right under the hero's buttons and before `value`: the 65-second pitch
+video (Joe approved it on 2026-12-23, DD ak5m). It is part of the hero, so it has no row above.
+
+- Files, in `static/marketing/`: `pitch.mp4` (1920x1080, H.264 and AAC, 7.7 MB; Cloudflare Pages
+  takes files up to 25 MB), `pitch-poster.webp` (the still picture) and `pitch.en.vtt` (captions).
+- It has sound, so it never plays by itself. The browser draws the play button; the still picture
+  has none and keeps its middle clear for it.
+- The page's text version says the same words as the captions. A new cut changes the video,
+  captions, text version and [claims.md](claims.md) together, under new file names, because browsers
+  and Cloudflare keep a file for up to four hours.
+- Everyone and every company in it is made up, and it says "Illustrative example" on screen.
+
 ## Header record
 
 <!-- header:start -->

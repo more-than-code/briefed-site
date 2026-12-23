@@ -1,5 +1,6 @@
 <script lang="ts">
   import LandingIllustration from '$lib/components/LandingIllustration.svelte';
+  import PitchVideo from '$lib/components/PitchVideo.svelte';
   import SiteFooter from '$lib/components/SiteFooter.svelte';
   import SiteHead from '$lib/components/SiteHead.svelte';
   import SiteHeader from '$lib/components/SiteHeader.svelte';
@@ -123,6 +124,7 @@
         <Button href={REGISTER_URL} size="lg" class="min-h-11" data-hero-primary>Create a free account</Button>
         <Button href="#how-it-works" size="lg" variant="outline" class="min-h-11">See how it works</Button>
       </div>
+      <div class="mt-8"><PitchVideo /></div>
     </div>
 
     <div class="mx-auto flex w-full max-w-5xl flex-col gap-16 px-4 pb-16 sm:gap-20 sm:px-6">
