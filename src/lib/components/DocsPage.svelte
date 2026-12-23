@@ -21,7 +21,7 @@
     'Read your saved job postings, career profile and Library.',
     'Save and change job postings, applications, CVs, cover letters and notes.',
     'Download a CV or cover letter as a PDF. The PDF holds your real contact details.',
-    'Delete job postings, applications, CVs and cover letters.',
+    'Delete applications, job postings with nothing attached, and CVs and cover letters that have not been sent.',
     "Chat with Briefed's own AI, which uses your AI allowance."
   ];
   const cannot = [

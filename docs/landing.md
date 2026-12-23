@@ -44,10 +44,13 @@ simple one covers what a visitor meets.
 `PitchVideo.svelte`, right under the hero's buttons and before `value`: the 65-second pitch
 video (Joe approved it on 2026-12-23, DD ak5m). It is part of the hero, so it has no row above.
 
-- Files, in `static/marketing/`: `pitch.mp4` (1920x1080, H.264 and AAC, 7.7 MB; Cloudflare Pages
-  takes files up to 25 MB), `pitch-poster.webp` (the still picture) and `pitch.en.vtt` (captions).
+- Files, in `static/marketing/`: `pitch-2.mp4` (1920x1080, H.264 and AAC, 7.8 MB; Cloudflare Pages
+  takes files up to 25 MB), `pitch-poster-2.webp` (the still picture) and `pitch.en.vtt` (captions).
 - It has sound, so it never plays by itself. Safari draws a play button over the still picture, so
   the picture has none; Chrome draws only its bottom bar, so a line above says it is a video.
+- Second cut (2026-12-23, DD 5pnv): the first scene is already drawn when playback starts, instead of blank
+  paper. Everything else, the sound included, is the cut Joe approved. The still is the "Your brief" scene
+  without its title, which nearly repeated the headline, and with its lower part empty for the player's bar.
 - The page's text version says the same words as the captions. A new cut changes the video,
   captions, text version and [claims.md](claims.md) together, under new file names, because browsers
   and Cloudflare keep a file for up to four hours.
@@ -81,7 +84,9 @@ dark navy and would vanish on the dark background).
   (`<details>`).
 - **No comparison table** in this first version (Joe, 2026-12-21).
 - **Screenshot:** the screen in `how-it-works` is a real Briefed screen with a made-up person's data (Riley Tane, a
-  made-up company), labelled "Illustrative interface".
+  made-up company), labelled "Illustrative interface". It is cropped, never edited: `landing-screen-*.webp` leaves
+  out the sidebar and the end of the CV, and `landing-card-*.webp` shows phones only the chat and the
+  draft's card, so the text can be read.
 
 ## Palette
 
