@@ -25,12 +25,12 @@
     preload="metadata"
     width="1920"
     height="1080"
-    poster="/marketing/pitch-poster.webp"
+    poster="/marketing/pitch-poster-2.webp"
     aria-label="What Briefed does for your job search, in about a minute"
     aria-describedby="pitch-video-note"
     class="block aspect-video h-auto w-full rounded-card border border-border bg-surface"
   >
-    <source src="/marketing/pitch.mp4" type="video/mp4" />
+    <source src="/marketing/pitch-2.mp4" type="video/mp4" />
     <track kind="captions" src="/marketing/pitch.en.vtt" srclang="en" label="English" />
   </video>
   <div class="mt-2 text-sm text-muted-foreground">
