@@ -47,6 +47,7 @@ another tool, changes the policy too.
 |---|---|
 | `/`, `/docs`, `/privacy`, `/terms` | the prerendered page (`build/index.html`, `docs.html`, `privacy.html`, `terms.html`) |
 | `/_app/*`, `/brand/*`, `/marketing/*`, `/robots.txt`, `/sitemap.xml` | the file; `/_app/immutable/*` cached for a year |
+| a missing file under `/_app/`, `/brand/` or `/marketing/` | 404 with `static/404.html`, `Cache-Control: no-store`, see [Missing files](#missing-files) |
 | `/privacy/`, `/terms.html`, `/index.html` | 308 to this site's page |
 | anything else (`/login`, `/s/...`, `/job-postings/shared/...`, `/api/...`, `/mcp`, `/oauth/...`, mail links) | 308 to the same path and query on `https://app.briefed.cv` |
 
@@ -55,6 +56,19 @@ The redirect is a Pages Function (`functions/[[path]].ts`, logic in `functions/r
 would send the landing page itself to the app. `static/_routes.json` keeps the Function off this
 site's own files, so they never run code. Its include and exclude rules together stay under 100
 (Cloudflare's limit); a test checks both.
+
+## Missing files
+
+`static/404.html` must stay at the top of the build. Without it Pages takes the site for a
+single-page app and answers a missing file with the landing page and 200. During a release a server
+can be asked for a new script before it has it; that HTML then matched the `/_app/immutable/*` rule
+in `static/_headers` and was cached under the script's address for a year (2026-12-23, DD iyyn).
+With the file, Pages answers 404 with `no-store`, which it sets itself whatever `_headers` says, so
+the next load asks again. `pnpm build` fails when the file is missing. To check a deployment:
+
+```bash
+curl -sI https://briefed.cv/_app/immutable/missing.js | grep -iE '^HTTP|cache-control'   # 404, no-store
+```
 
 ## Links
 
