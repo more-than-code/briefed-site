@@ -1,4 +1,4 @@
-_Last updated: 23 December 2026_
+_Last updated: 24 December 2026_
 
 Briefed ([briefed.cv](https://briefed.cv)) helps you prepare for job applications: your career profile, CVs, applications, interview notes and conversations with an AI assistant. Briefed is run by an individual based in New Zealand, who is responsible for your personal information under the New Zealand Privacy Act 2020. This policy explains what we collect, why, and who processes it. Questions go to [support@briefed.cv](mailto:support@briefed.cv).
 
@@ -10,7 +10,8 @@ Briefed ([briefed.cv](https://briefed.cv)) helps you prepare for job application
 - **AI usage and resets.** How much of your plan's AI allowance you've used, and a record of each reset: when you used it and whether it came with your plan or was sent by Briefed. When Briefed sends you resets, we also record who sent them and a short internal note on why. That note isn't shown in the app, but it's included if you ask us for a copy of your data.
 - **Reports about Briefed.** If you send us a report about Briefed, we file what you wrote, the page you were on and the app version in Defect Drainer, the issue tracker we use. We send your role, not your name or email. If you add pictures, we send them as they are, without hidden details such as where a photo was taken, so check what they show first. We keep a copy linked to your account, and you can see the reports you sent in Briefed, under My reports.
 - **Technical data.** A session cookie that keeps you signed in, and the request logs our hosting providers keep to run and secure the service (such as IP address, browser and time of request). For each device you're signed in on, we keep the IP address and browser it signed in from and when it was last used, so Settings can list your devices and you can sign any of them out. That record is deleted when you sign out, sign that device out or reset your password, and soon after a device goes unused for 30 days.
-- **Usage statistics.** Vercel Web Analytics counts page visits: the kind of page (never its address, so no survey link, chat or file name), the referring site, and your country, browser, operating system and device type. It uses no cookies and stores nothing in your browser, and it cannot tell who you are or follow you to other sites.
+- **Usage statistics in the app.** Vercel Web Analytics counts page visits: the kind of page (never its address, so no survey link, chat or file name), the referring site, and your country, browser, operating system and device type. It uses no cookies and stores nothing in your browser, and it cannot tell who you are or follow you to other sites.
+- **Usage statistics on our public pages.** On the landing page, this policy and the terms, Cloudflare Web Analytics counts page visits and measures how quickly the page loads and responds. It records which page you opened, the page that linked you to it, your country, browser, operating system and device type, and those timings, including which part of the page was slow. It uses no cookies and stores nothing in your browser. Your browser sends this to Cloudflare, which receives your IP address with it, as with any web request. Cloudflare says it discards the address without storing it, and doesn't use it to identify you or follow you to other sites.
 
 We do not use advertising or third-party tracking cookies, and we do not sell your data.
 
@@ -136,8 +137,8 @@ Briefed's use and transfer of information received from Google APIs adheres to t
 
 ## Who processes your data
 
-- **Vercel** hosts the web app and API, and counts page visits (see Usage statistics).
-- **Cloudflare** runs the briefed.cv domain and the network in front of it, hosts the public pages (the landing page, this policy and the terms), and forwards email sent to support@briefed.cv.
+- **Vercel** hosts the web app and API, and counts page visits in the app (see Usage statistics in the app).
+- **Cloudflare** runs the briefed.cv domain and the network in front of it, hosts the public pages (the landing page, this policy and the terms), counts visits to them (see Usage statistics on our public pages), and forwards email sent to support@briefed.cv.
 - **Supabase** hosts the database and file storage where your account, content and uploaded files are kept. It also tells a chat you have open that something in it changed. For that, your browser connects to Supabase directly while the chat is open and in view, so Supabase receives your IP address and browser details. The signal says only that the chat changed. It carries none of the chat's text and no name or email.
 - **Google** provides Google sign-in, if you choose it, and Gmail, if you connect it.
 - **Resend** sends account emails, such as email verification.
