@@ -37,7 +37,7 @@
   path="/docs"
 />
 
-<div class="min-h-dvh bg-background text-foreground">
+<div class="relative min-h-dvh bg-background text-foreground">
   <SiteHeader />
   <main class="mx-auto w-full max-w-3xl px-4 pt-10 pb-16 sm:px-6">
     <h1 class="text-3xl font-semibold tracking-tight">Set up Briefed</h1>

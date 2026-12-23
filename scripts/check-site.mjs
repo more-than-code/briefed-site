@@ -3,7 +3,8 @@
 // - header: every page's header matches the header record (brand, page links, one button, menu);
 // - link previews: every page has the Open Graph and X large-card tags, with the shared image;
 // - hero: at most one picture, marked data-hero-picture;
-// - setup details: the Docs page shows no MCP address, transport or prompt; the header links to Docs;
+// - setup details: the landing page shows no MCP address, transport or prompt; the header links to Docs;
+// - page root: positioned, so hidden labels cannot add blank scroll after the footer;
 // - llms.txt: carries the Docs page's MCP URL and paste-ready prompt;
 // - words: no gated or planned wording, legal claims, private names or hosts.
 import { existsSync, readFileSync } from 'node:fs';
@@ -105,6 +106,10 @@ for (const [path, file] of Object.entries(pages)) {
   if (!/<details[^>]*header-menu[\s\S]*?<summary[^>]*>\s*Menu\s*<\/summary>/.test(header)) fail(`${path}: header has no Menu disclosure`);
   if (/github\.com/.test(header)) fail(`${path}: the header has a GitHub link, but the record's exception leaves it out`);
 
+  // body scrolls by itself (app.css), so an absolutely placed label (sr-only) with no positioned
+  // ancestor stretches the document past the footer.
+  if (!/<div class="relative min-h-dvh /.test(html)) fail(`${path}: the page's root element is not position: relative`);
+
   const title = html.match(/<title>([^<]*)<\/title>/)?.[1];
   if (!title) fail(`${path}: no <title>`);
   if (!meta(html, 'name', 'description')) fail(`${path}: no meta description`);
@@ -137,7 +142,7 @@ const llms = readFileSync(join(root, 'llms.txt'), 'utf8');
 if (!llms.startsWith(`# ${productName}\n`)) fail(`llms.txt must start with "# ${productName}"`);
 const pageMcp = decode(docsPage.match(/<code[^>]*data-mcp-url[^>]*>([\s\S]*?)<\/code>/)?.[1] ?? '');
 const pagePrompt = decode(docsPage.match(/<code[^>]*data-llms-prompt[^>]*>([\s\S]*?)<\/code>/)?.[1] ?? '');
-if (!pageMcp) fail('the landing shows no MCP server URL');
+if (!pageMcp) fail('the Docs page shows no MCP server URL');
 else if (!llms.includes(`Server URL: ${pageMcp}\n`)) fail(`llms.txt does not name the page's MCP URL ${pageMcp}`);
 if (!pagePrompt) fail('the Docs page shows no llms.txt prompt');
 else if (!llms.includes(`"${pagePrompt}"`)) fail(`llms.txt does not carry the page's prompt ${pagePrompt}`);

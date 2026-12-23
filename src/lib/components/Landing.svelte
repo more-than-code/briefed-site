@@ -105,7 +105,7 @@
 
 <SiteHead title={pageTitle} description={pageDescription} path="/" />
 
-<div class="min-h-dvh bg-background text-foreground">
+<div class="relative min-h-dvh bg-background text-foreground">
   <SiteHeader />
 
   <main>
