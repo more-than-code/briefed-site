@@ -54,6 +54,8 @@ video (Joe approved it on 2026-12-23, DD ak5m). It is part of the hero, so it ha
 - The page's text version says the same words as the captions. A new cut changes the video,
   captions, text version and [claims.md](claims.md) together, under new file names, because browsers
   and Cloudflare keep a file for up to four hours.
+- `pitch.mp4`, the first cut, stays in `static/marketing/`: the play button on Joe's portfolio
+  (joezhou.briefed.cv) links to it. Remove it only once that link points to `pitch-2.mp4`.
 - Everyone and every company in it is made up, and it says "Illustrative example" on screen.
 
 ## Header record

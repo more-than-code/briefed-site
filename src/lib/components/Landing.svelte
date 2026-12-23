@@ -26,7 +26,7 @@
   const steps = [
     {
       name: 'Tell Briefed about your work',
-      text: 'Paste a CV or answer questions in chat. That builds your career profile, the facts your CVs are written from.'
+      text: 'Paste a CV or answer questions in chat. This builds your career profile.'
     },
     {
       name: 'Add a job ad',
@@ -231,7 +231,7 @@
                 height="1192"
                 loading="lazy"
                 decoding="async"
-                class="h-auto w-full rounded-card border border-border"
+                class="screen h-auto w-full rounded-card border border-border"
               />
             </picture>
           {/each}
@@ -366,7 +366,6 @@
     border-radius: var(--radius-card);
   }
   .value-text {
-    flex: 1;
     padding: 1.25rem;
   }
   .value-text h3 {
@@ -378,6 +377,7 @@
   }
   .value-art {
     display: grid;
+    flex: 1;
     min-height: 11.5rem;
     align-content: center;
     padding: 1.25rem;
@@ -408,6 +408,13 @@
     max-width: 85%;
     padding: 0.5rem 0.875rem;
     border-radius: 1rem;
+  }
+
+  /* The wide screen is cut off at the bottom: fade it out, so it reads as going on. */
+  @media (min-width: 640px) {
+    .screen {
+      mask-image: linear-gradient(#000 82%, transparent);
+    }
   }
 
   /* Where it runs: left to right on wide screens, top to bottom on phones. */
