@@ -6,10 +6,11 @@ skill: its sections, header, claims and checks are in [landing.md](landing.md) a
 [claims.md](claims.md). The landing and privacy copy rests on bfd-backend behaviour (contact
 details reach the AI only as `{{MY_*}}` placeholders), so a change there changes this copy too.
 
-Every page shares one header (`SiteHeader.svelte`: brand, How it works, AI assistants, Sign in,
-and a Menu at 640 px and below), one footer (`SiteFooter.svelte`: Privacy Policy, Terms of
+Every page shares one header (`SiteHeader.svelte`: brand, How it works, Docs, Sign in,
+and a Menu at 640 px and below), one footer (`SiteFooter.svelte`: Docs, Privacy Policy, Terms of
 Service, llms.txt, Site source, Updated date) and one head (`SiteHead.svelte`: title,
-description, canonical and link previews). `/llms.txt` is a static file.
+description, canonical and link previews). `/llms.txt` is a static file. `/docs` (`DocsPage.svelte`)
+holds the setup steps, including the MCP address, which the landing page leaves out.
 
 The landing's video (`PitchVideo.svelte`) plays only when the visitor starts it, has captions and a
 text version, and is served from this site, not a video host. Nothing counts plays. Cloudflare Web

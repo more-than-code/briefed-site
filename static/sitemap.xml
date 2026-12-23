@@ -3,6 +3,7 @@
      Add a page here when a new public page ships. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://briefed.cv/</loc></url>
+  <url><loc>https://briefed.cv/docs</loc></url>
   <url><loc>https://briefed.cv/privacy</loc></url>
   <url><loc>https://briefed.cv/terms</loc></url>
 </urlset>

@@ -30,7 +30,7 @@
 
 <SiteHead title="{title} · Briefed" {description} {path} />
 
-<div class="min-h-dvh bg-background text-foreground">
+<div class="relative min-h-dvh bg-background text-foreground">
   <SiteHeader />
   <main class="mx-auto w-full max-w-3xl px-4 pt-6 pb-16 sm:px-6">
     <Button

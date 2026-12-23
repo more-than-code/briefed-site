@@ -12,7 +12,7 @@
 export const APP_ORIGIN = 'https://app.briefed.cv';
 
 /** This site's pages. Their files are served before this code runs (_routes.json). */
-const SITE_PAGES = new Set(['/', '/privacy', '/terms']);
+const SITE_PAGES = new Set(['/', '/docs', '/privacy', '/terms']);
 
 export function redirectTarget(requestUrl: string): string {
   const url = new URL(requestUrl);

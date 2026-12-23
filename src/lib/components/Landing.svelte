@@ -1,5 +1,4 @@
 <script lang="ts">
-  import LandingIllustration from '$lib/components/LandingIllustration.svelte';
   import PitchVideo from '$lib/components/PitchVideo.svelte';
   import SiteFooter from '$lib/components/SiteFooter.svelte';
   import SiteHead from '$lib/components/SiteHead.svelte';
@@ -7,99 +6,58 @@
   import { Button } from '@more-than-code/product-kit-web/button';
   import { Textarea } from '@more-than-code/product-kit-web/textarea';
   import SendIcon from '@lucide/svelte/icons/send';
-  import FileCheckIcon from '@lucide/svelte/icons/file-check';
-  import BriefcaseBusinessIcon from '@lucide/svelte/icons/briefcase-business';
-  import MicIcon from '@lucide/svelte/icons/mic';
-  import LibraryIcon from '@lucide/svelte/icons/library';
-  import { APP_ORIGIN, LLMS_PROMPT, MCP_URL, REGISTER_URL, SIGN_IN_URL, promptUrl } from '$lib/site';
+  import { REGISTER_URL, SIGN_IN_URL, promptUrl } from '$lib/site';
 
   /**
-   * What a visitor sees at `briefed.cv` (landing-page skill 0.7.0). The
+   * What a visitor sees at `briefed.cv` (landing-page skill 0.9.0). The
    * sections follow the section ranking table in docs/landing.md, and every
-   * claim has a row in docs/claims.md. This site has no session and calls no
+   * claim has a row in docs/claims.md. Setup details (the MCP address, the
+   * prompt for an assistant) are on /docs, never here. This site has no session and calls no
    * API: every way in is a link to the app (docs/behaviour.md). The only
    * script is the job-ad box, which opens Create account with the text in the
    * address fragment (a recorded exception to the skill's no-JavaScript rule).
    */
 
-  const pageTitle = 'Briefed · Tailored job applications from your real record';
+  const pageTitle = 'Briefed · Get briefed for every job';
   const pageDescription =
-    'Paste a job ad. Briefed writes a CV and cover letter from your own career profile, scores the CV, and tracks the application.';
+    'Applying for many jobs? Briefed sums up each job ad, writes a CV and cover letter from your own career record, tracks every application and helps you practise for the interview.';
 
-  /* The flow under the hero: one step per stage, cool to warm. Each step's
-     detail shows in the panel beside the flow on hover or focus (CSS only). */
+  /* How it works: one step per stage, cool to warm. */
   const steps = [
     {
-      name: 'Job ad',
-      short: 'Paste it, link it or add the PDF',
-      detail:
-        "Paste the ad's text, a link to it or a PDF. Briefed reads it in chat and fills in the company, role, location and dates for you to check."
+      name: 'Tell Briefed about your work',
+      text: 'Paste a CV or answer questions in chat.'
     },
     {
-      name: 'Saved posting',
-      short: 'Warning signs pointed out',
-      detail:
-        'When you save it, Briefed quotes any warning signs in the ad: no employer named, pay below the legal minimum wage, a request for money, ID or bank details before an interview, or a personal messaging app as the only contact.'
+      name: 'Add a job ad',
+      text: 'Paste text, a link or a PDF, then check what Briefed read.'
     },
     {
-      name: 'CV and cover letter',
-      short: 'Written from your profile',
-      detail:
-        'Briefed writes a CV and cover letter for this job from your career profile and a CV template. You read the draft, ask for changes, and save it when it is right.'
+      name: 'Read the draft',
+      text: 'Ask for changes until the CV or cover letter is right, then save it.'
     },
     {
-      name: 'Score',
-      short: 'Out of 100, with lines to fix',
-      detail:
-        "Briefed scores a saved CV for accuracy, fit, coverage, and length and format, and quotes each line to fix. A line your profile doesn't back up counts against accuracy."
-    },
-    {
-      name: 'Apply and track',
-      short: 'PDF download and status',
-      detail:
-        'Download the CV as a PDF named after you, the role and the date. Then track the application from Draft through Interviewing to Offer.'
+      name: 'Apply, then keep it up to date',
+      text: 'Download the PDF and apply. Then update the status.'
     }
   ];
 
   const limits = [
     {
-      lead: 'It sees your contact details only as placeholders.',
-      text: 'Your real name, email and phone number are filled in only on the CV or cover letter you print or download.'
+      lead: "Briefed's AI saves nothing without your yes.",
+      text: 'It proposes each job ad, CV or profile page in chat, and you approve it.'
     },
     {
-      lead: 'It is told to write only from your career profile.',
-      text: "When a CV is scored, any line your profile doesn't support is flagged for you to fix."
+      lead: 'It does not see your saved contact details.',
+      text: 'It sees stand-ins such as {{MY_NAME}}. The real ones appear when you view, print or download your CV or cover letter.'
     },
     {
-      lead: "Briefed's agent saves nothing without your yes.",
-      text: "Briefed's agent proposes each job posting, CV or profile page, and you approve it in chat."
+      lead: 'It does not find jobs or apply for you.',
+      text: 'You choose the jobs, and you send each application yourself.'
     },
     {
-      lead: 'Assistants you connect get only the permissions you tick.',
-      text: 'Each permission starts unticked, and you can disconnect an assistant in Settings at any time.'
-    }
-  ];
-
-  const features = [
-    {
-      icon: FileCheckIcon,
-      title: 'CVs and cover letters',
-      text: "Write a CV and cover letter for each job from your profile and your CV templates, see each CV's score, and download it as a PDF."
-    },
-    {
-      icon: BriefcaseBusinessIcon,
-      title: 'Job postings and applications',
-      text: 'Keep every job ad you save, with its warning signs, and see where each application stands, from Draft to Offer, Rejected or No reply.'
-    },
-    {
-      icon: MicIcon,
-      title: 'Interview rehearsal',
-      text: 'Prepare for an interview from your notes, then run a mock interview in chat.'
-    },
-    {
-      icon: LibraryIcon,
-      title: 'Your Library',
-      text: "Keep interview notes, PDFs and other files in folders that Briefed's chat can read."
+      lead: 'It can make mistakes.',
+      text: 'It is told to write only from your career profile, but read each draft before you send it.'
     }
   ];
 
@@ -118,12 +76,12 @@
     },
     {
       q: 'Can I delete my data?',
-      a: 'You can delete a job posting, CV or cover letter at any time. To delete your account and everything in it, email us from the address on the account and we do it within 30 days.'
+      a: 'You can delete a job ad, CV or cover letter at any time. To delete your account and everything in it, email us from the address on the account and we do it within 30 days.'
     }
   ];
 
   const starters = [
-    'Save a job ad from a link, PDF or pasted text',
+    'Help me set up my career profile',
     'Tailor my CV for a backend developer role',
     'Rehearse a system design interview I have next week'
   ];
@@ -147,100 +105,118 @@
 
 <SiteHead title={pageTitle} description={pageDescription} path="/" />
 
-<div class="min-h-dvh bg-background text-foreground">
+<div class="relative min-h-dvh bg-background text-foreground">
   <SiteHeader />
 
   <main>
     <!-- Hero: the value, one primary action the header doesn't carry, and one
-         secondary button to the top-ranked section. -->
-    <div class="mx-auto w-full max-w-5xl px-4 pt-12 pb-10 sm:px-6 sm:pt-20">
-      <h1 class="max-w-3xl text-3xl font-semibold tracking-tight text-balance sm:text-5xl">
-        Tailored job applications, written from your real record.
-      </h1>
-      <p class="mt-5 max-w-2xl text-base text-muted-foreground sm:text-lg">
-        Paste a job ad. Briefed saves it, writes a CV and cover letter from your career profile, scores the CV out of
-        100 and keeps track of the application. Briefed's agent saves nothing until you approve it.
+         secondary button to the top-ranked section. Short, so the picture under
+         it shows on the first screen. -->
+    <div data-hero class="mx-auto w-full max-w-5xl px-4 pt-8 pb-8 sm:px-6 sm:pt-12">
+      <h1 class="text-3xl font-semibold tracking-tight text-balance sm:text-5xl">Get briefed for every job.</h1>
+      <p class="mt-4 max-w-3xl text-base text-muted-foreground sm:text-lg">
+        Applying for many jobs means tailoring, tracking and preparing, again and again. Briefed sums up each job ad,
+        writes a CV from your real work record and points out what the record doesn't back up, shows where every application
+        stands and helps you practise for the interview.
       </p>
-      <div class="mt-8 flex flex-wrap gap-3">
+      <div class="mt-6 flex flex-wrap gap-3">
         <Button href={REGISTER_URL} size="lg" class="min-h-11" data-hero-primary>Create a free account</Button>
         <Button href="#how-it-works" size="lg" variant="outline" class="min-h-11">See how it works</Button>
       </div>
-      <div class="mt-10"><PitchVideo /></div>
+      <div class="mt-8"><PitchVideo /></div>
     </div>
 
-    <div class="mx-auto flex w-full max-w-5xl flex-col gap-16 px-4 pb-16 sm:px-6">
-      <!-- Rank 2, highlight: the picture of how it works, right under the hero and its video. -->
-      <section id="how-it-works" data-section aria-labelledby="how-it-works-title" class="rounded-card border border-border bg-surface p-4 sm:p-6">
-        <h2 id="how-it-works-title" class="text-xl font-semibold tracking-tight sm:text-2xl">
-          How Briefed turns a job ad into an application
+    <div class="mx-auto flex w-full max-w-5xl flex-col gap-16 px-4 pb-16 sm:gap-20 sm:px-6">
+      <!-- Highlight: what the visitor gets, one card per part of an application.
+           Each card's drawing is made up (Riley's jobs) and labelled. -->
+      <section id="value" data-section aria-labelledby="value-title">
+        <h2 id="value-title" class="text-xl font-semibold tracking-tight sm:text-2xl">
+          What Briefed does for each job you apply for
         </h2>
-        <div class="flow mt-5 grid gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-          <ol aria-label="Steps" class="grid gap-2 sm:grid-cols-5 lg:grid-cols-1">
-            {#each steps as step, i (step.name)}
-              <li class="step step-{i + 1} relative rounded-control border border-border bg-surface-raised">
-                <input type="radio" name="flow-step" id="flow-step-{i + 1}" class="sr-only" />
-                <label for="flow-step-{i + 1}" class="flex cursor-pointer items-start gap-3 p-3 sm:flex-col lg:flex-row">
-                  <span class="step-dot inline-flex size-8 shrink-0 items-center justify-center rounded-full text-sm font-semibold">{i + 1}</span>
-                  <span class="flex flex-col">
-                    <span class="text-sm font-semibold">{step.name}</span>
-                    <span class="text-sm text-muted-foreground">{step.short}</span>
-                  </span>
-                </label>
-                <span class="sr-only">{step.detail}</span>
-              </li>
-            {/each}
-          </ol>
-          <div aria-hidden="true" class="panel relative min-h-36 rounded-control border border-border bg-surface-raised p-4 text-sm">
-            <p class="hint text-muted-foreground">Point at or tap a step to see what Briefed does there.</p>
-            {#each steps as step, i (step.name)}
-              <div class="explain explain-{i + 1}">
-                <p class="font-semibold">{i + 1}. {step.name}</p>
-                <p class="mt-1 text-foreground">{step.detail}</p>
+        <ul class="mt-5 grid gap-4 md:grid-cols-2">
+          <li class="value-card">
+            <div class="value-text">
+              <h3>Sums up the job ad</h3>
+              <p>
+                The company, role, location and dates, plus lines to check before you apply, such as a request for money
+                or, once you say where you can work, a visa rule.
+              </p>
+            </div>
+            <div class="value-art" role="img" aria-label="Example: a job ad summed up, with one line that asks for a 50 dollar fee marked to check first.">
+              <div class="paper">
+                <p class="font-semibold">Support lead</p>
+                <p class="text-muted-foreground">Bluegum Desk · Brisbane</p>
+                <p class="text-muted-foreground">Closes 16 January</p>
+                <p class="mt-2 rounded-control bg-warning-muted px-2 py-1.5 text-warning">
+                  <span class="font-semibold">Check first:</span> “Pay a $50 registration fee with your application.”
+                </p>
               </div>
-            {/each}
-          </div>
-        </div>
+            </div>
+          </li>
+          <li class="value-card">
+            <div class="value-text">
+              <h3>Writes a CV and cover letter for it</h3>
+              <p>Both come from your own career profile. Score the CV, and Briefed quotes lines your profile doesn't back up.</p>
+            </div>
+            <div class="value-art" role="img" aria-label="Example: two CV lines. One is backed up by the profile. The other, led a team of 12, is not in the profile and is marked to fix.">
+              <div class="paper">
+                <p class="font-semibold">CV for Backend developer</p>
+                <p class="mt-2 rounded-control bg-success-muted px-2 py-1.5 text-success">
+                  “Built the booking service in Go” <span class="font-semibold whitespace-nowrap">In your profile</span>
+                </p>
+                <p class="mt-2 rounded-control bg-danger-muted px-2 py-1.5 text-danger">
+                  “Led a team of 12” <span class="font-semibold whitespace-nowrap">Not in your profile</span>
+                </p>
+              </div>
+            </div>
+          </li>
+          <li class="value-card">
+            <div class="value-text">
+              <h3>Shows where every application stands</h3>
+              <p>One list for all of them, from Draft to Offer. The CV you sent stays with it, unchanged.</p>
+            </div>
+            <div class="value-art" role="img" aria-label="Example: three applications. Backend developer is interviewing, Support lead is submitted, Team mentor has an offer.">
+              <div class="paper divide-y divide-border">
+                <p class="row"><span>Backend developer</span><span class="chip bg-warning-muted text-warning">Interviewing</span></p>
+                <p class="row"><span>Support lead</span><span class="chip bg-info-muted text-info">Submitted</span></p>
+                <p class="row"><span>Team mentor</span><span class="chip bg-success-muted text-success">Offer</span></p>
+              </div>
+            </div>
+          </li>
+          <li class="value-card">
+            <div class="value-text">
+              <h3>Helps you practise for the interview</h3>
+              <p>A written mock interview in chat, with questions made from your own notes, and the answers that need more work.</p>
+            </div>
+            <div class="value-art" role="img" aria-label="Example: a mock interview. Briefed asks about the booking service, and Riley answers.">
+              <div class="flex flex-col gap-2">
+                <p class="bubble self-start border border-border bg-background">What was hard about the booking service?</p>
+                <p class="bubble self-end bg-accent-muted text-foreground">Two people could book the same slot, so I…</p>
+              </div>
+            </div>
+          </li>
+        </ul>
+        <p class="mt-3 text-sm text-muted-foreground">Illustrative examples: the jobs, companies and CV lines are made up.</p>
       </section>
 
-      <!-- Rank 4: safety and limits, before the feature list. -->
-      <section id="safety" data-section aria-labelledby="safety-title" class="grid items-start gap-6 md:grid-cols-[auto_1fr]">
-        <div class="hidden md:block"><LandingIllustration /></div>
-        <div>
-          <h2 id="safety-title" class="text-xl font-semibold tracking-tight">What Briefed's AI can and cannot do</h2>
-          <ul class="mt-4 grid gap-3 text-sm text-muted-foreground sm:grid-cols-2">
-            {#each limits as item (item.lead)}
-              <li class="rounded-card border border-border p-4">
-                <strong class="block font-medium text-foreground">{item.lead}</strong>
-                {item.text}
-              </li>
-            {/each}
-          </ul>
-        </div>
-      </section>
-
-      <!-- Rank 5: what you can do. Icons at card level only. -->
-      <section id="features" data-section aria-labelledby="features-title">
-        <h2 id="features-title" class="text-xl font-semibold tracking-tight">What you can do in Briefed</h2>
-        <ul class="mt-4 grid gap-4 sm:grid-cols-2">
-          {#each features as feature (feature.title)}
-            <li class="flex gap-3 rounded-card border border-border p-4">
-              <span class="inline-flex size-10 shrink-0 items-center justify-center rounded-control bg-accent-muted text-accent">
-                <feature.icon class="size-5" aria-hidden="true" />
-              </span>
+      <!-- Rank 2: what the visitor does, then one real screen with a made-up
+           person's data (Riley Tane), 1280×800 at 2×, light and dark. -->
+      <section id="how-it-works" data-section aria-labelledby="how-it-works-title" class="rounded-card border border-border bg-surface p-4 sm:p-6">
+        <h2 id="how-it-works-title" class="text-xl font-semibold tracking-tight sm:text-2xl">How to use Briefed, step by step</h2>
+        <ol class="steps mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {#each steps as step, i (step.name)}
+            <li class="step-{i + 1} flex gap-3 lg:flex-col">
+              <span aria-hidden="true" class="step-dot inline-flex size-8 shrink-0 items-center justify-center rounded-full text-sm font-semibold"
+                >{i + 1}</span
+              >
               <span>
-                <span class="block text-sm font-semibold">{feature.title}</span>
-                <span class="mt-1 block text-sm text-muted-foreground">{feature.text}</span>
+                <span class="block font-semibold">{step.name}</span>
+                <span class="mt-1 block text-sm text-muted-foreground">{step.text}</span>
               </span>
             </li>
           {/each}
-        </ul>
-      </section>
-
-      <!-- Rank 6: an example. A screenshot of Briefed with a made-up person's
-           data (Riley Tane), 1280×800 at 2×, light and dark. -->
-      <section id="example" data-section aria-labelledby="example-title">
-        <h2 id="example-title" class="text-xl font-semibold tracking-tight">A CV tailored to one job ad</h2>
-        <figure class="mt-4">
+        </ol>
+        <figure class="mt-6">
           <div class="relative">
             <img
               src="/marketing/landing-preview-light.webp"
@@ -249,7 +225,7 @@
               height="1600"
               loading="lazy"
               decoding="async"
-              class="h-auto w-full rounded-card border border-border dark:hidden"
+              class="h-auto w-full max-sm:aspect-[3/4] max-sm:object-cover max-sm:object-right rounded-card border border-border dark:hidden"
             />
             <img
               src="/marketing/landing-preview-dark.webp"
@@ -258,66 +234,55 @@
               height="1600"
               loading="lazy"
               decoding="async"
-              class="hidden h-auto w-full rounded-card border border-border dark:block"
+              class="hidden h-auto w-full max-sm:aspect-[3/4] max-sm:object-cover max-sm:object-right rounded-card border border-border dark:block"
             />
-            <span class="absolute top-2 right-2 rounded-full border border-border bg-background px-2 py-0.5 text-xs text-muted-foreground"
-              >Illustrative interface</span
-            >
           </div>
           <figcaption class="mt-2 text-sm text-muted-foreground">
-            A made-up applicant, Riley, asks for a CV for a job at a made-up company. The draft is written from Riley's
-            own profile and waits for review before anything is saved.
+            Illustrative interface. Step 3: a made-up applicant, Riley, reads a CV draft. It is saved only when Riley
+            says so.
           </figcaption>
         </figure>
       </section>
 
-      <!-- Rank 3: the agent path. llms.txt and the MCP server. -->
+      <!-- Rank 3: where it runs, and the visitor's own assistant. The setup
+           itself is on /docs. -->
       <section id="assistants" data-section aria-labelledby="assistants-title">
-        <h2 id="assistants-title" class="text-xl font-semibold tracking-tight">Use Briefed from your own AI assistant</h2>
-        <p class="mt-2 max-w-2xl text-sm text-muted-foreground">
-          Briefed works with AI assistants that support MCP, the Model Context Protocol. Your assistant can read your job
-          postings, profile and Library, and, with the permissions you tick, save CVs, track applications, download a CV
-          as a PDF or chat with Briefed's own agent.
+        <h2 id="assistants-title" class="text-xl font-semibold tracking-tight sm:text-2xl">
+          Use Briefed in your browser or from your AI assistant
+        </h2>
+        <p class="mt-3 max-w-3xl text-muted-foreground">
+          Already use an AI assistant? If it can connect to other apps, it can read your saved jobs and profile in
+          Briefed and, with the permissions you tick, save CVs and update your applications.
         </p>
-        <div class="mt-4 grid gap-4 md:grid-cols-2">
-          <div class="flex flex-col rounded-card border border-border p-4">
-            <h3 class="text-sm font-semibold">Let your assistant set it up</h3>
-            <p class="mt-1 text-sm text-muted-foreground">Paste this into your assistant:</p>
-            <code data-llms-prompt class="mt-2 block rounded-control bg-surface-muted p-3 text-sm break-words whitespace-pre-wrap select-all"
-              >{LLMS_PROMPT}</code
-            >
-            <div class="mt-auto pt-4">
-              <Button href="/llms.txt" variant="outline" class="min-h-11">Open llms.txt</Button>
-            </div>
+        <div class="where mt-5" role="img" aria-label="You work in your browser or your AI assistant. Both use Briefed, which keeps your career profile, job ads, CVs and applications. You send each application to the employer yourself.">
+          <div class="grid gap-3">
+            <div class="box"><strong>Your browser</strong><span>Chat, read and approve</span></div>
+            <div class="box"><strong>Your AI assistant</strong><span>With the permissions you tick</span></div>
           </div>
-          <div class="flex flex-col rounded-card border border-border p-4">
-            <h3 class="text-sm font-semibold">Connect over MCP</h3>
-            <dl class="mt-2 grid gap-2 text-sm">
-              <div>
-                <dt class="text-muted-foreground">Server URL</dt>
-                <dd><code data-mcp-url class="rounded-control bg-surface-muted px-1.5 py-0.5 break-all select-all">{MCP_URL}</code></dd>
-              </div>
-              <div>
-                <dt class="text-muted-foreground">Transport</dt>
-                <dd>Streamable HTTP</dd>
-              </div>
-              <div>
-                <dt class="text-muted-foreground">Sign-in</dt>
-                <dd>OAuth with your Briefed account. You tick what the assistant may do, and disconnect it in Settings, Connected apps.</dd>
-              </div>
-            </dl>
-            <div class="mt-auto pt-4">
-              <Button href="{APP_ORIGIN}/settings/mcp" variant="outline" class="min-h-11" target="_blank" rel="noopener"
-                >Read the setup guide<span class="sr-only"> (opens in a new tab)</span></Button
-              >
-            </div>
-          </div>
+          <span class="arrow">↔</span>
+          <div class="box box-main"><strong>Briefed</strong><span>Your career profile, job ads, CVs, cover letters and applications</span></div>
+          <span class="arrow">→</span>
+          <div class="box"><strong>The employer</strong><span>Gets the CV and letter you send</span></div>
         </div>
+        <Button href="/docs#assistant" variant="outline" class="mt-5 min-h-11">Connect your AI assistant</Button>
       </section>
 
-      <!-- Rank 7, expander. -->
+      <!-- Rank 4: safety and limits. -->
+      <section id="safety" data-section aria-labelledby="safety-title">
+        <h2 id="safety-title" class="text-xl font-semibold tracking-tight sm:text-2xl">What Briefed's AI can and cannot do</h2>
+        <ul class="mt-4 grid gap-3 text-sm text-muted-foreground sm:grid-cols-2">
+          {#each limits as item (item.lead)}
+            <li class="rounded-card border border-border p-4">
+              <strong class="block font-medium text-foreground">{item.lead}</strong>
+              {item.text}
+            </li>
+          {/each}
+        </ul>
+      </section>
+
+      <!-- Rank 5, expander. -->
       <section id="faq" data-section aria-labelledby="faq-title">
-        <h2 id="faq-title" class="text-xl font-semibold tracking-tight">Questions before you sign up</h2>
+        <h2 id="faq-title" class="text-xl font-semibold tracking-tight sm:text-2xl">Questions before you sign up</h2>
         <div class="mt-4 divide-y divide-border rounded-card border border-border">
           {#each faq as item (item.q)}
             <details class="group px-4">
@@ -330,7 +295,7 @@
 
       <!-- Rank 1, closing band: the job-ad box and starters open Create account. -->
       <section id="start" data-section aria-labelledby="start-title" class="max-w-3xl">
-        <h2 id="start-title" class="text-xl font-semibold tracking-tight">Start with your next job ad</h2>
+        <h2 id="start-title" class="text-xl font-semibold tracking-tight sm:text-2xl">Start with your next job ad</h2>
         <!-- relative: the hidden label (absolute) is placed inside the form, not
              against the whole document, which would stretch it into a second scroll. -->
         <form class="relative mt-4" onsubmit={submit}>
@@ -354,6 +319,7 @@
             </Button>
           </div>
         </form>
+        <p class="mt-2 text-sm text-muted-foreground">Next, you create a free account. Your text goes with you.</p>
         <ul class="mt-4 flex flex-col gap-2">
           {#each starters as starter (starter)}
             <li>
@@ -379,77 +345,110 @@
 </div>
 
 <style>
-  /* Flow stages, cool to warm (docs/landing.md, Palette). Site-only: the
+  /* In-page links land with the title below the sticky header. */
+  section[data-section] {
+    scroll-margin-top: 5rem;
+  }
+
+  /* Step stages, cool to warm (docs/landing.md, Palette). Site-only: the
      app's tokens in app.css stay byte-identical with the app's. */
-  .flow {
-    --stage-1: light-dark(oklch(0.48 0.12 235), oklch(0.8 0.1 235));
-    --stage-1-tint: light-dark(oklch(0.955 0.03 235), oklch(0.3 0.05 235));
-    --stage-2: light-dark(oklch(0.48 0.15 268), oklch(0.8 0.1 268));
-    --stage-2-tint: light-dark(oklch(0.955 0.03 268), oklch(0.3 0.06 268));
-    --stage-3: light-dark(oklch(0.48 0.15 305), oklch(0.8 0.1 305));
-    --stage-3-tint: light-dark(oklch(0.955 0.03 305), oklch(0.3 0.06 305));
-    --stage-4: light-dark(oklch(0.5 0.15 0), oklch(0.8 0.1 0));
-    --stage-4-tint: light-dark(oklch(0.955 0.03 0), oklch(0.3 0.06 0));
-    --stage-5: light-dark(oklch(0.5 0.12 45), oklch(0.82 0.1 60));
-    --stage-5-tint: light-dark(oklch(0.96 0.035 60), oklch(0.31 0.05 50));
-  }
-  .step {
-    transition:
-      opacity 150ms,
-      transform 150ms;
-  }
-  .step:has(input:focus-visible) {
-    box-shadow: 0 0 0 2px var(--ring);
-  }
-  .step-1 .step-dot { color: var(--stage-1); background: var(--stage-1-tint); }
-  .step-2 .step-dot { color: var(--stage-2); background: var(--stage-2-tint); }
-  .step-3 .step-dot { color: var(--stage-3); background: var(--stage-3-tint); }
-  .step-4 .step-dot { color: var(--stage-4); background: var(--stage-4-tint); }
-  .step-5 .step-dot { color: var(--stage-5); background: var(--stage-5-tint); }
+  .step-1 .step-dot { color: light-dark(oklch(0.48 0.12 235), oklch(0.8 0.1 235)); background: light-dark(oklch(0.955 0.03 235), oklch(0.3 0.05 235)); }
+  .step-2 .step-dot { color: light-dark(oklch(0.48 0.15 268), oklch(0.8 0.1 268)); background: light-dark(oklch(0.955 0.03 268), oklch(0.3 0.06 268)); }
+  .step-3 .step-dot { color: light-dark(oklch(0.48 0.15 305), oklch(0.8 0.1 305)); background: light-dark(oklch(0.955 0.03 305), oklch(0.3 0.06 305)); }
+  .step-4 .step-dot { color: light-dark(oklch(0.5 0.12 45), oklch(0.82 0.1 60)); background: light-dark(oklch(0.96 0.035 60), oklch(0.31 0.05 50)); }
 
-  /* A step is active while pointed at; otherwise the one picked (tap, click
-     or arrow keys on the radio group) stays active. The active step lifts,
-     the rest fade, and the panel shows its detail in its stage colour. */
-  .flow:has(.step:hover, input:checked) .step:not(:hover, :has(input:checked)) {
-    opacity: 0.55;
+  .value-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
   }
-  .flow:has(.step:hover) .step:has(input:checked):not(:hover) {
-    opacity: 0.55;
+  .value-text {
+    flex: 1;
+    padding: 1.25rem;
   }
-  .step:hover,
-  .flow:not(:has(.step:hover)) .step:has(input:checked) {
-    transform: translateY(-2px);
+  .value-text h3 {
+    font-weight: 600;
   }
-  .explain {
-    display: none;
+  .value-text p {
+    margin-top: 0.25rem;
+    color: var(--muted-foreground);
   }
-  .flow:has(.step:hover, input:checked) .hint {
-    display: none;
+  .value-art {
+    display: grid;
+    min-height: 11.5rem;
+    align-content: center;
+    padding: 1.25rem;
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+    font-size: 0.875rem;
+    line-height: 1.4;
   }
-  .flow:has(.step-1:hover) .explain-1,
-  .flow:has(.step-2:hover) .explain-2,
-  .flow:has(.step-3:hover) .explain-3,
-  .flow:has(.step-4:hover) .explain-4,
-  .flow:has(.step-5:hover) .explain-5,
-  .flow:not(:has(.step:hover)):has(#flow-step-1:checked) .explain-1,
-  .flow:not(:has(.step:hover)):has(#flow-step-2:checked) .explain-2,
-  .flow:not(:has(.step:hover)):has(#flow-step-3:checked) .explain-3,
-  .flow:not(:has(.step:hover)):has(#flow-step-4:checked) .explain-4,
-  .flow:not(:has(.step:hover)):has(#flow-step-5:checked) .explain-5 {
-    display: block;
+  .paper {
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-control);
+    background: var(--background);
   }
-  .flow:has(.step-1:hover, #flow-step-1:checked) .panel { border-color: var(--stage-1); }
-  .flow:has(.step-2:hover, #flow-step-2:checked) .panel { border-color: var(--stage-2); }
-  .flow:has(.step-3:hover, #flow-step-3:checked) .panel { border-color: var(--stage-3); }
-  .flow:has(.step-4:hover, #flow-step-4:checked) .panel { border-color: var(--stage-4); }
-  .flow:has(.step-5:hover, #flow-step-5:checked) .panel { border-color: var(--stage-5); }
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.5rem 0;
+  }
+  .chip {
+    padding: 0.125rem 0.5rem;
+    border-radius: 999px;
+    font-weight: 500;
+  }
+  .bubble {
+    max-width: 85%;
+    padding: 0.5rem 0.875rem;
+    border-radius: 1rem;
+  }
 
-  @media (prefers-reduced-motion: reduce) {
-    .step {
-      transition: none;
+  /* Where it runs: left to right on wide screens, top to bottom on phones. */
+  .where {
+    display: grid;
+    align-items: center;
+    gap: 0.75rem;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.2fr) auto minmax(0, 1fr);
+  }
+  .box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    padding: 1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    font-size: 0.875rem;
+  }
+  .box strong {
+    font-size: 1rem;
+    font-weight: 600;
+  }
+  .box span {
+    color: var(--muted-foreground);
+  }
+  .box-main {
+    align-self: stretch;
+    justify-content: center;
+    border-color: var(--accent);
+    background: var(--accent-muted);
+  }
+  .arrow {
+    color: var(--muted-foreground);
+    font-size: 1.25rem;
+    text-align: center;
+  }
+  @media (max-width: 767px) {
+    .where {
+      grid-template-columns: minmax(0, 1fr);
     }
-    .step {
-      transform: none !important;
+    .arrow {
+      transform: rotate(90deg);
     }
   }
 </style>

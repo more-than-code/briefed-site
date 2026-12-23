@@ -45,7 +45,7 @@ another tool, changes the policy too.
 
 | Path | Answer |
 |---|---|
-| `/`, `/privacy`, `/terms` | the prerendered page (`build/index.html`, `privacy.html`, `terms.html`) |
+| `/`, `/docs`, `/privacy`, `/terms` | the prerendered page (`build/index.html`, `docs.html`, `privacy.html`, `terms.html`) |
 | `/_app/*`, `/brand/*`, `/marketing/*`, `/robots.txt`, `/sitemap.xml` | the file; `/_app/immutable/*` cached for a year |
 | `/privacy/`, `/terms.html`, `/index.html` | 308 to this site's page |
 | anything else (`/login`, `/s/...`, `/job-postings/shared/...`, `/api/...`, `/mcp`, `/oauth/...`, mail links) | 308 to the same path and query on `https://app.briefed.cv` |

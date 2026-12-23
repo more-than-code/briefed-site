@@ -4,7 +4,7 @@
   <rect width="1200" height="630" fill="#ffffff"/>
   <rect x="0" y="0" width="1200" height="12" fill="#4f46c8"/>
   <image href="../brand/lockup-light.svg" x="96" y="120" width="440" height="85"/>
-  <text x="96" y="330" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="58" font-weight="600" fill="#16181E">Tailored job applications,</text>
-  <text x="96" y="404" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="58" font-weight="600" fill="#16181E">written from your real record.</text>
-  <text x="96" y="510" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="32" fill="#5b5f6b">CVs, cover letters, CV scores and application tracking · briefed.cv</text>
+  <text x="96" y="330" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="84" font-weight="600" fill="#16181E">Get briefed</text>
+  <text x="96" y="426" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="84" font-weight="600" fill="#16181E">for every job.</text>
+  <text x="96" y="510" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="32" fill="#5b5f6b">A CV, tracking and interview practice for each application · briefed.cv</text>
 </svg>

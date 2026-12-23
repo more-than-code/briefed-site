@@ -9,7 +9,7 @@
   let { title, description, path }: { title: string; description: string; path: string } = $props();
 
   const url = $derived(`${SITE_ORIGIN}${path}`);
-  const imageAlt = `${PRODUCT_NAME}: tailored job applications, written from your real record.`;
+  const imageAlt = `${PRODUCT_NAME}: get briefed for every job.`;
 </script>
 
 <svelte:head>

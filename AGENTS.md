@@ -1,10 +1,10 @@
 # briefed-site
 
-Briefed's public site at https://briefed.cv: landing (`/`), Privacy Policy (`/privacy`), Terms of
+Briefed's public site at https://briefed.cv: landing (`/`), Docs (`/docs`), Privacy Policy (`/privacy`), Terms of
 Service (`/terms`). SvelteKit with adapter-static, every page prerendered, published by
 Cloudflare Pages from `main`. The app is `app.briefed.cv` (bfd-backend); every other path here
 answers 308 to it. Hosting and redirects: `docs/hosting.md`. Behaviour: `docs/behaviour.md`.
-The landing page follows Skill Forge's `landing-page` skill: its section ranking table, header
+The landing page follows the `more-than-code/landing-page` skill, so setup details go on `/docs`: its section ranking table, header
 record and exceptions are in `docs/landing.md`, and every claim on the page or in `static/llms.txt`
 needs a row in `docs/claims.md` with its proof on bfd-backend `main`. A change to the sections or
 header changes those tables in the same PR.
