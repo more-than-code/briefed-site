@@ -8,7 +8,7 @@ One row per claim on the landing page (`src/lib/components/Landing.svelte`), the
 | Claim | Proof |
 |---|---|
 | Saves a job ad from pasted text, a link or a PDF, and fills in company, role, location and dates to check | home chat posting tools (`server/internal/routes/hometools*.go`), `server/internal/pdftext`; release notes 0.19.0 (country check) |
-| Quotes warning signs: no employer named, pay below the legal minimum wage, money/ID/bank details before an interview, personal messaging app only | `docs/posting-checks.md` (approved 2026-11-01, minimum wage only), `server/internal/postings/checks.go` |
+| Quotes warning signs, such as a request for money: no employer named, pay below the legal minimum wage, money/ID/bank details before an interview, personal messaging app only | `docs/posting-checks.md` (approved 2026-11-01, minimum wage only), `server/internal/postings/checks.go` |
 | Writes a CV and cover letter for a job from the career profile and a CV template | `docs/cover-letters.md`, `docs/cv-template-precedence.md`, CV writing skill (`docs/skills.md`) |
 | Scores a saved CV out of 100 for accuracy, fit, coverage, and length and format, quoting lines to fix | `docs/cv-scores.md`, `server/internal/cvreview/rubric.json` |
 | A line the profile doesn't back up counts against accuracy (is flagged) | `rubric.json` accuracy checks ("…the profile does not support") |
@@ -16,11 +16,11 @@ One row per claim on the landing page (`src/lib/components/Landing.svelte`), the
 | Tracks applications: Draft, Submitted, In review, Interviewing, Offer, Rejected, Withdrawn, No reply | `docs/career.md` (Applications, migration 053) |
 | Interview rehearsal: prepare from your notes, then a mock interview in chat | `web/src/lib/skill-command.ts` (Rehearsal skill), `server/internal/skills/files/rehearsal/SKILL.md` |
 | Library: notes, PDFs and files in folders the chat can read | `docs/career.md` (Library, `chatReadable` for Markdown, text and PDF) |
-| Contact details reach the AI only as placeholders; real ones only on the printed or downloaded CV or cover letter | `docs/account-pii-placeholders.md`; `server/internal/cvpdf`; MCP server instructions; privacy policy |
+| Contact details reach the AI only as placeholders; real ones appear when you view, print or download a CV or cover letter | `docs/account-pii-placeholders.md`; `server/internal/cvpdf`; MCP server instructions; privacy policy |
 | Briefed's agent proposes each posting, CV or profile page, and you approve it in chat | MCP server instructions ("anything it proposes waits for the user to approve it"), chat proposal tools |
 | Connected assistants get only the permissions you tick; only reading job postings, profile and Library starts ticked; disconnect in Settings, Connected apps | `web/src/routes/oauth/consent/+page.svelte` (`checked={scope === 'record:read'}`), `docs/mcp.md` (scopes; revoking in Settings → Connected apps). Corrected 2026-12-23: the page said each permission starts unticked |
-| A connected assistant's edits and deletes wait for your approval by default | release notes 0.28.0 (Approve MCP changes in Briefed), `docs/mcp.md` (Approving changes) |
-| Quotes lines to check before you apply, such as a work visa rule (needs the profile's "Where you can work") | `docs/check-before-applying.md`, `server/internal/postings/fit.go`, `web/src/lib/components/FitCheckBox.svelte` |
+| A connected assistant's edits and deletes wait for your approval by default; new records save at once | release notes 0.28.0 (Approve MCP changes in Briefed), `docs/mcp.md` (Approving changes) |
+| Quotes lines to check before you apply, such as a visa rule once you say where you can work (needs the profile's "Where you can work") | `docs/check-before-applying.md`, `server/internal/postings/fit.go`, `web/src/lib/components/FitCheckBox.svelte` |
 | The CV sent with an application stays unchanged | `docs/career.md` ("Keep never changes a document that went out with an application past Draft"), release notes 0.32.0 and 0.33.0 |
 | A written mock interview, with the answers that need more work | `server/internal/skills/files/rehearsal/SKILL.md` (Drill; "a short list of answers that were thin") |
 | Does not find jobs or send applications; can make mistakes | no job feed or submit route in `server/internal/routes`; `docs/cv-scores.md` (a model finds the problems) |

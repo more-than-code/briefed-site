@@ -1,5 +1,4 @@
 <script lang="ts">
-  import LandingIllustration from '$lib/components/LandingIllustration.svelte';
   import PitchVideo from '$lib/components/PitchVideo.svelte';
   import SiteFooter from '$lib/components/SiteFooter.svelte';
   import SiteHead from '$lib/components/SiteHead.svelte';
@@ -27,30 +26,30 @@
   const steps = [
     {
       name: 'Tell Briefed about your work',
-      text: 'Paste a CV or answer questions in chat. This becomes your career profile, which every CV is written from.'
+      text: 'Paste a CV or answer questions in chat to fill in your career profile.'
     },
     {
       name: 'Add a job ad',
-      text: 'Paste the text, a link or a PDF. Check what Briefed read from it, then save it.'
+      text: 'Paste the text, a link or a PDF, and check what Briefed read from it.'
     },
     {
       name: 'Read the draft',
-      text: 'Ask for a CV or cover letter for that job. Ask for changes until it is right, then save it.'
+      text: 'Ask for changes until the CV or cover letter is right, then save it.'
     },
     {
       name: 'Apply, then keep it up to date',
-      text: 'Download the PDF and send it yourself. Tell Briefed when you hear back, and practise before the interview.'
+      text: 'Download the PDF and apply. Update the status when you hear back.'
     }
   ];
 
   const limits = [
     {
       lead: "Briefed's AI saves nothing without your yes.",
-      text: 'It proposes each job posting, CV or profile page in chat, and you approve it.'
+      text: 'It proposes each job ad, CV or profile page in chat, and you approve it.'
     },
     {
-      lead: 'It sees your saved contact details only as placeholders.',
-      text: 'Your real name, email and phone number are filled in only on the CV or cover letter you print or download.'
+      lead: 'It does not see your saved contact details.',
+      text: 'It sees stand-ins such as {{MY_NAME}}. The real ones appear when you view, print or download your CV or cover letter.'
     },
     {
       lead: 'It does not find jobs or apply for you.',
@@ -77,12 +76,12 @@
     },
     {
       q: 'Can I delete my data?',
-      a: 'You can delete a job posting, CV or cover letter at any time. To delete your account and everything in it, email us from the address on the account and we do it within 30 days.'
+      a: 'You can delete a job ad, CV or cover letter at any time. To delete your account and everything in it, email us from the address on the account and we do it within 30 days.'
     }
   ];
 
   const starters = [
-    'Save a job ad from a link, PDF or pasted text',
+    'Help me set up my career profile',
     'Tailor my CV for a backend developer role',
     'Rehearse a system design interview I have next week'
   ];
@@ -117,7 +116,7 @@
       <h1 class="text-3xl font-semibold tracking-tight text-balance sm:text-5xl">Get briefed for every job.</h1>
       <p class="mt-4 max-w-3xl text-base text-muted-foreground sm:text-lg">
         Applying for many jobs means tailoring, tracking and preparing, again and again. Briefed sums up each job ad,
-        writes a CV from your real record and points out what the record doesn't back up, shows where every application
+        writes a CV from your real work record and points out what the record doesn't back up, shows where every application
         stands and helps you practise for the interview.
       </p>
       <div class="mt-6 flex flex-wrap gap-3">
@@ -139,17 +138,17 @@
             <div class="value-text">
               <h3>Sums up the job ad</h3>
               <p>
-                The company, role, location and dates, plus lines to check before you apply, such as a work visa rule or
-                a request for money.
+                The company, role, location and dates, plus lines to check before you apply, such as a request for money
+                or, once you say where you can work, a visa rule.
               </p>
             </div>
-            <div class="value-art" role="img" aria-label="Example: a job ad summed up, with one line about the right to work in New Zealand marked to check first.">
+            <div class="value-art" role="img" aria-label="Example: a job ad summed up, with one line that asks for a 50 dollar fee marked to check first.">
               <div class="paper">
-                <p class="font-semibold">Backend developer</p>
-                <p class="text-muted-foreground">Harbour Foods · Wellington</p>
+                <p class="font-semibold">Support lead</p>
+                <p class="text-muted-foreground">Bluegum Desk · Brisbane</p>
                 <p class="text-muted-foreground">Closes 16 January</p>
                 <p class="mt-2 rounded-control bg-warning-muted px-2 py-1.5 text-warning">
-                  <span class="font-semibold">Check first:</span> “You must have the right to work in New Zealand.”
+                  <span class="font-semibold">Check first:</span> “Pay a $50 registration fee with your application.”
                 </p>
               </div>
             </div>
@@ -239,8 +238,8 @@
             />
           </div>
           <figcaption class="mt-2 text-sm text-muted-foreground">
-            Illustrative interface. Step 3: a made-up applicant, Riley, reads a CV draft beside the chat. It is saved
-            only when Riley says so.
+            Illustrative interface. Step 3: a made-up applicant, Riley, reads a CV draft. It is saved only when Riley
+            says so.
           </figcaption>
         </figure>
       </section>
@@ -269,19 +268,16 @@
       </section>
 
       <!-- Rank 4: safety and limits. -->
-      <section id="safety" data-section aria-labelledby="safety-title" class="grid items-center gap-6 md:grid-cols-[auto_1fr]">
-        <div class="hidden md:block"><LandingIllustration /></div>
-        <div>
-          <h2 id="safety-title" class="text-xl font-semibold tracking-tight sm:text-2xl">What Briefed's AI can and cannot do</h2>
-          <ul class="mt-4 grid gap-3 text-sm text-muted-foreground sm:grid-cols-2">
-            {#each limits as item (item.lead)}
-              <li class="rounded-card border border-border p-4">
-                <strong class="block font-medium text-foreground">{item.lead}</strong>
-                {item.text}
-              </li>
-            {/each}
-          </ul>
-        </div>
+      <section id="safety" data-section aria-labelledby="safety-title">
+        <h2 id="safety-title" class="text-xl font-semibold tracking-tight sm:text-2xl">What Briefed's AI can and cannot do</h2>
+        <ul class="mt-4 grid gap-3 text-sm text-muted-foreground sm:grid-cols-2">
+          {#each limits as item (item.lead)}
+            <li class="rounded-card border border-border p-4">
+              <strong class="block font-medium text-foreground">{item.lead}</strong>
+              {item.text}
+            </li>
+          {/each}
+        </ul>
       </section>
 
       <!-- Rank 5, expander. -->
@@ -323,6 +319,7 @@
             </Button>
           </div>
         </form>
+        <p class="mt-2 text-sm text-muted-foreground">Next, you create a free account. Your text goes with you.</p>
         <ul class="mt-4 flex flex-col gap-2">
           {#each starters as starter (starter)}
             <li>
@@ -348,6 +345,11 @@
 </div>
 
 <style>
+  /* In-page links land with the title below the sticky header. */
+  section[data-section] {
+    scroll-margin-top: 5rem;
+  }
+
   /* Step stages, cool to warm (docs/landing.md, Palette). Site-only: the
      app's tokens in app.css stay byte-identical with the app's. */
   .step-1 .step-dot { color: light-dark(oklch(0.48 0.12 235), oklch(0.8 0.1 235)); background: light-dark(oklch(0.955 0.03 235), oklch(0.3 0.05 235)); }

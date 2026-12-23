@@ -21,6 +21,7 @@
     'Read your saved job postings, career profile and Library.',
     'Save and change job postings, applications, CVs, cover letters and notes.',
     'Download a CV or cover letter as a PDF. The PDF holds your real contact details.',
+    'Delete job postings, applications, CVs and cover letters.',
     "Chat with Briefed's own AI, which uses your AI allowance."
   ];
   const cannot = [
@@ -95,7 +96,10 @@
       <ul>
         {#each cannot as item (item)}<li>{item}</li>{/each}
       </ul>
-      <p>By default, an assistant's edits and deletes wait until you approve them in Briefed.</p>
+      <p>
+        By default, an assistant's edits and deletes wait until you approve them in Briefed. New records save at once,
+        unless you turn on approval for them too.
+      </p>
       <p>
         You can see what each assistant did, and disconnect it, in Settings, Connected apps. The full list of permissions
         and tools is in Briefed, after you sign in.

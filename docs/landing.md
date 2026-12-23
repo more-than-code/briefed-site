@@ -46,8 +46,8 @@ video (Joe approved it on 2026-12-23, DD ak5m). It is part of the hero, so it ha
 
 - Files, in `static/marketing/`: `pitch.mp4` (1920x1080, H.264 and AAC, 7.7 MB; Cloudflare Pages
   takes files up to 25 MB), `pitch-poster.webp` (the still picture) and `pitch.en.vtt` (captions).
-- It has sound, so it never plays by itself. The browser draws the play button; the still picture
-  has none and keeps its middle clear for it.
+- It has sound, so it never plays by itself. Safari draws a play button over the still picture, so
+  the picture has none; Chrome draws only its bottom bar, so a line above says it is a video.
 - The page's text version says the same words as the captions. A new cut changes the video,
   captions, text version and [claims.md](claims.md) together, under new file names, because browsers
   and Cloudflare keep a file for up to four hours.
@@ -73,6 +73,8 @@ dark navy and would vanish on the dark background).
 
 ## Other exceptions to the skill
 
+- **Phone menu:** a line of script closes it when a link in it is tapped, so it doesn't cover the section
+  it opens. Without script it works and stays open.
 - **Client JavaScript:** the job-ad box and its starters need a small script to open Create account
   with the text in the address fragment (DD mfz3); the theme reader in `app.html` stays too (Joe,
   2026-12-21). Everything else on the page works without script, including the header menu and the FAQ

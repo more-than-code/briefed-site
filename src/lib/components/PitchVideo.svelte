@@ -2,8 +2,8 @@
   /**
    * The overview video, right under the hero's buttons (docs/landing.md,
    * "Overview video"). It has sound, so it plays only when the visitor starts
-   * it. The browser draws the play button: the poster has none, and its middle
-   * is left clear for it. The words are also in the captions
+   * it. Safari draws a play button over the poster, so the poster has none; Chrome
+   * draws only the bar at the bottom, so the line above says it is a video. The words are also in the captions
    * (`static/marketing/pitch.en.vtt`) and in the text below the video.
    */
   const transcript = [
@@ -17,6 +17,7 @@
 </script>
 
 <div>
+  <p class="mb-2 text-sm font-medium">Watch the video: one minute, with sound</p>
   <video
     data-hero-picture
     controls
@@ -33,7 +34,7 @@
     <track kind="captions" src="/marketing/pitch.en.vtt" srclang="en" label="English" />
   </video>
   <div class="mt-2 text-sm text-muted-foreground">
-    <p id="pitch-video-note">About a minute, with sound and captions. The person, employers and jobs in it are made up.</p>
+    <p id="pitch-video-note">With captions. The person, employers and jobs in it are made up.</p>
     <details>
       <summary class="inline-flex min-h-11 cursor-pointer items-center underline underline-offset-2 hover:text-foreground">
         Read what the video says
