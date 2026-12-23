@@ -5,6 +5,7 @@
   import SiteHeader from '$lib/components/SiteHeader.svelte';
   import { Button } from '@more-than-code/product-kit-web/button';
   import { Textarea } from '@more-than-code/product-kit-web/textarea';
+  import ChevronDownIcon from '@lucide/svelte/icons/chevron-down';
   import SendIcon from '@lucide/svelte/icons/send';
   import { REGISTER_URL, SIGN_IN_URL, promptUrl } from '$lib/site';
 
@@ -120,8 +121,8 @@
     <div data-hero class="mx-auto w-full max-w-5xl px-4 pt-8 pb-8 sm:px-6 sm:pt-12">
       <h1 class="text-3xl font-semibold tracking-tight text-balance sm:text-5xl">Get briefed for every job.</h1>
       <p class="mt-4 max-w-3xl text-base text-muted-foreground sm:text-lg">
-        Briefed helps you apply for jobs. It sums up each ad, writes a CV and cover letter from your career profile,
-        tracks every application and helps you practise for interviews.
+        Briefed sums up each job ad, writes a CV and cover letter, and points out CV lines your career profile doesn't back
+        up. It tracks applications and helps you practise for interviews.
       </p>
       <div class="mt-6 flex flex-wrap gap-3">
         <Button href={REGISTER_URL} size="lg" class="min-h-11" data-hero-primary>Create a free account</Button>
@@ -160,7 +161,7 @@
           <li class="value-card">
             <div class="value-text">
               <h3>Writes a CV and cover letter for it</h3>
-              <p>Both come from your career profile. Briefed checks the CV against it and points out lines it doesn't back up.</p>
+              <p>Both come from your career profile, and the CV is checked against it.</p>
             </div>
             <div class="value-art" role="img" aria-label="Example: two CV lines. One is backed up by the profile. The other, led a team of 12, is not in the profile and is marked to fix.">
               <div class="paper">
@@ -248,12 +249,8 @@
           Use Briefed in your browser or from your AI assistant
         </h2>
         <p class="mt-3 max-w-3xl text-muted-foreground">
-          Already use an AI assistant? If it can connect to other apps, it can read your saved jobs and profile in
-          Briefed and, with the permissions you tick, save CVs and update your applications.
-        </p>
-        <p class="mt-3 max-w-3xl text-muted-foreground">
-          New records it adds are saved at once, unless you turn on approval for them. By default, its edits and deletes wait
-          for your approval in Briefed.
+          If your AI assistant connects to other apps, it can read your jobs and profile, save CVs and update applications,
+          as you allow. By default, new records save at once, and edits and deletes wait for your approval.
         </p>
         <div class="where mt-5" role="img" aria-label="You work in your browser or your AI assistant. Both use Briefed, which keeps your career profile, job ads, CVs and applications. You send each application to the employer yourself.">
           <div class="grid gap-3">
@@ -287,7 +284,10 @@
         <div class="mt-4 divide-y divide-border rounded-card border border-border">
           {#each faq as item (item.q)}
             <details class="group px-4">
-              <summary class="flex min-h-11 cursor-pointer items-center py-2 text-sm font-medium">{item.q}</summary>
+              <summary class="flex min-h-11 cursor-pointer items-center justify-between gap-3 py-2 text-sm font-medium">
+                {item.q}
+                <ChevronDownIcon aria-hidden="true" class="size-4 shrink-0 text-muted-foreground group-open:rotate-180" />
+              </summary>
               <p class="pb-4 text-sm text-muted-foreground">{item.a}</p>
             </details>
           {/each}
