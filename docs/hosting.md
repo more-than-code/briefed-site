@@ -86,7 +86,7 @@ as it is, on Joe's word.
 | DNS record | `*`, type `AAAA`, `100::`, proxied. Every other record wins over it |
 | Route to the Worker | `*.briefed.cv/*` |
 | Routes with no Worker | `www`, `api`, `app`, `mcp` and `joezhou`, each `<name>.briefed.cv/*`, which the wildcard would otherwise catch; the more specific route wins |
-| Rate limiting rule | the free plan has one, counting 10 seconds and blocking for 10; its limit and which fields it may match are set when it is made, so that this site's own pages stay well under it |
+| Rate limiting rule | the free plan has one, counting 10 seconds and blocking for 10; not made yet. Its limit and what it may match are decided at the first deployment and written here |
 
 Set the five routes with no Worker **before** the wildcard one: `api` and `www` are proxied, so without theirs the Worker answers for
 them.
@@ -108,7 +108,11 @@ curl -s -A 'Mozilla/5.0' -H 'Accept: text/html' https://<name>.briefed.cv/ | gre
 curl -sI http://<name>.briefed.cv/ | head -1                                              # 301 to https
 ```
 
-To take the whole thing down, unset `CV_PAGES_DOMAIN` on the app (every page answers 404 in about a minute). To undo the address,
+The visitor's address must not reach the app. The Worker sets `x-real-ip`, which Cloudflare also uses for `cf-connecting-ip` on requests
+inside one zone, so **`api` has to stay proxied in this zone**. To check, open a page nobody opened in the last minute and look at that
+request in the app's Vercel log: your own address must not be in it.
+
+To take the whole thing down, unset `CV_PAGES_DOMAIN` on the app and redeploy it (every page answers 404 about a minute after that). To undo the address,
 delete the `*` record and the six routes.
 
 ## Links

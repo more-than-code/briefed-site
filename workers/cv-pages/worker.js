@@ -44,7 +44,7 @@ function answer(status, body, more = {}) {
       'X-Content-Type-Options': 'nosniff',
       'Referrer-Policy': 'no-referrer',
       'X-Robots-Tag': 'noindex',
-      'Cache-Control': 'no-store',
+      'Cache-Control': 'no-store, no-transform',
       ...more
     }
   });
@@ -112,6 +112,10 @@ export default {
 
     const name = nameFrom(url.hostname);
     if (!name) return send(notFound());
+    // A page is never sent in the clear, whatever the zone's own https setting says.
+    if (url.protocol === 'http:') {
+      return new Response(null, { status: 301, headers: { Location: `https://${url.hostname}${url.pathname}` } });
+    }
     // Crawling is allowed: a search engine must read a page to see that it asks not to be listed.
     if (url.pathname === '/robots.txt') {
       return send(answer(200, 'User-agent: *\nAllow: /\n', { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=3600' }));

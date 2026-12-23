@@ -5,7 +5,7 @@ const page = { html: '<!doctype html><p>Ann</p>', csp: "default-src 'none'; styl
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status });
 
 let kept: Map<string, Response>;
-let api: ReturnType<typeof vi.fn>;
+let api: ReturnType<typeof vi.fn<(url: string, init: RequestInit) => Promise<Response>>>;
 
 beforeEach(() => {
   kept = new Map();
@@ -13,7 +13,12 @@ beforeEach(() => {
   vi.stubGlobal('fetch', api);
   vi.stubGlobal('caches', {
     default: {
-      match: async (key: string) => kept.get(key)?.clone(),
+      // Cloudflare's copies can't be changed in place.
+      match: async (key: string) => {
+        const res = kept.get(key)?.clone();
+        if (res) res.headers.set = () => { throw new TypeError('immutable'); };
+        return res;
+      },
       put: async (key: string, res: Response) => void kept.set(key, res)
     }
   });
@@ -70,6 +75,7 @@ describe('a page', () => {
     expect(url).toBe('https://api.briefed.cv/api/public/cv-pages/ann');
     expect(init.headers).toEqual({ Accept: 'application/json', 'x-real-ip': '2a06:98c0:3600::103' });
     expect(init.redirect).toBe('manual');
+    expect(init.signal).toBeInstanceOf(AbortSignal);
   });
 
   it('is kept a minute under the name alone', async () => {
@@ -87,7 +93,15 @@ describe('a page', () => {
     expect(res.status).toBe(200);
     expect(await res.text()).toBe('');
     expect(await (await visit('https://ann.briefed.cv/')).text()).toBe(page.html);
+    const again = await visit('https://ann.briefed.cv/', { method: 'HEAD' });
+    expect([again.status, await again.text(), again.headers.get('content-security-policy')]).toEqual([200, '', page.csp]);
     expect(api).toHaveBeenCalledTimes(1);
+  });
+
+  it('is never sent over http', async () => {
+    const res = await visit('http://ann.briefed.cv/?a=1');
+    expect([res.status, res.headers.get('location'), await res.text()]).toEqual([301, 'https://ann.briefed.cv/', '']);
+    expect(api).not.toHaveBeenCalled();
   });
 });
 
@@ -100,6 +114,8 @@ describe('no page', () => {
       expect(res.headers.get('x-robots-tag')).toBe('noindex');
       expect(await res.text()).toContain('Page not found');
     }
+    const head = await visit('https://nobody.briefed.cv/', { method: 'HEAD' });
+    expect([head.status, await head.text()]).toEqual([404, '']);
     expect(api).toHaveBeenCalledTimes(1);
   });
 
@@ -136,7 +152,7 @@ describe('trouble at the app', () => {
     api.mockImplementationOnce(fail);
     const res = await visit('https://ann.briefed.cv/');
     expect(res.status).toBe(502);
-    expect(res.headers.get('cache-control')).toBe('no-store');
+    expect(res.headers.get('cache-control')).toBe('no-store, no-transform');
     expect(await res.text()).not.toContain('boom');
     expect(kept.size).toBe(0);
     expect((await visit('https://ann.briefed.cv/')).status).toBe(200);

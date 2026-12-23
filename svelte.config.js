@@ -12,7 +12,7 @@ const config = {
     // svelte-check type-checks the Pages Functions too.
     typescript: {
       config: (config) => {
-        config.include.push('../functions/**/*.ts');
+        config.include.push('../functions/**/*.ts', '../workers/**/*.js', '../workers/**/*.ts');
       }
     }
   }
