@@ -1,8 +1,9 @@
 # Briefed
 
 > Get briefed for every job. Briefed is for people applying for many jobs: it sums up each job ad,
-> writes a CV and cover letter from the person's own career profile, shows where every application
-> stands and helps them practise for the interview. It does not find jobs or send applications.
+> writes a CV and cover letter from the person's own career profile, points out CV lines the profile
+> does not back up, shows where every application stands and helps them practise for the interview.
+> It does not find jobs or send applications.
 > It runs at https://app.briefed.cv; this file and the landing page are at https://briefed.cv.
 
 If a person pasted "Read https://briefed.cv/llms.txt and help me set up Briefed.", help them with the steps below.

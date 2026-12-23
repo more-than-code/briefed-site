@@ -114,5 +114,5 @@ commit day, never the build clock.
 
 ## Icons
 
-Lucide (ISC licence, `@lucide/svelte`), only on the job-ad box's send button and the legal pages' back link; the licence ships at
+Lucide (ISC licence, `@lucide/svelte`), only on the job-ad box's send button, the arrow on each question in `faq` and the legal pages' back link; the licence ships at
 `/marketing/lucide-license.txt`.
