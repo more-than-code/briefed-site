@@ -16,9 +16,30 @@ Background: bfd-backend phase 7 spec, sections 2 and 7 (DD ev6j).
 | Root directory | `/` (the `functions/` folder must be at the root) |
 | Environment variables | `NODE_VERSION=22` |
 | Custom domains | `briefed.cv`, `www.briefed.cv` |
-| Web Analytics | off: the privacy policy names no analytics for this site |
+| Web Analytics | on (Joe, 2026-12-23, DD qmp6), and named in the privacy policy, see [Web Analytics](#web-analytics) |
 
 Preview deployments (`*.briefed-site.pages.dev`) answer `X-Robots-Tag: noindex` (`static/_headers`).
+
+## Web Analytics
+
+Cloudflare Web Analytics is on for `briefed.cv`. The script is not in this repo: Cloudflare adds it
+to each page as it serves it, loads it from `static.cloudflareinsights.com`, and takes the data at
+`/cdn-cgi/rum` on this domain. To check, ask for a page as a browser does, since a plain `curl`
+gets it without the script:
+
+```bash
+curl -s -A 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/140.0 Safari/537.36' \
+  -H 'Accept: text/html' https://briefed.cv/ | grep cloudflareinsights
+```
+
+What it collects, from Cloudflare's docs
+([beacon](https://developers.cloudflare.com/speed/observatory/rum-beacon/),
+[dimensions](https://developers.cloudflare.com/web-analytics/data-metrics/dimensions/),
+[Core Web Vitals](https://developers.cloudflare.com/web-analytics/data-metrics/core-web-vitals/)):
+page path, referrer, country, browser, operating system, device type, load timings and the element
+behind a slow one. It uses no cookie or browser storage, and discards the IP address. The privacy
+policy ("Usage statistics on our public pages") says the same, so switching it off, or adding
+another tool, changes the policy too.
 
 ## What answers what
 
