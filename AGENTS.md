@@ -1,10 +1,10 @@
 # briefed-site
 
-Briefed's public site at https://briefed.cv: landing (`/`), Privacy Policy (`/privacy`), Terms of
+Briefed's public site at https://briefed.cv: landing (`/`), Docs (`/docs`), Privacy Policy (`/privacy`), Terms of
 Service (`/terms`). SvelteKit with adapter-static, every page prerendered, published by
 Cloudflare Pages from `main`. The app is `app.briefed.cv` (bfd-backend); every other path here
 answers 308 to it. Hosting and redirects: `docs/hosting.md`. Behaviour: `docs/behaviour.md`.
-The landing page follows Skill Forge's `landing-page` skill: its section ranking table, header
+The landing page follows the `more-than-code/landing-page` skill, so setup details go on `/docs`: its section ranking table, header
 record and exceptions are in `docs/landing.md`, and every claim on the page or in `static/llms.txt`
 needs a row in `docs/claims.md` with its proof on bfd-backend `main`. A change to the sections or
 header changes those tables in the same PR.
@@ -67,8 +67,9 @@ file is in none or a glob matches nothing.
 
 ## Rules
 
-- No `/api` call, no cookie, no session, no analytics. Links into the app are absolute, from
-  `src/lib/site.ts`.
+- No `/api` call, no cookie, no session, and no analytics code in this repo. Cloudflare adds its Web
+  Analytics script when it serves the pages; the privacy policy names it (`docs/hosting.md`, Web
+  Analytics). Links into the app are absolute, from `src/lib/site.ts`.
 - `src/app.css` and `static/brand/` stay byte-identical with the app's; change them there first.
 - UI primitives come from Product Kit (`@more-than-code/product-kit-web/<name>`), frozen here.
 - Use pnpm 12.5.1 (`packageManager`); keep svelte on 5.57.x as the app does.

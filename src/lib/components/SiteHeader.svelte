@@ -8,6 +8,10 @@
    * disclosure at 640 px and below. Briefed's product repo is private, so the
    * GitHub entry is left out (recorded exception, docs/landing.md).
    */
+
+  /* A menu link to a section of this page would leave the panel open over it.
+     Without script the menu still works, it only stays open. */
+  let menuOpen = $state(false);
 </script>
 
 <header class="site-header sticky top-0 z-20 border-b border-border bg-background">
@@ -32,7 +36,7 @@
         class="ml-2 inline-flex min-h-11 items-center rounded-control bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/90"
         >Sign in</a
       >
-      <details class="header-menu relative">
+      <details class="header-menu relative" bind:open={menuOpen}>
         <summary
           class="inline-flex min-h-11 cursor-pointer list-none items-center rounded-control px-3 text-sm text-foreground hover:bg-surface-muted"
           >Menu</summary
@@ -40,7 +44,7 @@
         <ul role="list" class="fixed inset-x-0 top-16 border-b border-border bg-background px-4 py-2 shadow-sm">
           {#each HEADER_LINKS as link (link.href)}
             <li>
-              <a href={link.href} data-menu-link class="flex min-h-11 items-center text-base text-foreground">{link.label}</a>
+              <a href={link.href} data-menu-link onclick={() => (menuOpen = false)} class="flex min-h-11 items-center text-base text-foreground">{link.label}</a>
             </li>
           {/each}
         </ul>

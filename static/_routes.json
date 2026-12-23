@@ -1,5 +1,5 @@
 {
   "version": 1,
   "include": ["/*"],
-  "exclude": ["/", "/privacy", "/terms", "/_app/*", "/brand/*", "/marketing/*", "/robots.txt", "/sitemap.xml", "/llms.txt"]
+  "exclude": ["/", "/docs", "/privacy", "/terms", "/_app/*", "/brand/*", "/marketing/*", "/robots.txt", "/sitemap.xml", "/llms.txt"]
 }

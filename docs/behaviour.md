@@ -6,13 +6,16 @@ skill: its sections, header, claims and checks are in [landing.md](landing.md) a
 [claims.md](claims.md). The landing and privacy copy rests on bfd-backend behaviour (contact
 details reach the AI only as `{{MY_*}}` placeholders), so a change there changes this copy too.
 
-Every page shares one header (`SiteHeader.svelte`: brand, How it works, AI assistants, Sign in,
-and a Menu at 640 px and below), one footer (`SiteFooter.svelte`: Privacy Policy, Terms of
+Every page shares one header (`SiteHeader.svelte`: brand, How it works, Docs, Sign in,
+and a Menu at 640 px and below), one footer (`SiteFooter.svelte`: Docs, Privacy Policy, Terms of
 Service, llms.txt, Site source, Updated date) and one head (`SiteHead.svelte`: title,
-description, canonical and link previews). `/llms.txt` is a static file.
+description, canonical and link previews). `/llms.txt` is a static file. `/docs` (`DocsPage.svelte`)
+holds the setup steps, including the MCP address, which the landing page leaves out.
 
 The landing's video (`PitchVideo.svelte`) plays only when the visitor starts it, has captions and a
-text version, and is served from this site, so no other host learns who watched it.
+text version, and is served from this site, not a video host. Nothing counts plays. Cloudflare Web
+Analytics ([hosting.md](hosting.md#web-analytics)) runs on every page, and its timings can name the
+element a visitor used when the page was slow to respond, the player included.
 
 What changed with the move to its own site (Joe, 2026-12-19, phase 7 Q4):
 
@@ -23,7 +26,7 @@ What changed with the move to its own site (Joe, 2026-12-19, phase 7 Q4):
   address fragment (`#prompt=`, URI-encoded). The fragment never reaches a server or analytics;
   the app reads it once after sign-in and sends it to a new chat (DD mfz3: most visitors who use
   the box have no account yet). An empty box opens Create account with no prompt.
-- The site makes no `/api` call, sets no cookie and keeps nothing in storage except reading the
+- The site's own code makes no `/api` call, sets no cookie and keeps nothing in storage except reading the
   theme choice (`briefed:theme`, which is per origin, so the app's choice does not carry over).
 - Privacy and Terms: **Back to Briefed** returns to the page before when it was one of this
   site's, otherwise opens the landing.

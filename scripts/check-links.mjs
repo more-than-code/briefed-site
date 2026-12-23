@@ -5,7 +5,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 const root = process.argv[2] ?? 'build';
-const own = [/^\/$/, /^\/privacy$/, /^\/terms$/, /^\/_app\//, /^\/brand\//, /^\/marketing\//, /^\/robots\.txt$/, /^\/sitemap\.xml$/, /^\/llms\.txt$/];
+const own = [/^\/$/, /^\/docs$/, /^\/privacy$/, /^\/terms$/, /^\/_app\//, /^\/brand\//, /^\/marketing\//, /^\/robots\.txt$/, /^\/sitemap\.xml$/, /^\/llms\.txt$/];
 const allowedAbsolute = /^(https:\/\/(briefed\.cv|app\.briefed\.cv)(\/|$)|https:\/\/github\.com\/more-than-code\/briefed-site$|mailto:|#)/;
 
 function pages(dir) {

@@ -12,7 +12,7 @@ export const SITE_ORIGIN = 'https://briefed.cv';
 export const APP_ORIGIN = 'https://app.briefed.cv';
 
 /** The pages this site serves. Every other path answers 308 to the app (functions/[[path]].ts). */
-export const SITE_PAGES = ['/', '/privacy', '/terms'] as const;
+export const SITE_PAGES = ['/', '/docs', '/privacy', '/terms'] as const;
 
 /** Sign in: the app opens the chat when signed in, its login page when not. */
 export const SIGN_IN_URL = `${APP_ORIGIN}/`;
@@ -33,7 +33,7 @@ export function promptUrl(text: string): string {
 /** The product's name, as Joe writes it: the header brand, titles, og:site_name and llms.txt. */
 export const PRODUCT_NAME = 'Briefed';
 
-/** Briefed's MCP server. The page and /llms.txt both name it; a build check keeps them equal. */
+/** Briefed's MCP server. The Docs page and /llms.txt both name it; the landing page never does; a build check keeps them equal. */
 export const MCP_URL = 'https://mcp.briefed.cv/mcp';
 
 /** The prompt a visitor pastes into their own assistant (landing-page skill 5a). */

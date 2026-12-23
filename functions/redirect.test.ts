@@ -21,6 +21,7 @@ describe('redirectTarget', () => {
   });
 
   it.each([
+    ['/docs/', 'https://briefed.cv/docs'],
     ['/privacy/', 'https://briefed.cv/privacy'],
     ['/terms.html', 'https://briefed.cv/terms'],
     ['/index.html', 'https://briefed.cv/'],
@@ -44,7 +45,7 @@ describe('_routes.json', () => {
   it('runs the redirect on every path but the site files', () => {
     expect(routes.version).toBe(1);
     expect(routes.include).toEqual(['/*']);
-    for (const path of ['/', '/privacy', '/terms', '/_app/*', '/brand/*', '/marketing/*', '/robots.txt', '/sitemap.xml', '/llms.txt']) {
+    for (const path of ['/', '/docs', '/privacy', '/terms', '/_app/*', '/brand/*', '/marketing/*', '/robots.txt', '/sitemap.xml', '/llms.txt']) {
       expect(routes.exclude).toContain(path);
     }
     expect(routes.include.length + routes.exclude.length).toBeLessThanOrEqual(100);

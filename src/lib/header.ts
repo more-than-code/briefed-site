@@ -5,5 +5,5 @@
  */
 export const HEADER_LINKS = [
   { label: 'How it works', href: '/#how-it-works' },
-  { label: 'AI assistants', href: '/#assistants' }
+  { label: 'Docs', href: '/docs' }
 ] as const;
