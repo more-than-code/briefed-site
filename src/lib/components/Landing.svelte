@@ -1,5 +1,6 @@
 <script lang="ts">
   import LandingIllustration from '$lib/components/LandingIllustration.svelte';
+  import PitchVideo from '$lib/components/PitchVideo.svelte';
   import SiteFooter from '$lib/components/SiteFooter.svelte';
   import SiteHead from '$lib/components/SiteHead.svelte';
   import SiteHeader from '$lib/components/SiteHeader.svelte';
@@ -164,10 +165,11 @@
         <Button href={REGISTER_URL} size="lg" class="min-h-11" data-hero-primary>Create a free account</Button>
         <Button href="#how-it-works" size="lg" variant="outline" class="min-h-11">See how it works</Button>
       </div>
+      <div class="mt-10"><PitchVideo /></div>
     </div>
 
     <div class="mx-auto flex w-full max-w-5xl flex-col gap-16 px-4 pb-16 sm:px-6">
-      <!-- Rank 2, highlight: the picture of how it works, right under the hero. -->
+      <!-- Rank 2, highlight: the picture of how it works, right under the hero and its video. -->
       <section id="how-it-works" data-section aria-labelledby="how-it-works-title" class="rounded-card border border-border bg-surface p-4 sm:p-6">
         <h2 id="how-it-works-title" class="text-xl font-semibold tracking-tight sm:text-2xl">
           How Briefed turns a job ad into an application
