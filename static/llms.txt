@@ -14,7 +14,7 @@ If a person pasted "Read https://briefed.cv/llms.txt and help me set up Briefed.
 - Writes CVs and cover letters for a job from the person's career profile and CV templates.
 - Scores a saved CV out of 100 for accuracy, fit, coverage, and length and format, and quotes each
   line to fix. A line the profile does not back up counts against accuracy.
-- Downloads a CV as a PDF named after the person, the role and the date.
+- Downloads a CV or cover letter as a PDF named after the person, the role and the date.
 - Tracks applications: Draft, Submitted, In review, Interviewing, Offer, Rejected, Withdrawn, No reply.
 - Rehearses interviews in chat from the person's notes, and keeps notes and files in a Library.
 - Runs on Claude, from Anthropic. The Free plan comes with a monthly AI allowance.
@@ -22,7 +22,7 @@ If a person pasted "Read https://briefed.cv/llms.txt and help me set up Briefed.
 ## What Briefed's AI can and cannot do
 
 - It sees contact details only as placeholders ({{MY_NAME}}, {{MY_EMAIL}} and similar). Real details
-  are filled in only on a CV the person prints or downloads.
+  are filled in only on a CV or cover letter the person prints or downloads.
 - It is told to write only from the person's career profile; a CV line the profile does not
   support is flagged when the CV is scored.
 - Briefed's own agent proposes each job posting, CV or profile page; the person approves it in chat.
@@ -45,8 +45,8 @@ If a person pasted "Read https://briefed.cv/llms.txt and help me set up Briefed.
   then sign in when it asks.
 - What it can do: read job postings, the career profile and the Library. With the matching
   permission it can also save notes to the Library, save, edit and rename job postings, record and update
-  applications, read, save and revise CVs and cover letters, export a CV as a PDF, save CV
-  templates, write career profile pages, review a CV, delete job postings, CVs and cover letters
+  applications, read, save and revise CVs and cover letters, export a CV or cover letter
+  as a PDF, save CV templates, write career profile pages, review a CV, delete job postings, CVs and cover letters
   (after asking the person each time), and chat with Briefed's own agent, which uses the AI allowance.
 - Full guide, signed in: https://app.briefed.cv/settings/mcp
 - What each permission allows: https://briefed.cv/privacy
