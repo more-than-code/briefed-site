@@ -44,7 +44,7 @@ If a person pasted "Read https://briefed.cv/llms.txt and help me set up Briefed.
 - Add the server URL as a custom connector (remote MCP server) in an assistant that supports MCP,
   then sign in when it asks.
 - What it can do: read job postings, the career profile and the Library. With the matching
-  permission it can also save notes to the Library, save and edit job postings, record and update
+  permission it can also save notes to the Library, save, edit and rename job postings, record and update
   applications, read, save and revise CVs and cover letters, export a CV as a PDF, save CV
   templates, write career profile pages, review a CV, delete job postings, CVs and cover letters
   (after asking the person each time), and chat with Briefed's own agent, which uses the AI allowance.
