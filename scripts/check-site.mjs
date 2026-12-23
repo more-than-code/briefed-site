@@ -5,6 +5,7 @@
 // - hero: at most one picture, marked data-hero-picture;
 // - setup details: the landing page shows no MCP address, transport or prompt; the header links to Docs;
 // - page root: positioned, so hidden labels cannot add blank scroll after the footer;
+// - missing files: build/404.html exists, so Cloudflare Pages answers 404 and not the landing page;
 // - llms.txt: carries the Docs page's MCP URL and paste-ready prompt;
 // - words: no gated or planned wording, legal claims, private names or hosts.
 import { existsSync, readFileSync } from 'node:fs';
@@ -48,6 +49,10 @@ if (heroPictures.length > 1) fail(`the hero has ${heroPictures.length} pictures,
 for (const tag of heroMedia) {
   if (!/data-hero-picture|data-hero-cover|aria-hidden="true"/.test(tag)) fail(`the hero has a second picture: ${tag.slice(0, 120)}`);
 }
+
+// Without a top-level 404.html Pages answers a missing file with the landing page, 200, and
+// _headers lets every cache keep that under a script's address for a year (docs/hosting.md).
+if (!existsSync(join(root, '404.html'))) fail('404.html is missing: a missing script would be cached as the landing page');
 
 // Setup details belong on /docs.
 for (const [re, what] of [
