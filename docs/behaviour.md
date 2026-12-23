@@ -19,8 +19,9 @@ element a visitor used when the page was slow to respond, the player included.
 
 What changed with the move to its own site (Joe, 2026-12-19, phase 7 Q4):
 
-- The landing has no sign-in dialog and no Google button. **Sign in** links to the app's home,
-  which opens the chat when signed in and the login page when not. **Create account** links to
+- The landing has no sign-in dialog and no Google button. **Sign in** links to the app's login
+  page, which opens the chat for someone already signed in. It never links to the app's `/`: that
+  sends a signed-out visitor back here (Briefed DD 9wic). **Create account** links to
   the app's login page opened on Create account.
 - The composer and the three starters open the app's Create account page with the text in the
   address fragment (`#prompt=`, URI-encoded). The fragment never reaches a server or analytics;

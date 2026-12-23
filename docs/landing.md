@@ -69,7 +69,7 @@ video (Joe approved it on 2026-12-23, DD ak5m). It is part of the hero, so it ha
 | Open-source part (GitHub label) | none |
 | Main product repo | private (more-than-code/bfd-backend) |
 | Page links, in order | How it works, Docs |
-| Sign in | `https://app.briefed.cv/` |
+| Sign in | `https://app.briefed.cv/login` |
 | Exceptions to HEADER.md | No GitHub entry: Briefed's product repo is private (Joe, 2026-12-21). This site's public repo is in the footer as "Site source". |
 <!-- header:end -->
 
