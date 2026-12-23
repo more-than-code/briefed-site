@@ -2,14 +2,16 @@
 // - section order: the landing's sections, by id, equal the section ranking table, in order;
 // - header: every page's header matches the header record (brand, page links, one button, menu);
 // - link previews: every page has the Open Graph and X large-card tags, with the shared image;
-// - llms.txt: carries the page's MCP URL and paste-ready prompt;
+// - hero: at most one picture, marked data-hero-picture;
+// - setup details: the Docs page shows no MCP address, transport or prompt; the header links to Docs;
+// - llms.txt: carries the Docs page's MCP URL and paste-ready prompt;
 // - words: no gated or planned wording, legal claims, private names or hosts.
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const root = process.argv[2] ?? 'build';
 const SITE = 'https://briefed.cv';
-const pages = { '/': 'index.html', '/privacy': 'privacy.html', '/terms': 'terms.html' };
+const pages = { '/': 'index.html', '/docs': 'docs.html', '/privacy': 'privacy.html', '/terms': 'terms.html' };
 const problems = [];
 const fail = (msg) => problems.push(msg);
 
@@ -35,6 +37,24 @@ const pageIds = [...landing.matchAll(/<section\b[^>]*\bid="([^"]+)"[^>]*\bdata-s
 );
 if (pageIds.join(',') !== tableIds.join(',')) {
   fail(`landing sections ${JSON.stringify(pageIds)} differ from the ranking table ${JSON.stringify(tableIds)}`);
+}
+
+// One picture at the top (the skill's doctrine 4): everything before the first section is the hero.
+const heroHtml = landing.slice(landing.indexOf('<main'), landing.search(/<section\b[^>]*\bdata-section\b/));
+const heroMedia = [...heroHtml.matchAll(/<(video|iframe|figure|img|svg|canvas)\b[^>]*>/g)].map((m) => m[0]);
+const heroPictures = heroMedia.filter((tag) => tag.includes('data-hero-picture'));
+if (heroPictures.length > 1) fail(`the hero has ${heroPictures.length} pictures, not one`);
+for (const tag of heroMedia) {
+  if (!/data-hero-picture|data-hero-cover|aria-hidden="true"/.test(tag)) fail(`the hero has a second picture: ${tag.slice(0, 120)}`);
+}
+
+// Setup details belong on /docs.
+for (const [re, what] of [
+  [/mcp\.briefed\.cv/i, 'the MCP address'],
+  [/Streamable HTTP|OAuth|Model Context Protocol|\bMCP\b/, 'connection details'],
+  [/npm |npx |curl /, 'a command']
+]) {
+  if (re.test(decode(landing.slice(landing.indexOf('<main')).replace(/<script[\s\S]*?<\/script>/g, '')))) fail(`/: ${what} belongs on /docs`);
 }
 
 // Header record.
@@ -77,6 +97,7 @@ for (const [path, file] of Object.entries(pages)) {
   const row = [...header.matchAll(/<a[^>]*data-header-link[^>]*>([\s\S]*?)<\/a>/g)].map((m) => decode(m[1]));
   const menu = [...header.matchAll(/<a[^>]*data-menu-link[^>]*>([\s\S]*?)<\/a>/g)].map((m) => decode(m[1]));
   if (row.join('|') !== headerLinks.join('|')) fail(`${path}: header links ${JSON.stringify(row)}, record says ${JSON.stringify(headerLinks)}`);
+  if (!/href="\/docs"[^>]*data-header-link/.test(header)) fail(`${path}: the header has no Docs link`);
   if (menu.join('|') !== headerLinks.join('|')) fail(`${path}: menu links ${JSON.stringify(menu)}, record says ${JSON.stringify(headerLinks)}`);
   const buttons = [...header.matchAll(/data-header-button/g)].length;
   if (buttons !== 1) fail(`${path}: header has ${buttons} buttons, not 1`);
@@ -107,17 +128,18 @@ for (const [path, file] of Object.entries(pages)) {
   if (canonical !== `${SITE}${path}`) fail(`${path}: canonical is ${canonical}`);
 
   const text = decode(html.replace(/<script[\s\S]*?<\/script>/g, ''));
-  if (path === '/') for (const [re, what] of banned) if (re.test(text)) fail(`${path}: ${what}: ${text.match(re)[0]}`);
+  if (path === '/' || path === '/docs') for (const [re, what] of banned) if (re.test(text)) fail(`${path}: ${what}: ${text.match(re)[0]}`);
 }
 
-// llms.txt mirrors the page.
+// llms.txt mirrors the Docs page.
+const docsPage = readFileSync(join(root, 'docs.html'), 'utf8');
 const llms = readFileSync(join(root, 'llms.txt'), 'utf8');
 if (!llms.startsWith(`# ${productName}\n`)) fail(`llms.txt must start with "# ${productName}"`);
-const pageMcp = decode(landing.match(/<code[^>]*data-mcp-url[^>]*>([\s\S]*?)<\/code>/)?.[1] ?? '');
-const pagePrompt = decode(landing.match(/<code[^>]*data-llms-prompt[^>]*>([\s\S]*?)<\/code>/)?.[1] ?? '');
+const pageMcp = decode(docsPage.match(/<code[^>]*data-mcp-url[^>]*>([\s\S]*?)<\/code>/)?.[1] ?? '');
+const pagePrompt = decode(docsPage.match(/<code[^>]*data-llms-prompt[^>]*>([\s\S]*?)<\/code>/)?.[1] ?? '');
 if (!pageMcp) fail('the landing shows no MCP server URL');
 else if (!llms.includes(`Server URL: ${pageMcp}\n`)) fail(`llms.txt does not name the page's MCP URL ${pageMcp}`);
-if (!pagePrompt) fail('the landing shows no llms.txt prompt');
+if (!pagePrompt) fail('the Docs page shows no llms.txt prompt');
 else if (!llms.includes(`"${pagePrompt}"`)) fail(`llms.txt does not carry the page's prompt ${pagePrompt}`);
 for (const [re, what] of banned) if (re.test(llms)) fail(`llms.txt: ${what}: ${llms.match(re)[0]}`);
 

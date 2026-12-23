@@ -1,8 +1,9 @@
 # Claims ledger
 
-One row per claim on the landing page (`src/lib/components/Landing.svelte`) and in
-`static/llms.txt`, with what proves it on bfd-backend `main` (release 0.27.0, live at
-app.briefed.cv on 2026-12-21). A claim with no proof does not ship. Paths are bfd-backend's.
+One row per claim on the landing page (`src/lib/components/Landing.svelte`), the Docs page
+(`src/lib/components/DocsPage.svelte`) and in
+`static/llms.txt`, with what proves it on bfd-backend `main` (first checked at release
+0.27.0; new and changed rows at 0.35.0, live at app.briefed.cv on 2026-12-23). A claim with no proof does not ship. Paths are bfd-backend's.
 
 | Claim | Proof |
 |---|---|
@@ -17,7 +18,13 @@ app.briefed.cv on 2026-12-21). A claim with no proof does not ship. Paths are bf
 | Library: notes, PDFs and files in folders the chat can read | `docs/career.md` (Library, `chatReadable` for Markdown, text and PDF) |
 | Contact details reach the AI only as placeholders; real ones only on the printed or downloaded CV or cover letter | `docs/account-pii-placeholders.md`; `server/internal/cvpdf`; MCP server instructions; privacy policy |
 | Briefed's agent proposes each posting, CV or profile page, and you approve it in chat | MCP server instructions ("anything it proposes waits for the user to approve it"), chat proposal tools |
-| Connected assistants get only the permissions you tick; each starts unticked; disconnect in Settings, Connected apps | release notes 0.19.0 ("Each permission starts unticked"), `docs/mcp.md` (revoking in Settings → Connected apps) |
+| Connected assistants get only the permissions you tick; only reading job postings, profile and Library starts ticked; disconnect in Settings, Connected apps | `web/src/routes/oauth/consent/+page.svelte` (`checked={scope === 'record:read'}`), `docs/mcp.md` (scopes; revoking in Settings → Connected apps). Corrected 2026-12-23: the page said each permission starts unticked |
+| A connected assistant's edits and deletes wait for your approval by default | release notes 0.28.0 (Approve MCP changes in Briefed), `docs/mcp.md` (Approving changes) |
+| Quotes lines to check before you apply, such as a work visa rule (needs the profile's "Where you can work") | `docs/check-before-applying.md`, `server/internal/postings/fit.go`, `web/src/lib/components/FitCheckBox.svelte` |
+| The CV sent with an application stays unchanged | `docs/career.md` ("Keep never changes a document that went out with an application past Draft"), release notes 0.32.0 and 0.33.0 |
+| A written mock interview, with the answers that need more work | `server/internal/skills/files/rehearsal/SKILL.md` (Drill; "a short list of answers that were thin") |
+| Does not find jobs or send applications; can make mistakes | no job feed or submit route in `server/internal/routes`; `docs/cv-scores.md` (a model finds the problems) |
+| Career profile from a pasted CV or questions in chat | `server/internal/skills/files` (profile onboarding), `web/src/routes/onboarding` |
 | MCP server `https://mcp.briefed.cv/mcp`, Streamable HTTP, OAuth sign-in | live `/.well-known/oauth-protected-resource/mcp` (checked 2026-12-21), `docs/mcp.md` ("Streamable HTTP"), `web/src/routes/settings/mcp` |
 | What a connected assistant can do (read postings, profile, Library; with permission save CVs, track applications, export a CV or cover letter as a PDF, chat with Briefed's agent, and the rest in llms.txt) | live `scopes_supported` (`documents:export`, `cover_letters:export`, checked 2026-12-23), `docs/mcp.md`, privacy policy section on connected apps |
 | Free plan with a monthly AI allowance; Briefed shows how much is used | `server/internal/plans`, `docs/usage-resets.md`, usage meter (`GET /api/usage`); "free account" wording: Joe, 2026-12-21 |

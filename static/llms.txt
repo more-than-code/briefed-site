@@ -1,33 +1,38 @@
 # Briefed
 
-> Briefed is an AI assistant for your job search. Paste a job ad: Briefed saves it, writes a CV and
-> cover letter from your own career profile, scores the CV out of 100 and tracks the application.
+> Get briefed for every job. Briefed is for people applying for many jobs: it sums up each job ad,
+> writes a CV and cover letter from the person's own career profile, shows where every application
+> stands and helps them practise for the interview. It does not find jobs or send applications.
 > It runs at https://app.briefed.cv; this file and the landing page are at https://briefed.cv.
 
 If a person pasted "Read https://briefed.cv/llms.txt and help me set up Briefed.", help them with the steps below.
 
 ## What Briefed does
 
-- Saves job ads from pasted text, a link or a PDF, and quotes warning signs in the ad: no employer
+- Saves job ads from pasted text, a link or a PDF, fills in the company, role, location and dates, and quotes warning signs in the ad: no employer
   named, pay below the legal minimum wage, a request for money, ID or bank details before an
-  interview, or a personal messaging app as the only contact.
+  interview, or a personal messaging app as the only contact. When the profile says where the person
+  can work, it also quotes requirements to check before applying, such as the right to work there.
 - Writes CVs and cover letters for a job from the person's career profile and CV templates.
 - Scores a saved CV out of 100 for accuracy, fit, coverage, and length and format, and quotes each
   line to fix. A line the profile does not back up counts against accuracy.
 - Downloads a CV or cover letter as a PDF named after the person, the role and the date.
+- Keeps the CV and cover letter that went out with an application as they were sent.
 - Tracks applications: Draft, Submitted, In review, Interviewing, Offer, Rejected, Withdrawn, No reply.
-- Rehearses interviews in chat from the person's notes, and keeps notes and files in a Library.
+- Runs a written mock interview in chat from the person's notes, and keeps notes and files in a Library.
 - Runs on Claude, from Anthropic. The Free plan comes with a monthly AI allowance.
 
 ## What Briefed's AI can and cannot do
 
+- It does not search for jobs or send applications: the person chooses the jobs and applies.
 - It sees contact details only as placeholders ({{MY_NAME}}, {{MY_EMAIL}} and similar). Real details
   are filled in only on a CV or cover letter the person prints or downloads.
 - It is told to write only from the person's career profile; a CV line the profile does not
   support is flagged when the CV is scored.
 - Briefed's own agent proposes each job posting, CV or profile page; the person approves it in chat.
-- A connected assistant gets only the permissions the person ticks when connecting. Each starts
-  unticked, and the person can disconnect it in Settings, Connected apps.
+- A connected assistant gets only the permissions the person ticks when connecting. Only reading job
+  postings, the profile and the Library starts ticked. By default its edits and deletes wait for the
+  person's approval in Briefed. The person can disconnect it in Settings, Connected apps.
 
 ## Set up Briefed
 
@@ -48,10 +53,12 @@ If a person pasted "Read https://briefed.cv/llms.txt and help me set up Briefed.
   applications, read, save and revise CVs and cover letters, export a CV or cover letter
   as a PDF, save CV templates, write career profile pages, review a CV, delete job postings, CVs and cover letters
   (after asking the person each time), and chat with Briefed's own agent, which uses the AI allowance.
-- Full guide, signed in: https://app.briefed.cv/settings/mcp
+- Setup guide: https://briefed.cv/docs
+- Every permission and tool, signed in: https://app.briefed.cv/settings/mcp
 - What each permission allows: https://briefed.cv/privacy
 
 ## Links
 
+- Docs: https://briefed.cv/docs
 - Privacy Policy: https://briefed.cv/privacy
 - Terms of Service: https://briefed.cv/terms

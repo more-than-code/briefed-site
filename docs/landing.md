@@ -1,6 +1,7 @@
 # Landing page
 
-Built with Skill Forge's `landing-page` skill 0.7.0 (DD DEF-20261221-rewrite-the-briefed-cv-landing-page-with-d0vt).
+Built with the `more-than-code/landing-page` skill 0.9.0 (DD DEF-20261223-refine-briefed-cv-with-landing-page-skil-2bbw;
+first version with 0.7.0, d0vt). Main message: **Get briefed for every job.** (Joe, 2026-12-23).
 Button and label wording follows `ux-copy`; `persuasion-audit` checked the draft. Spec and Joe's
 answers: project file `briefed-site/landing-spec.md` (2026-12-21: build on the recommended answers).
 Every claim on the page and in `static/llms.txt` has a row in [claims.md](claims.md).
@@ -16,17 +17,27 @@ new rank. The order check reads the rows between the markers.
 <!-- sections:start -->
 | Section id | Question it answers | Rank | Weight |
 |---|---|---|---|
-| `how-it-works` | What happens when I paste a job ad? | 2 | highlight |
-| `safety` | What can Briefed's AI see and do, and what can't it? | 4 | plain |
-| `features` | What can I do in Briefed? | 5 | plain |
-| `example` | What does a tailored CV look like? | 6 | plain |
-| `assistants` | Can I use Briefed from my own AI assistant? | 3 | plain |
-| `faq` | What should I know before signing up? | 7 | expander |
+| `value` | What does Briefed do for each job I apply for? | 1 | highlight, a drawing per card |
+| `how-it-works` | What do I do, step by step? | 2 | panel, with one screen |
+| `assistants` | Where do I use it, and does it work with my AI assistant? | 3 | short text, simple diagram, link to Docs |
+| `safety` | What can Briefed's AI do, and what can't it? | 4 | plain |
+| `faq` | What should I know before signing up? | 5 | expander |
 | `start` | How do I start? | 1 | closing band |
 <!-- sections:end -->
 
 Rank 1 (try it) is the hero's primary button, **Create a free account**, and the closing band.
 Rank 2 gets the hero's secondary button and the first header link.
+
+Until 2026-12-23 the page also had `features` (its content is now in `value`) and `example` (its screen
+is now in `how-it-works`), and `assistants` held the MCP address, transport and prompt (now on `/docs`).
+
+## Docs page
+
+`/docs` (`DocsPage.svelte`) takes the setup details the landing page leaves out: starting, the prompt
+for an assistant, connecting over MCP, and what a connected assistant can and cannot do. The full list
+of permissions and tools stays in the app (`/settings/mcp`), which needs a sign-in, so its link says
+so. There is no detailed architecture diagram: Briefed has nothing to install, and the landing page's
+simple one covers what a visitor meets.
 
 ## Header record
 
@@ -38,7 +49,7 @@ Rank 2 gets the hero's secondary button and the first header link.
 | `GitHub` word hidden in the row | not applicable (no GitHub entry) |
 | Open-source part (GitHub label) | none |
 | Main product repo | private (more-than-code/bfd-backend) |
-| Page links, in order | How it works, AI assistants |
+| Page links, in order | How it works, Docs |
 | Sign in | `https://app.briefed.cv/` |
 | Exceptions to HEADER.md | No GitHub entry: Briefed's product repo is private (Joe, 2026-12-21). This site's public repo is in the footer as "Site source". |
 <!-- header:end -->
@@ -50,16 +61,16 @@ dark navy and would vanish on the dark background).
 
 - **Client JavaScript:** the job-ad box and its starters need a small script to open Create account
   with the text in the address fragment (DD mfz3); the theme reader in `app.html` stays too (Joe,
-  2026-12-21). Everything else on the page works without script, including the how-it-works flow
-  (CSS `:has()`), the header menu and the FAQ (`<details>`).
+  2026-12-21). Everything else on the page works without script, including the header menu and the FAQ
+  (`<details>`).
 - **No comparison table** in this first version (Joe, 2026-12-21).
-- **Screenshot:** the example is a real Briefed screen with a made-up person's data (Riley Tane, a
+- **Screenshot:** the screen in `how-it-works` is a real Briefed screen with a made-up person's data (Riley Tane, a
   made-up company), labelled "Illustrative interface".
 
 ## Palette
 
-The app's tokens (`src/app.css`, byte-identical with the app's). The five how-it-works stages take
-site-only tints, cool to warm (blue 235, indigo 268, violet 305, rose 0, amber 45-60), defined in
+The app's tokens (`src/app.css`, byte-identical with the app's). The four how-it-works steps take
+site-only tints, cool to warm (blue 235, indigo 268, violet 305, amber 45-60), defined in
 `Landing.svelte`, in light and dark; each stage number on its tint meets WCAG AA (checked with a
 script, numbers in the PR). Status colours are the app's `success`, `warning`, `danger` and `info`.
 
@@ -68,7 +79,7 @@ script, numbers in the PR). Status colours are the app's `success`, `warning`, `
 - `SiteHead.svelte` sets title, description, canonical, Open Graph and the X large card on every
   page. The image is `static/marketing/og-image.png` (1200x630), rendered from `og-image.svg` with
   `NODE_PATH=$(npm root -g) node scripts/render-og.mjs`.
-- `static/llms.txt` mirrors the page's claims. The page's MCP URL and prompt come from
+- `static/llms.txt` mirrors the pages' claims. The Docs page's MCP URL and prompt come from
   `src/lib/site.ts` (`MCP_URL`, `LLMS_PROMPT`); the build check fails when `llms.txt` doesn't
   carry the same URL and the same prompt.
 
@@ -80,5 +91,5 @@ commit day, never the build clock.
 
 ## Icons
 
-Lucide (ISC licence, `@lucide/svelte`), inlined at card level only; the licence ships at
+Lucide (ISC licence, `@lucide/svelte`), only on the job-ad box's send button and the legal pages' back link; the licence ships at
 `/marketing/lucide-license.txt`.
