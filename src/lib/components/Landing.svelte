@@ -116,9 +116,9 @@
     <div data-hero class="mx-auto w-full max-w-5xl px-4 pt-8 pb-8 sm:px-6 sm:pt-12">
       <h1 class="text-3xl font-semibold tracking-tight text-balance sm:text-5xl">Get briefed for every job.</h1>
       <p class="mt-4 max-w-3xl text-base text-muted-foreground sm:text-lg">
-        Applying for many jobs means a new CV, another status to track and another interview to prepare, every time.
-        Briefed sums up each job ad, writes a CV and cover letter from your own career record, shows where every
-        application stands and helps you practise for the interview.
+        Applying for many jobs means tailoring, tracking and preparing, again and again. Briefed sums up each job ad,
+        writes a CV from your real record and points out what the record doesn't back up, shows where every application
+        stands and helps you practise for the interview.
       </p>
       <div class="mt-6 flex flex-wrap gap-3">
         <Button href={REGISTER_URL} size="lg" class="min-h-11" data-hero-primary>Create a free account</Button>
@@ -226,7 +226,7 @@
               height="1600"
               loading="lazy"
               decoding="async"
-              class="h-auto w-full rounded-card border border-border dark:hidden"
+              class="h-auto w-full max-sm:aspect-[3/4] max-sm:object-cover max-sm:object-right rounded-card border border-border dark:hidden"
             />
             <img
               src="/marketing/landing-preview-dark.webp"
@@ -235,7 +235,7 @@
               height="1600"
               loading="lazy"
               decoding="async"
-              class="hidden h-auto w-full rounded-card border border-border dark:block"
+              class="hidden h-auto w-full max-sm:aspect-[3/4] max-sm:object-cover max-sm:object-right rounded-card border border-border dark:block"
             />
           </div>
           <figcaption class="mt-2 text-sm text-muted-foreground">
