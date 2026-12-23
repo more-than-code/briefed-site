@@ -64,7 +64,7 @@
   const limits = [
     {
       lead: 'It sees your contact details only as placeholders.',
-      text: 'Your real name, email and phone number are filled in only on the CV you print or download.'
+      text: 'Your real name, email and phone number are filled in only on the CV or cover letter you print or download.'
     },
     {
       lead: 'It is told to write only from your career profile.',
