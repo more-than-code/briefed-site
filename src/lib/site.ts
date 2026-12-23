@@ -14,8 +14,8 @@ export const APP_ORIGIN = 'https://app.briefed.cv';
 /** The pages this site serves. Every other path answers 308 to the app (functions/[[path]].ts). */
 export const SITE_PAGES = ['/', '/docs', '/privacy', '/terms'] as const;
 
-/** Sign in: the app opens the chat when signed in, its login page when not. */
-export const SIGN_IN_URL = `${APP_ORIGIN}/`;
+/** Sign in: the app's login page, which opens the chat for someone already signed in. Not the app's `/`, which sends a guest back here. */
+export const SIGN_IN_URL = `${APP_ORIGIN}/login`;
 
 /** Create account: the app's login page, opened on Create account. */
 export const REGISTER_URL = `${APP_ORIGIN}/login?mode=register`;
