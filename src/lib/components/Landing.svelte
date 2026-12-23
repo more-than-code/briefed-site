@@ -178,7 +178,7 @@
           <li class="value-card">
             <div class="value-text">
               <h3>Shows where every application stands</h3>
-              <p>One list for all of them, from Draft to Offer. The CV you sent stays with it, unchanged.</p>
+              <p>One list for all of them, from Draft to Offer. The text of the CV you sent stays as it was.</p>
             </div>
             <div class="value-art" role="img" aria-label="Example: three applications. Office manager is interviewing, Front desk lead is submitted, Team mentor has an offer.">
               <div class="paper divide-y divide-border">
