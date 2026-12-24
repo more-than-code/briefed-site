@@ -8,6 +8,7 @@ One row per claim on the landing page (`src/lib/components/Landing.svelte`), the
 | Claim | Proof |
 |---|---|
 | Saves a job ad from pasted text, a link or a PDF, and fills in company, role, location, dates and what they ask for | home chat posting tools (`server/internal/routes/hometools*.go`), `server/internal/pdftext`; release notes 0.19.0 (country check); `requirementsQualifications` in `docs/career.md` and `web/src/lib/components/PostingSections.svelte` |
+| The box takes up to 32,000 characters at a time (shown only when a text is longer) | `MaxMessageChars` in `server/internal/claude/messages.go`, `web/src/lib/message-limit.ts` |
 | Quotes warning signs, such as a request for money: no employer named, pay below the legal minimum wage, money/ID/bank details before an interview, personal messaging app only | `docs/posting-checks.md` (approved 2026-11-01, minimum wage only), `server/internal/postings/checks.go` |
 | Writes a CV and cover letter for a job from the career profile and a CV template | `docs/cover-letters.md`, `docs/cv-template-precedence.md`, CV writing skill (`docs/skills.md`) |
 | Scores a saved CV out of 100 for accuracy, fit, coverage, and length and format, quoting lines to fix | `docs/cv-scores.md`, `server/internal/cvreview/rubric.json` |

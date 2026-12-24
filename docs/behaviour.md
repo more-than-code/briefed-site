@@ -27,6 +27,8 @@ What changed with the move to its own site (Joe, 2026-12-19, phase 7 Q4):
   address fragment (`#prompt=`, URI-encoded). The fragment never reaches a server or analytics;
   the app reads it once after sign-in and sends it to a new chat (DD mfz3: most visitors who use
   the box have no account yet). An empty box opens Create account with no prompt.
+  A text over 32,000 characters, the most the app's chat takes in one message, is not sent: the box
+  keeps it and says how long it is (`promptTooLong`, `src/lib/site.ts`; Briefed DD guee).
 - The site's own code makes no `/api` call, sets no cookie and keeps nothing in storage except reading the
   theme choice (`briefed:theme`, which is per origin, so the app's choice does not carry over).
 - Privacy and Terms: **Back to Briefed** returns to the page before when it was one of this
