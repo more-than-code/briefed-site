@@ -7,7 +7,7 @@
   import { Textarea } from '@more-than-code/product-kit-web/textarea';
   import ChevronDownIcon from '@lucide/svelte/icons/chevron-down';
   import SendIcon from '@lucide/svelte/icons/send';
-  import { REGISTER_URL, SIGN_IN_URL, promptUrl } from '$lib/site';
+  import { REGISTER_URL, SIGN_IN_URL, promptTooLong, promptUrl } from '$lib/site';
 
   /**
    * What a visitor sees at `briefed.cv` (landing-page skill 0.9.0). The
@@ -96,10 +96,12 @@
   const previewAlt = 'Briefed in use: a request to tailor a saved CV for a job ad, and the CV draft it wrote, ready to read.';
 
   let prompt = $state('');
+  const tooLong = $derived(promptTooLong(prompt));
 
   /* Most visitors who use the box or a starter have no account yet (DD
      mfz3), so the text goes to Create account; Sign in is one link away there. */
   function start(text: string): void {
+    if (promptTooLong(text)) return;
     location.assign(promptUrl(text));
   }
 
@@ -306,8 +308,10 @@
               id="landing-prompt"
               bind:value={prompt}
               rows={2}
+              aria-invalid={tooLong ? 'true' : undefined}
+              aria-describedby={tooLong ? 'landing-prompt-too-long' : undefined}
               placeholder="Paste a job ad, or say what you need…"
-              class="min-h-11 flex-1 resize-none border-0 bg-transparent shadow-none focus-visible:ring-0 dark:bg-transparent"
+              class="max-h-80 min-h-11 flex-1 resize-none border-0 bg-transparent shadow-none focus-visible:ring-0 dark:bg-transparent"
               onkeydown={(event) => {
                 if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
                   event.preventDefault();
@@ -315,11 +319,14 @@
                 }
               }}
             />
-            <Button type="submit" size="icon" class="size-11 shrink-0" aria-label="Start">
+            <Button type="submit" size="icon" class="size-11 shrink-0" aria-label="Start" disabled={tooLong !== null}>
               <SendIcon aria-hidden="true" />
             </Button>
           </div>
         </form>
+        {#if tooLong}
+          <p id="landing-prompt-too-long" class="mt-2 text-sm text-danger" role="alert">{tooLong}</p>
+        {/if}
         <p class="mt-2 text-sm text-muted-foreground">Next, you create a free account. Your text goes with you.</p>
         <ul class="mt-4 flex flex-col gap-2">
           {#each starters as starter (starter)}
