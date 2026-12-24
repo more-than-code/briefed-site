@@ -49,7 +49,7 @@
       text: 'It proposes each job ad, CV or profile page in chat, and you approve it.'
     },
     {
-      lead: 'It does not see your saved contact details.',
+      lead: 'It does not see your saved contact details, unless they are in a picture you attach.',
       text: 'It sees stand-ins instead of your name, email and phone number. The real ones appear when you view, print or download your CV or cover letter.'
     },
     {
@@ -180,7 +180,7 @@
           <li class="value-card">
             <div class="value-text">
               <h3>Shows where every application stands</h3>
-              <p>One list for all of them, from Draft to Offer. The CV you sent stays with it, unchanged.</p>
+              <p>One list for all of them, from Draft to Offer. The text of the CV you sent stays as it was.</p>
             </div>
             <div class="value-art" role="img" aria-label="Example: three applications. Office manager is interviewing, Front desk lead is submitted, Team mentor has an offer.">
               <div class="paper divide-y divide-border">
