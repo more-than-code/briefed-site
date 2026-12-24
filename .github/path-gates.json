@@ -30,9 +30,11 @@
         "static/**",
         "functions/**",
         "scripts/**",
+        "workers/**",
         "svelte.config.js",
         "vite.config.ts",
         "vitest.config.ts",
+        "site-check.config.mjs",
         "tsconfig.json"
       ],
       "skip": []

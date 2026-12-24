@@ -14,7 +14,8 @@ merges `dev` into `main`, which deploys.
 
 ## Gates
 
-`pnpm check`, `pnpm test`, `pnpm build` (fails on a link to a path this site does not serve, or
+`pnpm check`, `pnpm test`, `pnpm build` (fails when Product Kit's `site-check` finds a dead link, an
+address or script `site-check.config.mjs` does not list, or a wrong link preview or crawler file, or
 when `scripts/check-site.mjs` finds the sections, header, link previews or llms.txt out of step),
 and `pnpm parity <path-to-app>` when `src/app.css` or `static/brand/` change. CI
 (`.github/workflows/checks.yml`, job `site`) runs check, test and build on release PRs (`dev` into
@@ -60,7 +61,7 @@ format) reads the path map `.github/path-gates.json` from the PR's base and deci
 changed files, whether job `site` runs check, test and build; the job always runs and reports. A check is skipped only when every
 changed file is in a group that may skip it, and a file in no group runs everything. Group `docs`
 (`docs/**`, `README.md`, `AGENTS.md`, `CLAUDE.md`) skips `site`; site code (`src/**`, including
-`src/lib/legal/*.md`, `static/**`, `functions/**`, `scripts/**`, the configs) and `ci` (`.github/**`,
+`src/lib/legal/*.md`, `static/**`, `functions/**`, `scripts/**`, `workers/**`, the configs) and `ci` (`.github/**`,
 the pnpm manifests, `.npmrc`, `.gitignore`) skip nothing. A new top-level file or folder needs a
 group: the job's "Path map coverage" step (the action with `coverage: 'true'`) fails when a tracked
 file is in none or a glob matches nothing.
@@ -70,6 +71,8 @@ file is in none or a glob matches nothing.
 - No `/api` call, no cookie, no session, and no analytics code in this repo. Cloudflare adds its Web
   Analytics script when it serves the pages; the privacy policy names it (`docs/hosting.md`, Web
   Analytics). Links into the app are absolute, from `src/lib/site.ts`.
+  One exception, not part of the site and with no analytics: `workers/cv-pages/` asks the app's API for a published CV
+  (`docs/hosting.md`, Public CV pages; Joe, 2026-12-23).
 - `src/app.css` and `static/brand/` stay byte-identical with the app's; change them there first.
 - UI primitives come from Product Kit (`@more-than-code/product-kit-web/<name>`), frozen here.
 - Use pnpm 12.5.1 (`packageManager`); keep svelte on 5.57.x as the app does.
