@@ -73,8 +73,10 @@ video (Joe approved it on 2026-12-23, DD ak5m). It is part of the hero, so it ha
 | Exceptions to HEADER.md | No GitHub entry: Briefed's product repo is private (Joe, 2026-12-21). This site's public repo is in the footer as "Site source". |
 <!-- header:end -->
 
-The brand mark is `static/brand/favicon.svg` in light and `icon-192.png` in dark (the light mark is
-dark navy and would vanish on the dark background).
+The brand is `static/brand/lockup-light.svg` in light and `lockup-dark.svg` in dark: the mark with the
+name drawn in outlined Inter, the same as in the app. HEADER.md asks for the name as text, so the name
+is also there as hidden text. The masters and how the files are made are in bfd-backend,
+`web/docs/brand/logo/README.md`.
 
 ## Other exceptions to the skill
 
