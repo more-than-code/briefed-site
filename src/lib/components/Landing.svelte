@@ -49,7 +49,7 @@
       text: 'It proposes each job ad, CV or profile page in chat, and you approve it.'
     },
     {
-      lead: 'It does not see your saved contact details.',
+      lead: 'It does not see your saved contact details, unless they are in a picture you attach.',
       text: 'It sees stand-ins instead of your name, email and phone number. The real ones appear when you view, print or download your CV or cover letter.'
     },
     {
