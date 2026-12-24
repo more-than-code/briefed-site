@@ -16,10 +16,10 @@
 
 <header class="site-header sticky top-0 z-20 border-b border-border bg-background">
   <nav aria-label="Main" class="mx-auto flex h-16 w-full max-w-5xl items-center justify-between gap-3 px-4 sm:px-6">
-    <a href="/" aria-label={PRODUCT_NAME} data-header-brand class="inline-flex min-h-11 items-center gap-2 text-lg font-semibold tracking-tight">
-      <img src="/brand/favicon.svg" alt="" width="28" height="28" class="size-7 dark:hidden" />
-      <img src="/brand/icon-192.png" alt="" width="28" height="28" class="hidden size-7 rounded-md dark:block" />
-      <span>{PRODUCT_NAME}</span>
+    <a href="/" aria-label={PRODUCT_NAME} data-header-brand class="inline-flex min-h-11 items-center">
+      <img src="/brand/lockup-light.svg" alt="" width="100" height="28" class="h-7 w-auto dark:hidden" />
+      <img src="/brand/lockup-dark.svg" alt="" width="100" height="28" class="hidden h-7 w-auto dark:block" />
+      <span class="sr-only">{PRODUCT_NAME}</span>
     </a>
     <div class="flex items-center gap-1">
       {#each HEADER_LINKS as link (link.href)}

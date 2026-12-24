@@ -14,11 +14,27 @@ export const APP_ORIGIN = 'https://app.briefed.cv';
 /** The pages this site serves. Every other path answers 308 to the app (functions/[[path]].ts). */
 export const SITE_PAGES = ['/', '/docs', '/privacy', '/terms'] as const;
 
-/** Sign in: the app opens the chat when signed in, its login page when not. */
-export const SIGN_IN_URL = `${APP_ORIGIN}/`;
+/** Sign in: the app's login page, which opens the chat for someone already signed in. Not the app's `/`, which sends a guest back here. */
+export const SIGN_IN_URL = `${APP_ORIGIN}/login`;
 
 /** Create account: the app's login page, opened on Create account. */
 export const REGISTER_URL = `${APP_ORIGIN}/login?mode=register`;
+
+/**
+ * The longest first message the box sends, as `String.length` counts it: what
+ * the app's chat takes in one message (bfd-backend
+ * `web/src/lib/message-limit.ts`). Even with every character escaped it makes
+ * an address of about 290,000 characters, which browsers open.
+ */
+export const MAX_PROMPT_LENGTH = 32_000;
+
+/** What the box says about a text too long to send, or null when it fits. */
+export function promptTooLong(text: string): string | null {
+  const length = text.trim().length;
+  if (length <= MAX_PROMPT_LENGTH) return null;
+  const n = (value: number) => value.toLocaleString('en-US');
+  return `This is ${n(length)} characters. Briefed takes up to ${n(MAX_PROMPT_LENGTH)} at a time. Shorten it to continue.`;
+}
 
 /**
  * A first message for the app's chat. It travels in the fragment, so it never
