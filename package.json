@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite dev --port 5175",
-    "build": "vite build && node scripts/check-links.mjs && node scripts/check-site.mjs",
+    "build": "vite build && site-check && node scripts/check-site.mjs",
     "preview": "vite preview --port 5175",
     "prepare": "svelte-kit sync || echo ''",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
@@ -14,6 +14,7 @@
   },
   "devDependencies": {
     "@lucide/svelte": "^1.48.0",
+    "@more-than-code/product-kit-site-check": "https://github.com/more-than-code/product-kit/releases/download/site-check/v0.1.0/more-than-code-product-kit-site-check-0.1.0.tgz",
     "@sveltejs/adapter-static": "^3.0.10",
     "@sveltejs/kit": "^2.70.4",
     "@sveltejs/vite-plugin-svelte": "^6.1.4",

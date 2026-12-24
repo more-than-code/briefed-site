@@ -14,7 +14,8 @@ merges `dev` into `main`, which deploys.
 
 ## Gates
 
-`pnpm check`, `pnpm test`, `pnpm build` (fails on a link to a path this site does not serve, or
+`pnpm check`, `pnpm test`, `pnpm build` (fails when Product Kit's `site-check` finds a dead link, an
+address or script `site-check.config.mjs` does not list, or a wrong link preview or crawler file, or
 when `scripts/check-site.mjs` finds the sections, header, link previews or llms.txt out of step),
 and `pnpm parity <path-to-app>` when `src/app.css` or `static/brand/` change. CI
 (`.github/workflows/checks.yml`, job `site`) runs check, test and build on release PRs (`dev` into

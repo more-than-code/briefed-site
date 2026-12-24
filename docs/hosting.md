@@ -76,7 +76,11 @@ Every way into the app is absolute (`src/lib/site.ts`): Sign in goes to `https:/
 (never the app's `/`, which sends a signed-out visitor back to this site),
 Create account to `https://app.briefed.cv/login?mode=register`, and a prompt typed or picked on
 the landing to `https://app.briefed.cv/login?mode=register#prompt=<text>`. `pnpm build` fails
-when a built page links to a path this site does not serve (`scripts/check-links.mjs`).
+when a built page links to a page, file or `#section` that is not built. That check is Product Kit's
+`site-check` (its README, "Landing page check"). It also fails on a script or an outside address that
+`site-check.config.mjs` does not list, so a new one is added there: after an edit to the theme script
+in `src/app.html`, copy the new `sha256-…` from the error. A bug or missing option in the check goes to
+the Product Kit project in Defect Drainer, not into a local patch.
 
 ## Theme and brand parity
 
