@@ -43,6 +43,8 @@ another tool, changes the policy too.
 
 ## What answers what
 
+Other `<name>.briefed.cv` addresses are [public CV pages](#public-cv-pages).
+
 | Path | Answer |
 |---|---|
 | `/`, `/docs`, `/privacy`, `/terms` | the prerendered page (`build/index.html`, `docs.html`, `privacy.html`, `terms.html`) |
@@ -69,6 +71,49 @@ the next load asks again. `pnpm build` fails when the file is missing. To check 
 ```bash
 curl -sI https://briefed.cv/_app/immutable/missing.js | grep -iE '^HTTP|cache-control'   # 404, no-store
 ```
+
+## Public CV pages
+
+`https://<name>.briefed.cv/` is a CV a Briefed user published (bfd-backend `docs/public-cv-pages.md`, Briefed DD a9ky). It is not
+part of the Pages site: a Cloudflare Worker, `cv-pages`, serves it from `workers/cv-pages/worker.js`. The Worker asks
+`https://api.briefed.cv/api/public/cv-pages/<name>` for the page, sends the name and nothing about the visitor, and keeps a page, or
+"there is none", for 60 seconds. It has no secret, no build and no dependency. **Merging does not deploy it:** the file is uploaded
+as it is, on Joe's word.
+
+| In the `briefed.cv` zone | Value |
+|---|---|
+| Worker | `cv-pages`, module `worker.js`, compatibility date the day it is uploaded, `workers.dev` address off, logs off |
+| DNS record | `*`, type `AAAA`, `100::`, proxied. Every other record wins over it |
+| Route to the Worker | `*.briefed.cv/*` |
+| Routes with no Worker | `www`, `api`, `app`, `mcp` and `joezhou`, each `<name>.briefed.cv/*`, which the wildcard would otherwise catch; the more specific route wins |
+| Rate limiting rule | the free plan has one, counting 10 seconds and blocking for 10; not made yet. Its limit and what it may match are decided at the first deployment and written here |
+
+Set the five routes with no Worker **before** the wildcard one: `api` and `www` are proxied, so without theirs the Worker answers for
+them.
+
+**Before adding a DNS record on `briefed.cv`**, add its name to `inZone` in bfd-backend `server/internal/cvpage/names.go`, check that
+no user holds it, and add a route with no Worker. A record always wins over a user's page.
+
+The free Workers plan gives 100,000 requests a day for the whole account, this site's redirect Function included. Past it both answer
+Cloudflare's error until midnight UTC.
+
+To check it, with a page published as `<name>`:
+
+```bash
+for h in www api app mcp joezhou; do curl -sI https://$h.briefed.cv/ | head -1; done   # as before the change
+curl -sI https://briefed.cv/ | head -1                                                    # 200
+curl -s -o /dev/null -w '%{http_code}\n' https://nobody-has-this.briefed.cv/             # 404
+curl -sI https://<name>.briefed.cv/ | grep -iE '^HTTP|robots|cache-control|security-policy|set-cookie'
+curl -s -A 'Mozilla/5.0' -H 'Accept: text/html' https://<name>.briefed.cv/ | grep -c -iE '<script|email-protection'   # 0
+curl -sI http://<name>.briefed.cv/ | head -1                                              # 301 to https
+```
+
+The visitor's address must not reach the app. The Worker sets `x-real-ip`, which Cloudflare also uses for `cf-connecting-ip` on requests
+inside one zone, so **`api` has to stay proxied in this zone**. To check, open a page nobody opened in the last minute and look at that
+request in the app's Vercel log: your own address must not be in it.
+
+To take the whole thing down, unset `CV_PAGES_DOMAIN` on the app and redeploy it (every page answers 404 about a minute after that). To undo the address,
+delete the `*` record and the six routes.
 
 ## Links
 
