@@ -7,7 +7,7 @@
   import { Textarea } from '@more-than-code/product-kit-web/textarea';
   import ChevronDownIcon from '@lucide/svelte/icons/chevron-down';
   import SendIcon from '@lucide/svelte/icons/send';
-  import { REGISTER_URL, SIGN_IN_URL, promptUrl } from '$lib/site';
+  import { REGISTER_URL, SIGN_IN_URL, promptTooLong, promptUrl } from '$lib/site';
 
   /**
    * What a visitor sees at `briefed.cv` (landing-page skill 0.9.0). The
@@ -49,7 +49,7 @@
       text: 'It proposes each job ad, CV or profile page in chat, and you approve it.'
     },
     {
-      lead: 'It does not see your saved contact details.',
+      lead: 'It does not see your saved contact details, unless they are in a picture you attach.',
       text: 'It sees stand-ins instead of your name, email and phone number. The real ones appear when you view, print or download your CV or cover letter.'
     },
     {
@@ -96,10 +96,12 @@
   const previewAlt = 'Briefed in use: a request to tailor a saved CV for a job ad, and the CV draft it wrote, ready to read.';
 
   let prompt = $state('');
+  const tooLong = $derived(promptTooLong(prompt));
 
   /* Most visitors who use the box or a starter have no account yet (DD
      mfz3), so the text goes to Create account; Sign in is one link away there. */
   function start(text: string): void {
+    if (promptTooLong(text)) return;
     location.assign(promptUrl(text));
   }
 
@@ -178,7 +180,7 @@
           <li class="value-card">
             <div class="value-text">
               <h3>Shows where every application stands</h3>
-              <p>One list for all of them, from Draft to Offer. The CV you sent stays with it, unchanged.</p>
+              <p>One list for all of them, from Draft to Offer. The text of the CV you sent stays as it was.</p>
             </div>
             <div class="value-art" role="img" aria-label="Example: three applications. Office manager is interviewing, Front desk lead is submitted, Team mentor has an offer.">
               <div class="paper divide-y divide-border">
@@ -306,8 +308,10 @@
               id="landing-prompt"
               bind:value={prompt}
               rows={2}
+              aria-invalid={tooLong ? 'true' : undefined}
+              aria-describedby={tooLong ? 'landing-prompt-too-long' : undefined}
               placeholder="Paste a job ad, or say what you need…"
-              class="min-h-11 flex-1 resize-none border-0 bg-transparent shadow-none focus-visible:ring-0 dark:bg-transparent"
+              class="max-h-80 min-h-11 flex-1 resize-none border-0 bg-transparent shadow-none focus-visible:ring-0 dark:bg-transparent"
               onkeydown={(event) => {
                 if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
                   event.preventDefault();
@@ -315,11 +319,14 @@
                 }
               }}
             />
-            <Button type="submit" size="icon" class="size-11 shrink-0" aria-label="Start">
+            <Button type="submit" size="icon" class="size-11 shrink-0" aria-label="Start" disabled={tooLong !== null}>
               <SendIcon aria-hidden="true" />
             </Button>
           </div>
         </form>
+        {#if tooLong}
+          <p id="landing-prompt-too-long" class="mt-2 text-sm text-danger" role="alert">{tooLong}</p>
+        {/if}
         <p class="mt-2 text-sm text-muted-foreground">Next, you create a free account. Your text goes with you.</p>
         <ul class="mt-4 flex flex-col gap-2">
           {#each starters as starter (starter)}

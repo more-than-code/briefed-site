@@ -21,6 +21,22 @@ export const SIGN_IN_URL = `${APP_ORIGIN}/login`;
 export const REGISTER_URL = `${APP_ORIGIN}/login?mode=register`;
 
 /**
+ * The longest first message the box sends, as `String.length` counts it: what
+ * the app's chat takes in one message (bfd-backend
+ * `web/src/lib/message-limit.ts`). Even with every character escaped it makes
+ * an address of about 290,000 characters, which browsers open.
+ */
+export const MAX_PROMPT_LENGTH = 32_000;
+
+/** What the box says about a text too long to send, or null when it fits. */
+export function promptTooLong(text: string): string | null {
+  const length = text.trim().length;
+  if (length <= MAX_PROMPT_LENGTH) return null;
+  const n = (value: number) => value.toLocaleString('en-US');
+  return `This is ${n(length)} characters. Briefed takes up to ${n(MAX_PROMPT_LENGTH)} at a time. Shorten it to continue.`;
+}
+
+/**
  * A first message for the app's chat. It travels in the fragment, so it never
  * reaches a server log or analytics; the app reads it once after sign-in.
  */

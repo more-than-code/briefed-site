@@ -41,21 +41,24 @@ simple one covers what a visitor meets.
 
 ## Overview video
 
-`PitchVideo.svelte`, right under the hero's buttons and before `value`: the 65-second pitch
-video (Joe approved it on 2026-12-23, DD ak5m). It is part of the hero, so it has no row above.
+`PitchVideo.svelte`, right under the hero's buttons and before `value`: the 60-second pitch
+video (Joe approved the first cut on 2026-12-23, DD ak5m). It is part of the hero, so it has no row above.
 
-- Files, in `static/marketing/`: `pitch-2.mp4` (1920x1080, H.264 and AAC, 7.8 MB; Cloudflare Pages
-  takes files up to 25 MB), `pitch-poster-2.webp` (the still picture) and `pitch.en.vtt` (captions).
+- Files, in `static/marketing/`: `pitch-3.mp4` (1920x1080, H.264 and AAC, 6.9 MB; Cloudflare Pages
+  takes files up to 25 MB), `pitch-poster-2.webp` (the still picture) and `pitch-3.en.vtt` (captions).
 - It has sound, so it never plays by itself. Safari draws a play button over the still picture, so
   the picture has none; Chrome draws only its bottom bar, so a line above says it is a video.
 - Second cut (2026-12-23, DD 5pnv): the first scene is already drawn when playback starts, instead of blank
   paper. Everything else, the sound included, is the cut Joe approved. The still is the "Your brief" scene
   without its title, which nearly repeated the headline, and with its lower part empty for the player's bar.
+- Third cut (2026-12-23, DD ycn6): one minute at most, as Joe asked. Five silent seconds of the night scene are
+  gone; every spoken line stays. The film opens on the still picture and turns that page, so pressing play
+  doesn't jump. A new still means a new first frame. It carries the new logo.
 - The page's text version says the same words as the captions. A new cut changes the video,
   captions, text version and [claims.md](claims.md) together, under new file names, because browsers
   and Cloudflare keep a file for up to four hours.
-- `pitch.mp4`, the first cut, stays in `static/marketing/`: the play button on Joe's portfolio
-  (joezhou.briefed.cv) links to it. Remove it only once that link points to `pitch-2.mp4`.
+- `pitch.mp4`, `pitch-2.mp4` and `pitch.en.vtt`, from the earlier cuts, stay in `static/marketing/` until
+  nothing links to them: Joe's portfolio (joezhou.briefed.cv), and pages a browser still has cached.
 - Everyone and every company in it is made up, and it says "Illustrative example" on screen.
 
 ## Header record
@@ -73,8 +76,10 @@ video (Joe approved it on 2026-12-23, DD ak5m). It is part of the hero, so it ha
 | Exceptions to HEADER.md | No GitHub entry: Briefed's product repo is private (Joe, 2026-12-21). This site's public repo is in the footer as "Site source". |
 <!-- header:end -->
 
-The brand mark is `static/brand/favicon.svg` in light and `icon-192.png` in dark (the light mark is
-dark navy and would vanish on the dark background).
+The brand is `static/brand/lockup-light.svg` in light and `lockup-dark.svg` in dark: the mark with the
+name drawn in outlined Inter, the same as in the app. HEADER.md asks for the name as text, so the name
+is also there as hidden text. The masters and how the files are made are in bfd-backend,
+`web/docs/brand/logo/README.md`.
 
 ## Other exceptions to the skill
 
