@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { SITE_SOURCE_URL } from '$lib/site';
+  import { SITE_SOURCE_URL, SUPPORT_EMAIL } from '$lib/site';
   import { SITE_UPDATED, updatedLabel } from '$lib/updated';
 
-  /** Every page's footer: Docs, the legal pages, llms.txt, this site's source and the Updated date. */
+  /** Every page's footer: Docs, the legal pages, the contact email, llms.txt, this site's source and the Updated date. */
   const linkClass = 'inline-flex min-h-11 items-center underline-offset-2 hover:text-foreground hover:underline';
 </script>
 
@@ -11,6 +11,7 @@
     <a href="/docs" class={linkClass}>Docs</a>
     <a href="/privacy" class={linkClass}>Privacy Policy</a>
     <a href="/terms" class={linkClass}>Terms of Service</a>
+    <a href="mailto:{SUPPORT_EMAIL}" class={linkClass}>{SUPPORT_EMAIL}</a>
     <a href="/llms.txt" class={linkClass}>llms.txt</a>
     <a href={SITE_SOURCE_URL} target="_blank" rel="noopener" class={linkClass}
       >Site source<span class="sr-only"> (opens in a new tab)</span></a

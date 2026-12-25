@@ -8,7 +8,7 @@ details reach the AI only as `{{MY_*}}` placeholders), so a change there changes
 
 Every page shares one header (`SiteHeader.svelte`: brand, How it works, Docs, Sign in,
 and a Menu at 640 px and below), one footer (`SiteFooter.svelte`: Docs, Privacy Policy, Terms of
-Service, llms.txt, Site source, Updated date) and one head (`SiteHead.svelte`: title,
+Service, the support@briefed.cv mail link, llms.txt, Site source, Updated date) and one head (`SiteHead.svelte`: title,
 description, canonical and link previews). `/llms.txt` is a static file. `/docs` (`DocsPage.svelte`)
 holds the setup steps, including the MCP address, which the landing page leaves out.
 
