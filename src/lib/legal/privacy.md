@@ -1,4 +1,4 @@
-_Last updated: 25 December 2026_
+_Last updated: 26 December 2026_
 
 Briefed ([briefed.cv](https://briefed.cv)) helps you prepare for job applications: your career profile, CVs, applications, interview notes and conversations with an AI assistant. Briefed is run by an individual based in New Zealand, who is responsible for your personal information under the New Zealand Privacy Act 2020. This policy explains what we collect, why, and who processes it. Questions go to [support@briefed.cv](mailto:support@briefed.cv).
 
@@ -21,6 +21,8 @@ We do not use advertising or third-party tracking cookies, and we do not sell yo
 - To run your account: sign-in, email verification and Google sign-in.
 - To provide the features you use, such as drafting CVs, tracking applications and answering you in chat.
 - To keep the service secure and fix problems.
+
+The person who runs Briefed can see the list of accounts: each person's name, email address, whether the email is confirmed, and when they joined and last used Briefed.
 
 Where data protection laws such as the GDPR apply, we rely on performing our contract with you to provide the service, and on our legitimate interest in keeping it secure.
 
@@ -165,7 +167,7 @@ You can view and edit your content in Briefed at any time. You can ask us for a 
 
 ## Security
 
-Connections are encrypted, passwords are hashed, and each account can only see its own data. No system is perfectly secure, so please use a strong password.
+Connections are encrypted, passwords are hashed, and each account can only see its own data, except the list of accounts described under How we use it. No system is perfectly secure, so please use a strong password.
 
 ## Children
 
