@@ -58,5 +58,8 @@ export const LLMS_PROMPT = `Read ${SITE_ORIGIN}/llms.txt and help me set up Brie
 /** This site's own source (public). Briefed's product repo is private, so the header has no GitHub entry. */
 export const SITE_SOURCE_URL = 'https://github.com/more-than-code/briefed-site';
 
+/** Where people write to Briefed: the footer of every page. The legal pages name the same address in their text. */
+export const SUPPORT_EMAIL = 'support@briefed.cv';
+
 /** The link-preview card: one 1200x630 image for every page (static/marketing/og-image.svg is its source). */
 export const OG_IMAGE_URL = `${SITE_ORIGIN}/marketing/og-image.png`;

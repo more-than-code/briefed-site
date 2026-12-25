@@ -4,6 +4,7 @@
 // - link previews: every page has the Open Graph and X large-card tags, with the shared image;
 // - hero: at most one picture, marked data-hero-picture;
 // - setup details: the landing page shows no MCP address, transport or prompt; the header links to Docs;
+// - footer: every page shows the contact email as a mail link;
 // - page root: positioned, so hidden labels cannot add blank scroll after the footer;
 // - missing files: build/404.html exists, so Cloudflare Pages answers 404 and not the landing page;
 // - llms.txt: carries the Docs page's MCP URL and paste-ready prompt;
@@ -110,6 +111,10 @@ for (const [path, file] of Object.entries(pages)) {
   if (!header.includes(`href="${signIn}"`) || !/>\s*Sign in\s*</.test(header)) fail(`${path}: header Sign in must go to ${signIn}`);
   if (!/<details[^>]*header-menu[\s\S]*?<summary[^>]*>\s*Menu\s*<\/summary>/.test(header)) fail(`${path}: header has no Menu disclosure`);
   if (/github\.com/.test(header)) fail(`${path}: the header has a GitHub link, but the record's exception leaves it out`);
+
+  const footer = html.match(/<footer\b[\s\S]*?<\/footer>/)?.[0] ?? '';
+  const contact = footer.match(/<a[^>]*href="mailto:support@briefed\.cv"[^>]*>([\s\S]*?)<\/a>/)?.[1] ?? '';
+  if (decode(contact) !== 'support@briefed.cv') fail(`${path}: the footer does not show support@briefed.cv as a mail link`);
 
   // body scrolls by itself (app.css), so an absolutely placed label (sr-only) with no positioned
   // ancestor stretches the document past the footer.
