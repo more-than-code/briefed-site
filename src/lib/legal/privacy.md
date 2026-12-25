@@ -1,4 +1,4 @@
-_Last updated: 24 December 2026_
+_Last updated: 25 December 2026_
 
 Briefed ([briefed.cv](https://briefed.cv)) helps you prepare for job applications: your career profile, CVs, applications, interview notes and conversations with an AI assistant. Briefed is run by an individual based in New Zealand, who is responsible for your personal information under the New Zealand Privacy Act 2020. This policy explains what we collect, why, and who processes it. Questions go to [support@briefed.cv](mailto:support@briefed.cv).
 
@@ -12,6 +12,7 @@ Briefed ([briefed.cv](https://briefed.cv)) helps you prepare for job application
 - **Technical data.** A session cookie that keeps you signed in, and the request logs our hosting providers keep to run and secure the service (such as IP address, browser and time of request). For each device you're signed in on, we keep the IP address and browser it signed in from and when it was last used, so Settings can list your devices and you can sign any of them out. That record is deleted when you sign out, sign that device out or reset your password, and soon after a device goes unused for 30 days.
 - **Usage statistics in the app.** Vercel Web Analytics counts page visits: the kind of page (never its address, so no survey link, chat or file name), the referring site, and your country, browser, operating system and device type. It uses no cookies and stores nothing in your browser, and it cannot tell who you are or follow you to other sites.
 - **Usage statistics on our public pages.** On the landing page, the Docs page, this policy and the terms, Cloudflare Web Analytics counts page visits and measures how quickly the page loads and responds. It records which page you opened, the page that linked you to it, your country, browser, operating system and device type, and those timings, including which part of the page was slow. It uses no cookies and stores nothing in your browser. Your browser sends this to Cloudflare, which receives your IP address with it, as with any web request. Cloudflare says it discards the address without storing it, and doesn't use it to identify you or follow you to other sites.
+- **Visit counts on our public pages.** GoatCounter also counts visits to those pages, and to our "Page not found" page. Your browser loads a script from GoatCounter and sends it the page's title and full address (including any campaign tag in it), the page that linked you to it, your screen size, browser and operating system. GoatCounter works out your country from your IP address, and also your region if you're in the United States, Russia or China. It uses no cookies and stores nothing in your browser. To count a repeat visit only once and to block floods of requests, it keeps your IP address and browser details for less than a day after your last visit. If it takes your visit for an automated one, which can happen on a VPN or a company network, it keeps your browser details and the page you opened for about 30 days, without your IP address. Its servers' logs can also hold your IP address and browser details, for example when something goes wrong. Otherwise it keeps only totals that can't be linked to you.
 
 We do not use advertising or third-party tracking cookies, and we do not sell your data.
 
@@ -144,6 +145,7 @@ Briefed's use and transfer of information received from Google APIs adheres to t
 - **Resend** sends account emails, such as email verification.
 - **Anthropic** runs the Claude models that generate assistant replies, as described above.
 - **Defect Drainer** keeps the reports you send about Briefed, with any pictures you add, without your name or email unless a picture shows them.
+- **GoatCounter** counts visits to the public pages (see Visit counts on our public pages) and keeps the totals on servers in Finland and Germany.
 
 Each provider processes data only to provide its service to Briefed. Your data may be stored and processed outside your country, including in Australia and the United States, and AI requests may be processed in any region. We use providers that apply recognised safeguards for international transfers. Apps you connect to Briefed are not on this list: you choose them, and they handle what they read under their own terms (see Apps you connect).
 

@@ -16,6 +16,8 @@ The landing's video (`PitchVideo.svelte`) plays only when the visitor starts it,
 text version, and is served from this site, not a video host. Nothing counts plays. Cloudflare Web
 Analytics ([hosting.md](hosting.md#web-analytics)) runs on every page, and its timings can name the
 element a visitor used when the page was slow to respond, the player included.
+GoatCounter ([hosting.md](hosting.md#goatcounter)) counts page visits only, so every link inside the
+site loads its page anew.
 
 What changed with the move to its own site (Joe, 2026-12-19, phase 7 Q4):
 

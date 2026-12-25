@@ -41,6 +41,38 @@ behind a slow one. It uses no cookie or browser storage, and discards the IP add
 policy ("Usage statistics on our public pages") says the same, so switching it off, or adding
 another tool, changes the policy too.
 
+## GoatCounter
+
+GoatCounter counts page visits next to Cloudflare Web Analytics (Briefed DD lz0i). Its code is
+`goatcounter` in `site-check.config.mjs`, and the numbers are at `https://briefed.goatcounter.com`.
+The script is in no source file: `pnpm build` runs Product Kit's `site-check count`, which puts it,
+pinned by its hash, on every built page and `404.html`, and `site-check` then fails when a page lacks
+it. A visit is counted when a page loads, so `<body data-sveltekit-reload>` in `src/app.html` makes
+every link load its page anew; `site-check` fails without it. Visits on `localhost` are not counted;
+visits to a preview deployment are.
+
+What it collects, from GoatCounter's docs ([privacy](https://www.goatcounter.com/help/privacy),
+[sessions](https://www.goatcounter.com/help/sessions)) and
+[source](https://github.com/arp242/goatcounter) (default settings in `settings.go`, `count.v5.js`),
+read at c031008 on 2026-12-25: page path and title, referrer, campaign tags in the address, browser,
+operating system, screen width, country, and region for the US, Russia and China. No cookie or
+browser storage. IP address and user agent are kept in memory for less than a day after the last visit,
+in two places. The session list drops them after 8 hours (`memstore.go`); a restart writes that list to
+the database and deletes it when GoatCounter starts again (`StoreSessions`), so its help page's "never
+stored" is not quite true. The request limiter on `/count` drops them after 12 to 18 hours
+(`handlers/mw.go`, `Ratelimit`; `sethvargo/go-limiter` clears keys idle for 12 hours, every 6 hours),
+in v2.7.0 as well (Briefed DD 8w86).
+
+Two cases are kept longer. A visit taken for a bot, which happens by IP range alone for cloud hosts and so
+for some VPNs and company networks, is not counted: its path, full user agent and time, without the IP
+address, stay in the `bots` table for 30 days (`handlers/count.go`, `memstore.go` `Persist`,
+`cron/tasks.go` `oldBot`). When storing a visit fails, the error log gets the whole visit, IP address
+included (`processHit`), with no time limit in the code. What goatcounter.com's own web server logs
+can't be read from the source.
+
+The privacy policy ("Visit counts on our public pages") says the same and rests on the default settings:
+turning on **Individual pageviews**, **Language** or more regions in GoatCounter changes the policy first.
+
 ## What answers what
 
 Other `<name>.briefed.cv` addresses are [public CV pages](#public-cv-pages).
