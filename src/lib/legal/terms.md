@@ -1,4 +1,4 @@
-_Last updated: 10 November 2026_
+_Last updated: 24 December 2026_
 
 These terms apply when you use Briefed at [briefed.cv](https://briefed.cv). By creating an account or using Briefed you agree to them. Questions go to [support@briefed.cv](mailto:support@briefed.cv).
 
@@ -27,6 +27,8 @@ Anything a connected app writes into Briefed, such as a note in your Library, is
 ## Acceptable use
 
 Do not use Briefed to break the law, to misrepresent yourself or others in a way that harms them, to upload content you have no right to share, to attempt to access other people's data, or to disrupt or overload the service.
+
+If you publish a CV page, it must be about you, be true, and not pretend to be another person or company. We can take down a page that breaks these terms and stop the account publishing.
 
 ## The service
 
