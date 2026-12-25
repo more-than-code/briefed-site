@@ -26,7 +26,8 @@
 		<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1b1c21" />
 		%sveltekit.head%
 	</head>
-	<body data-sveltekit-preload-data="hover">
+	<!-- Every link loads its page anew, or GoatCounter misses the visit (docs/hosting.md). -->
+	<body data-sveltekit-reload>
 		<div style="display: contents">%sveltekit.body%</div>
 	</body>
 </html>
