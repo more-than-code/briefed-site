@@ -68,9 +68,10 @@ file is in none or a glob matches nothing.
 
 ## Rules
 
-- No `/api` call, no cookie, no session, and no analytics code in this repo. Cloudflare adds its Web
-  Analytics script when it serves the pages; the privacy policy names it (`docs/hosting.md`, Web
-  Analytics). Links into the app are absolute, from `src/lib/site.ts`.
+- No `/api` call, no cookie, no session, and no analytics code in this repo's source. Two counters run
+  on the pages, and the privacy policy names both: Cloudflare adds its Web Analytics script when it
+  serves them, and the build adds GoatCounter's through `site-check count` (`docs/hosting.md`, Web
+  Analytics and GoatCounter). Links into the app are absolute, from `src/lib/site.ts`.
   One exception, not part of the site and with no analytics: `workers/cv-pages/` asks the app's API for a published CV
   (`docs/hosting.md`, Public CV pages; Joe, 2026-12-23).
 - `src/app.css` and `static/brand/` stay byte-identical with the app's; change them there first.

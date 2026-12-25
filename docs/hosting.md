@@ -41,6 +41,27 @@ behind a slow one. It uses no cookie or browser storage, and discards the IP add
 policy ("Usage statistics on our public pages") says the same, so switching it off, or adding
 another tool, changes the policy too.
 
+## GoatCounter
+
+GoatCounter counts page visits next to Cloudflare Web Analytics (Briefed DD lz0i). Its code is
+`goatcounter` in `site-check.config.mjs`, and the numbers are at `https://briefed.goatcounter.com`.
+The script is in no source file: `pnpm build` runs Product Kit's `site-check count`, which puts it,
+pinned by its hash, on every built page and `404.html`, and `site-check` then fails when a page lacks
+it. A visit is counted when a page loads, so `<body data-sveltekit-reload>` in `src/app.html` makes
+every link load its page anew; `site-check` fails without it. Visits on `localhost` are not counted;
+visits to a preview deployment are.
+
+What it collects, from GoatCounter's docs ([privacy](https://www.goatcounter.com/help/privacy),
+[sessions](https://www.goatcounter.com/help/sessions)) and
+[source](https://github.com/arp242/goatcounter) (default settings in `settings.go`, `count.v5.js`),
+read at c031008 on 2026-12-25: page path and title, referrer, campaign tags in the address, browser,
+operating system, screen width, country, and region for the US, Russia and China. No cookie or
+browser storage. IP address and user agent are kept until about 8 hours after the last visit, in memory;
+a GoatCounter restart writes them to its database and deletes them when it starts again
+(`memstore.go`, `StoreSessions`), so its help page's "never stored" is not quite true. The privacy
+policy ("Visit counts on our public pages") says the same and rests on the default settings: turning
+on **Individual pageviews**, **Language** or more regions in GoatCounter changes the policy first.
+
 ## What answers what
 
 Other `<name>.briefed.cv` addresses are [public CV pages](#public-cv-pages).
