@@ -61,8 +61,17 @@ in two places. The session list drops them after 8 hours (`memstore.go`); a rest
 the database and deletes it when GoatCounter starts again (`StoreSessions`), so its help page's "never
 stored" is not quite true. The request limiter on `/count` drops them after 12 to 18 hours
 (`handlers/mw.go`, `Ratelimit`; `sethvargo/go-limiter` clears keys idle for 12 hours, every 6 hours),
-in v2.7.0 as well (Briefed DD 8w86). The privacy policy ("Visit counts on our public pages") says the same and rests on the default settings: turning
-on **Individual pageviews**, **Language** or more regions in GoatCounter changes the policy first.
+in v2.7.0 as well (Briefed DD 8w86).
+
+Two cases are kept longer. A visit taken for a bot, which happens by IP range alone for cloud hosts and so
+for some VPNs and company networks, is not counted: its path, full user agent and time, without the IP
+address, stay in the `bots` table for 30 days (`handlers/count.go`, `memstore.go` `Persist`,
+`cron/tasks.go` `oldBot`). When storing a visit fails, the error log gets the whole visit, IP address
+included (`processHit`), with no time limit in the code. What goatcounter.com's own web server logs
+can't be read from the source.
+
+The privacy policy ("Visit counts on our public pages") says the same and rests on the default settings:
+turning on **Individual pageviews**, **Language** or more regions in GoatCounter changes the policy first.
 
 ## What answers what
 
