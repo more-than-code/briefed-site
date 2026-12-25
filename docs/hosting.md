@@ -56,11 +56,22 @@ What it collects, from GoatCounter's docs ([privacy](https://www.goatcounter.com
 [source](https://github.com/arp242/goatcounter) (default settings in `settings.go`, `count.v5.js`),
 read at c031008 on 2026-12-25: page path and title, referrer, campaign tags in the address, browser,
 operating system, screen width, country, and region for the US, Russia and China. No cookie or
-browser storage. IP address and user agent are kept until about 8 hours after the last visit, in memory;
-a GoatCounter restart writes them to its database and deletes them when it starts again
-(`memstore.go`, `StoreSessions`), so its help page's "never stored" is not quite true. The privacy
-policy ("Visit counts on our public pages") says the same and rests on the default settings: turning
-on **Individual pageviews**, **Language** or more regions in GoatCounter changes the policy first.
+browser storage. IP address and user agent are kept in memory for less than a day after the last visit,
+in two places. The session list drops them after 8 hours (`memstore.go`); a restart writes that list to
+the database and deletes it when GoatCounter starts again (`StoreSessions`), so its help page's "never
+stored" is not quite true. The request limiter on `/count` drops them after 12 to 18 hours
+(`handlers/mw.go`, `Ratelimit`; `sethvargo/go-limiter` clears keys idle for 12 hours, every 6 hours),
+in v2.7.0 as well (Briefed DD 8w86).
+
+Two cases are kept longer. A visit taken for a bot, which happens by IP range alone for cloud hosts and so
+for some VPNs and company networks, is not counted: its path, full user agent and time, without the IP
+address, stay in the `bots` table for 30 days (`handlers/count.go`, `memstore.go` `Persist`,
+`cron/tasks.go` `oldBot`). When storing a visit fails, the error log gets the whole visit, IP address
+included (`processHit`), with no time limit in the code. What goatcounter.com's own web server logs
+can't be read from the source.
+
+The privacy policy ("Visit counts on our public pages") says the same and rests on the default settings:
+turning on **Individual pageviews**, **Language** or more regions in GoatCounter changes the policy first.
 
 ## What answers what
 
