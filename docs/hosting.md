@@ -56,7 +56,9 @@ What it collects, from GoatCounter's docs ([privacy](https://www.goatcounter.com
 [source](https://github.com/arp242/goatcounter) (default settings in `settings.go`, `count.v5.js`),
 read at c031008 on 2026-12-25: page path and title, referrer, campaign tags in the address, browser,
 operating system, screen width, country, and region for the US, Russia and China. No cookie or
-browser storage; IP address and user agent in memory for up to 8 hours, never stored. The privacy
+browser storage. IP address and user agent are kept until about 8 hours after the last visit, in memory;
+a GoatCounter restart writes them to its database and deletes them when it starts again
+(`memstore.go`, `StoreSessions`), so its help page's "never stored" is not quite true. The privacy
 policy ("Visit counts on our public pages") says the same and rests on the default settings: turning
 on **Individual pageviews**, **Language** or more regions in GoatCounter changes the policy first.
 
