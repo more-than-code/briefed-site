@@ -6,16 +6,20 @@ skill: its sections, header, claims and checks are in [landing.md](landing.md) a
 [claims.md](claims.md). The landing and privacy copy rests on bfd-backend behaviour (contact
 details reach the AI only as `{{MY_*}}` placeholders), so a change there changes this copy too.
 
-Every page shares one header (`SiteHeader.svelte`: brand, How it works, Docs, Sign in,
-and a Menu at 640 px and below), one footer (`SiteFooter.svelte`: Docs, Privacy Policy, Terms of
-Service, llms.txt, Site source, Updated date) and one head (`SiteHead.svelte`: title,
-description, canonical and link previews). `/llms.txt` is a static file. `/docs` (`DocsPage.svelte`)
+Every page shares one header (brand, How it works, Docs, Sign in, and a Menu at 640 px and below), one
+footer (Docs, For AI agents (llms.txt), Privacy, Terms, Site source, the support@briefed.cv mail link, Updated
+date), both in `src/routes/+layout.svelte`, and one head (`SiteHead.svelte`: title, description, canonical and
+link previews). They are Product Kit's `site` package. The header scrolls away with the page on wide screens
+and stays at the top at 640 px and below. The footer lists no sister products. `/llms.txt` is a static file. `/docs` (`DocsPage.svelte`)
 holds the setup steps, including the MCP address, which the landing page leaves out.
 
-The landing's video (`PitchVideo.svelte`) plays only when the visitor starts it, has captions and a
+The landing's video (`PitchVideo.svelte`) loads and plays only when the visitor asks for it, in a frame of
+`/marketing/player`, a page of its own that search engines leave out. It has captions and a
 text version, and is served from this site, not a video host. Nothing counts plays. Cloudflare Web
 Analytics ([hosting.md](hosting.md#web-analytics)) runs on every page, and its timings can name the
 element a visitor used when the page was slow to respond, the player included.
+GoatCounter ([hosting.md](hosting.md#goatcounter)) counts page visits only, so every link inside the
+site loads its page anew.
 
 What changed with the move to its own site (Joe, 2026-12-19, phase 7 Q4):
 

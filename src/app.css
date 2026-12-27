@@ -243,6 +243,11 @@ body {
     :where(.group\/button) {
       min-width: var(--tap);
     }
+
+    /* The kit's select is 44px tall below 640px, for the same reason. */
+    :where([data-slot='native-select']) {
+      min-height: var(--tap);
+    }
   }
 }
 

@@ -1,0 +1,36 @@
+/* This site's own styles on top of app.css, which stays byte-identical with the app's. */
+
+/* The look of Product Kit's frame (header, footer, video): its README, "Landing page frame". */
+body {
+  --site-bg: var(--background);
+  --site-fg: var(--foreground);
+  --site-muted: var(--muted-foreground);
+  --site-border: var(--border);
+  --site-primary: var(--primary);
+  --site-on-primary: var(--primary-foreground);
+  --site-radius: var(--radius-control);
+  --site-width: 64rem;
+  --site-header-font-size: 0.875rem;
+  --site-button-weight: 500;
+  --site-menu-weight: 400;
+  --site-play-place: end center;
+  --site-play-margin: 0 0 3%;
+}
+@media (min-width: 640px) {
+  body {
+    --site-pad: 24px;
+  }
+}
+
+/* In-page links stop a little below the top edge, and on phones below the header, which stays at the
+   top there. Body is what scrolls (app.css); Product Kit asks for html too. */
+html,
+body {
+  scroll-padding-top: 1rem;
+}
+@media (max-width: 640px) {
+  html,
+  body {
+    scroll-padding-top: 72px;
+  }
+}
