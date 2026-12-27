@@ -2,7 +2,7 @@
   import '../app.css';
   import '../site.css';
   import type { Snippet } from 'svelte';
-  import { SiteFooter, SiteHeader } from '@more-than-code/product-kit-site';
+  import { SiteFooter, SiteHeader, type SiteHeaderLink } from '@more-than-code/product-kit-site';
   import { PRODUCT_NAME, SIGN_IN_URL, SITE_SOURCE_URL, SUPPORT_EMAIL } from '$lib/site';
   import { SITE_UPDATED } from '$lib/updated';
 
@@ -12,9 +12,9 @@
    * Briefed's product repo is private, so there is no GitHub entry, and the
    * footer lists no sister products (Joe, 2026-12-27).
    */
-  const links = [
-    { label: 'How it works', href: '/#how-it-works' },
-    { label: 'Docs', href: '/docs' }
+  const links: SiteHeaderLink[] = [
+    { label: 'How it works', href: '/#how-it-works', icon: 'steps' },
+    { label: 'Docs', href: '/docs', icon: 'docs' }
   ];
 
   let { children }: { children: Snippet } = $props();
