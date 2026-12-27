@@ -14,7 +14,7 @@
   },
   "devDependencies": {
     "@lucide/svelte": "^1.48.0",
-    "@more-than-code/product-kit-site": "https://github.com/more-than-code/product-kit/releases/download/site/v0.1.0/more-than-code-product-kit-site-0.1.0.tgz",
+    "@more-than-code/product-kit-site": "https://github.com/more-than-code/product-kit/releases/download/site/v0.2.0/more-than-code-product-kit-site-0.2.0.tgz",
     "@more-than-code/product-kit-site-check": "https://github.com/more-than-code/product-kit/releases/download/site-check/v0.3.0/more-than-code-product-kit-site-check-0.3.0.tgz",
     "@sveltejs/adapter-static": "^3.0.10",
     "@sveltejs/kit": "^2.70.4",
