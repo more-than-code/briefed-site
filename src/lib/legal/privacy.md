@@ -1,4 +1,4 @@
-_Last updated: 26 December 2026_
+_Last updated: 27 December 2026_
 
 Briefed ([briefed.cv](https://briefed.cv)) helps you prepare for job applications: your career profile, CVs, applications, interview notes and conversations with an AI assistant. Briefed is run by an individual based in New Zealand, who is responsible for your personal information under the New Zealand Privacy Act 2020. This policy explains what we collect, why, and who processes it. Questions go to [support@briefed.cv](mailto:support@briefed.cv).
 
