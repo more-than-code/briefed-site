@@ -15,8 +15,9 @@ merges `dev` into `main`, which deploys.
 ## Gates
 
 `pnpm check`, `pnpm test`, `pnpm build` (fails when Product Kit's `site-check` finds a dead link, an
-address or script `site-check.config.mjs` does not list, or a wrong link preview or crawler file, or
-when `scripts/check-site.mjs` finds the sections, header, link previews or llms.txt out of step),
+address or script `site-check.config.mjs` does not list, or a wrong header, footer, section order, link
+preview, video or crawler file, or when `scripts/check-site.mjs` finds the tables in `docs/landing.md`, the
+hero, the wording or llms.txt out of step),
 and `pnpm parity <path-to-app>` when `src/app.css` or `static/brand/` change. CI
 (`.github/workflows/checks.yml`, job `site`) runs check, test and build on release PRs (`dev` into
 `main`), on `main` and by hand, not on PRs into `dev`; `parity` stays local, as it needs the app's
@@ -75,7 +76,9 @@ file is in none or a glob matches nothing.
   One exception, not part of the site and with no analytics: `workers/cv-pages/` asks the app's API for a published CV
   (`docs/hosting.md`, Public CV pages; Joe, 2026-12-23).
 - `src/app.css` and `static/brand/` stay byte-identical with the app's; change them there first.
-- UI primitives come from Product Kit (`@more-than-code/product-kit-web/<name>`), frozen here.
+- UI primitives come from Product Kit (`@more-than-code/product-kit-web/<name>`), and so do the header, footer,
+  head tags, video player and Updated date (`@more-than-code/product-kit-site`), frozen here. Their look is set in
+  `src/site.css`; the footer lists no sister products.
 - Use pnpm 12.5.1 (`packageManager`); keep svelte on 5.57.x as the app does.
 - This repo is public, so CI runs on GitHub-hosted runners (`runs-on: ubuntu-latest`), never the
   more-than-code shared self-hosted runner, where a fork PR could run code (Joe, 2026-12-20).

@@ -1,10 +1,10 @@
-_Last updated: 25 December 2026_
+_Last updated: 27 December 2026_
 
 Briefed ([briefed.cv](https://briefed.cv)) helps you prepare for job applications: your career profile, CVs, applications, interview notes and conversations with an AI assistant. Briefed is run by an individual based in New Zealand, who is responsible for your personal information under the New Zealand Privacy Act 2020. This policy explains what we collect, why, and who processes it. Questions go to [support@briefed.cv](mailto:support@briefed.cv).
 
 ## What we collect
 
-- **Account details.** Your name, email address and, if you sign up with email, a password stored only as a salted hash. If you continue with Google, we receive your Google account's name, email address and account identifier. We do not get your Google password, and signing in gives us no access to your other Google data (connecting Gmail is a separate choice, see Gmail below). Google also issues sign-in tokens, which we store encrypted and never use. When you create an account we also record the time you confirmed you are 16 or older. That is a timestamp, not your date of birth, which we never ask for.
+- **Account details.** Your name, email address and, if you sign up with email, a password stored only as a salted hash. If you continue with Google, we receive your Google account's name, email address and account identifier. We keep that Google address to show you which Google account signs you in, and we delete it and the identifier when you remove Google in Settings. We do not get your Google password, and signing in gives us no access to your other Google data (connecting Gmail is a separate choice, see Gmail below). Google also issues sign-in tokens, which we store encrypted and never use. When you create an account we also record the time you confirmed you are 16 or older. That is a timestamp, not your date of birth, which we never ask for.
 - **What you put into Briefed.** Your career profile, CVs and CV drafts, job postings and applications, interview notes and chat conversations, including anything you upload or paste. If you add **where you can work** to your career profile (your work rights or visa for each country, where you're based and where you'd relocate), we keep that too.
 - **Apps you connect.** If you connect an app, such as an AI assistant, to Briefed, we keep a record of the connection: the app's name and web address, the permissions you gave it, when you connected it, when it last used them and, if you revoke it, when. We also keep an activity log of each request the app makes: which app, what kind of request, how many records it involved, when, and whether it worked. The log never contains what the app read, wrote or searched for. A note an app saves in your Library keeps the app's name, so you can see who wrote it.
 - **AI usage and resets.** How much of your plan's AI allowance you've used, and a record of each reset: when you used it and whether it came with your plan or was sent by Briefed. When Briefed sends you resets, we also record who sent them and a short internal note on why. That note isn't shown in the app, but it's included if you ask us for a copy of your data.
@@ -21,6 +21,8 @@ We do not use advertising or third-party tracking cookies, and we do not sell yo
 - To run your account: sign-in, email verification and Google sign-in.
 - To provide the features you use, such as drafting CVs, tracking applications and answering you in chat.
 - To keep the service secure and fix problems.
+
+The person who runs Briefed can see the list of accounts: each person's name, email address, whether the email is confirmed, and when they joined and last used Briefed.
 
 Where data protection laws such as the GDPR apply, we rely on performing our contract with you to provide the service, and on our legitimate interest in keeping it secure.
 
@@ -89,7 +91,7 @@ You can connect an app, such as an AI assistant you already use, to your Briefed
 
 What an app can do depends on the permissions you give it:
 
-- **Read your job postings, career profile and Library:** your saved job postings with their ad text, where each came from, its channel, the tag its CVs put on your portfolio link and whether you share it, your career profile pages, and the folders and notes in your Library, including the text of PDFs you added. It can also search across them, and see your sharing choices, your plan, how much of your AI allowance is used, when it resets, and whether a reset is available. It can't share a posting, change your sharing choices or use a reset.
+- **Read your job postings, career profile and Library:** your saved job postings with their ad text, where each came from, its channel, the tag its CVs put on your portfolio link and whether you share it, your career profile pages, and the folders and notes in your Library, including the text of PDFs you added. It can also search across them, and see your sharing choices, your plan, how much of your AI allowance is used, when it resets, whether a reset is available, and how much of your space for Library files and chat files is used. It can't share a posting, change your sharing choices or use a reset.
 - **Save notes and files to your Library:** create folders and Markdown notes, on their own or with one of your job postings, add files such as PDFs, and change or add to the notes that same app wrote. Each note or file it saves shows "Written by" and the app's name, and counts toward your Library's 50 MB limit. To add a file, the app gets a link that takes one file for 15 minutes from anyone who has it; the link can't read anything, and it stops working if you revoke the app. With this permission it can't rename or delete anything, and it can't change your own notes, notes another app wrote, or files you added. What it saved stays in your Library if you revoke the app, and you can edit or delete it like anything else there.
 - **Manage the Library files it saved:** rename or delete the notes and files that same app put in your Library, and link the folders it made to a job posting, unlink them, or delete them with everything in them. It can't rename, link or delete anything you or another app added, or delete a folder that holds any of it. Unless you turn that off in Connected apps, each of these waits for you to approve it in Briefed. Deleting can't be undone.
 - **Track your applications:** see your job applications (the job, status, dates, where you applied, your notes, and the name of the CV and cover letter each went out with), record a new application for one of your saved job postings, add a dated status step to one, correct a step already there, and change where you applied, your notes, and which CV and cover letter it went out with. It can't delete an application or a step, mark how an application ended, or read the text of your CVs and cover letters.
@@ -165,7 +167,7 @@ You can view and edit your content in Briefed at any time. You can ask us for a 
 
 ## Security
 
-Connections are encrypted, passwords are hashed, and each account can only see its own data. No system is perfectly secure, so please use a strong password.
+Connections are encrypted, passwords are hashed, and each account can only see its own data, except the list of accounts described under How we use it. No system is perfectly secure, so please use a strong password.
 
 ## Children
 

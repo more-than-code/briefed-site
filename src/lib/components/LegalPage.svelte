@@ -2,9 +2,7 @@
   import ArrowLeftIcon from '@lucide/svelte/icons/arrow-left';
   import { Button } from '@more-than-code/product-kit-web/button';
   import Markdown from '$lib/components/Markdown.svelte';
-  import SiteFooter from '$lib/components/SiteFooter.svelte';
   import SiteHead from '$lib/components/SiteHead.svelte';
-  import SiteHeader from '$lib/components/SiteHeader.svelte';
 
   /**
    * The Privacy Policy and Terms of Service, as full pages. They are read from
@@ -30,20 +28,16 @@
 
 <SiteHead title="{title} · Briefed" {description} {path} />
 
-<div class="relative min-h-dvh bg-background text-foreground">
-  <SiteHeader />
-  <main class="mx-auto w-full max-w-3xl px-4 pt-6 pb-16 sm:px-6">
-    <Button
-      href="/"
-      onclick={goBack}
-      variant="ghost"
-      class="-ml-2 mb-3 h-11 gap-1.5 rounded-full px-2 font-normal text-muted-foreground"
-    >
-      <ArrowLeftIcon class="size-5 shrink-0" aria-hidden="true" />
-      Back to Briefed
-    </Button>
-    <h1 class="mb-5 text-xl font-semibold tracking-tight">{title}</h1>
-    <Markdown {text} breaks={false} class="doc-prose text-sm leading-relaxed text-foreground" />
-  </main>
-  <SiteFooter />
-</div>
+<main class="mx-auto w-full max-w-3xl px-4 pt-6 pb-16 sm:px-6">
+  <Button
+    href="/"
+    onclick={goBack}
+    variant="ghost"
+    class="-ml-2 mb-3 h-11 gap-1.5 rounded-full px-2 font-normal text-muted-foreground"
+  >
+    <ArrowLeftIcon class="size-5 shrink-0" aria-hidden="true" />
+    Back to Briefed
+  </Button>
+  <h1 class="mb-5 text-xl font-semibold tracking-tight">{title}</h1>
+  <Markdown {text} breaks={false} class="doc-prose text-sm leading-relaxed text-foreground" />
+</main>

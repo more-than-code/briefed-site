@@ -1,8 +1,7 @@
 <script lang="ts">
+  import { DocsNav } from '@more-than-code/product-kit-site';
   import { Button } from '@more-than-code/product-kit-web/button';
-  import SiteFooter from '$lib/components/SiteFooter.svelte';
   import SiteHead from '$lib/components/SiteHead.svelte';
-  import SiteHeader from '$lib/components/SiteHeader.svelte';
   import { APP_ORIGIN, LLMS_PROMPT, MCP_URL, REGISTER_URL } from '$lib/site';
 
   /**
@@ -11,11 +10,11 @@
    * scripts/check-site.mjs keeps them equal. The full list of tools is in the
    * app, behind sign-in, and is linked, never copied here.
    */
-  const contents = [
-    { href: '#start', label: 'Start using Briefed' },
-    { href: '#assistant', label: 'Set up your AI assistant' },
-    { href: '#mcp', label: 'Connect over MCP' },
-    { href: '#permissions', label: 'What a connected assistant can do' }
+  const sections = [
+    { id: 'start', label: 'Start using Briefed' },
+    { id: 'assistant', label: 'Set up your AI assistant' },
+    { id: 'mcp', label: 'Connect over MCP' },
+    { id: 'permissions', label: 'What a connected assistant can do' }
   ];
   const can = [
     'Read your saved job postings, career profile and Library.',
@@ -37,20 +36,12 @@
   path="/docs"
 />
 
-<div class="relative min-h-dvh bg-background text-foreground">
-  <SiteHeader />
-  <main class="mx-auto w-full max-w-3xl px-4 pt-10 pb-16 sm:px-6">
+<main class="mx-auto w-full max-w-5xl px-4 pb-16 sm:px-6">
+  <DocsNav {sections}>
     <h1 class="text-3xl font-semibold tracking-tight">Set up Briefed</h1>
     <p class="mt-3 text-muted-foreground">
       Briefed runs in your browser, so there is nothing to install. You can also use it from an AI assistant you already have.
     </p>
-    <nav aria-label="On this page" class="mt-6 rounded-card border border-border px-4 py-2">
-      <ul>
-        {#each contents as item (item.href)}
-          <li><a href={item.href} class="inline-flex min-h-11 items-center underline underline-offset-2">{item.label}</a></li>
-        {/each}
-      </ul>
-    </nav>
 
     <section id="start" aria-labelledby="start-title" class="doc-section">
       <h2 id="start-title">Start using Briefed</h2>
@@ -108,14 +99,12 @@
         >See every permission (sign in needed)<span class="sr-only"> (opens in a new tab)</span></Button
       >
     </section>
-  </main>
-  <SiteFooter />
-</div>
+  </DocsNav>
+</main>
 
 <style>
   .doc-section {
     margin-top: 2.5rem;
-    scroll-margin-top: 5rem;
   }
   h2 {
     font-size: 1.25rem;
