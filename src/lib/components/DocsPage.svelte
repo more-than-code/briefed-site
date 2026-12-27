@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { DocsNav } from '@more-than-code/product-kit-site';
   import { Button } from '@more-than-code/product-kit-web/button';
   import SiteHead from '$lib/components/SiteHead.svelte';
   import { APP_ORIGIN, LLMS_PROMPT, MCP_URL, REGISTER_URL } from '$lib/site';
@@ -9,11 +10,11 @@
    * scripts/check-site.mjs keeps them equal. The full list of tools is in the
    * app, behind sign-in, and is linked, never copied here.
    */
-  const contents = [
-    { href: '#start', label: 'Start using Briefed' },
-    { href: '#assistant', label: 'Set up your AI assistant' },
-    { href: '#mcp', label: 'Connect over MCP' },
-    { href: '#permissions', label: 'What a connected assistant can do' }
+  const sections = [
+    { id: 'start', label: 'Start using Briefed' },
+    { id: 'assistant', label: 'Set up your AI assistant' },
+    { id: 'mcp', label: 'Connect over MCP' },
+    { id: 'permissions', label: 'What a connected assistant can do' }
   ];
   const can = [
     'Read your saved job postings, career profile and Library.',
@@ -35,75 +36,70 @@
   path="/docs"
 />
 
-<main class="mx-auto w-full max-w-3xl px-4 pt-10 pb-16 sm:px-6">
-  <h1 class="text-3xl font-semibold tracking-tight">Set up Briefed</h1>
-  <p class="mt-3 text-muted-foreground">
-    Briefed runs in your browser, so there is nothing to install. You can also use it from an AI assistant you already have.
-  </p>
-  <nav aria-label="On this page" class="mt-6 rounded-card border border-border px-4 py-2">
-    <ul>
-      {#each contents as item (item.href)}
-        <li><a href={item.href} class="inline-flex min-h-11 items-center underline underline-offset-2">{item.label}</a></li>
-      {/each}
-    </ul>
-  </nav>
-
-  <section id="start" aria-labelledby="start-title" class="doc-section">
-    <h2 id="start-title">Start using Briefed</h2>
-    <ol>
-      <li>Create an account with your email or Google.</li>
-      <li>In the chat, paste a CV or ask Briefed to set up your career profile. Every CV is written from this profile.</li>
-      <li>Paste a job ad, check what Briefed read from it, and save it.</li>
-      <li>Ask for a CV for that job.</li>
-    </ol>
-    <Button href={REGISTER_URL} class="mt-4 min-h-11">Create a free account</Button>
-  </section>
-
-  <section id="assistant" aria-labelledby="assistant-title" class="doc-section">
-    <h2 id="assistant-title">Set up your AI assistant</h2>
-    <p>If your assistant can open web pages, paste this into it and it will guide you:</p>
-    <code data-llms-prompt class="block-code">{LLMS_PROMPT}</code>
-    <p>To add Briefed yourself, use the connection details below.</p>
-  </section>
-
-  <section id="mcp" aria-labelledby="mcp-title" class="doc-section">
-    <h2 id="mcp-title">Connect over MCP</h2>
-    <p>
-      MCP (Model Context Protocol) is an open standard for connecting an AI assistant to an app. In an assistant that
-      supports it, add a custom connector, which some apps call an MCP server:
+<main class="mx-auto w-full max-w-5xl px-4 pb-16 sm:px-6">
+  <DocsNav {sections}>
+    <h1 class="text-3xl font-semibold tracking-tight">Set up Briefed</h1>
+    <p class="mt-3 text-muted-foreground">
+      Briefed runs in your browser, so there is nothing to install. You can also use it from an AI assistant you already have.
     </p>
-    <dl>
-      <dt>Server URL</dt>
-      <dd><code data-mcp-url class="inline-code">{MCP_URL}</code></dd>
-      <dt>Transport</dt>
-      <dd>Streamable HTTP</dd>
-      <dt>Sign-in</dt>
-      <dd>OAuth, with your Briefed account. Briefed then asks you to tick what the assistant may do.</dd>
-    </dl>
-  </section>
 
-  <section id="permissions" aria-labelledby="permissions-title" class="doc-section">
-    <h2 id="permissions-title">What a connected assistant can do</h2>
-    <h3>With the permissions you tick, it can</h3>
-    <ul>
-      {#each can as item (item)}<li>{item}</li>{/each}
-    </ul>
-    <h3>It cannot</h3>
-    <ul>
-      {#each cannot as item (item)}<li>{item}</li>{/each}
-    </ul>
-    <p>
-      By default, an assistant's edits and deletes wait until you approve them in Briefed. New records save at once,
-      unless you turn on approval for them too.
-    </p>
-    <p>
-      You can see what each assistant did, and disconnect it, in Settings, Connected apps. The full list of permissions
-      and tools is in Briefed, after you sign in.
-    </p>
-    <Button href="{APP_ORIGIN}/settings/mcp" variant="outline" class="mt-4 min-h-11" target="_blank" rel="noopener"
-      >See every permission (sign in needed)<span class="sr-only"> (opens in a new tab)</span></Button
-    >
-  </section>
+    <section id="start" aria-labelledby="start-title" class="doc-section">
+      <h2 id="start-title">Start using Briefed</h2>
+      <ol>
+        <li>Create an account with your email or Google.</li>
+        <li>In the chat, paste a CV or ask Briefed to set up your career profile. Every CV is written from this profile.</li>
+        <li>Paste a job ad, check what Briefed read from it, and save it.</li>
+        <li>Ask for a CV for that job.</li>
+      </ol>
+      <Button href={REGISTER_URL} class="mt-4 min-h-11">Create a free account</Button>
+    </section>
+
+    <section id="assistant" aria-labelledby="assistant-title" class="doc-section">
+      <h2 id="assistant-title">Set up your AI assistant</h2>
+      <p>If your assistant can open web pages, paste this into it and it will guide you:</p>
+      <code data-llms-prompt class="block-code">{LLMS_PROMPT}</code>
+      <p>To add Briefed yourself, use the connection details below.</p>
+    </section>
+
+    <section id="mcp" aria-labelledby="mcp-title" class="doc-section">
+      <h2 id="mcp-title">Connect over MCP</h2>
+      <p>
+        MCP (Model Context Protocol) is an open standard for connecting an AI assistant to an app. In an assistant that
+        supports it, add a custom connector, which some apps call an MCP server:
+      </p>
+      <dl>
+        <dt>Server URL</dt>
+        <dd><code data-mcp-url class="inline-code">{MCP_URL}</code></dd>
+        <dt>Transport</dt>
+        <dd>Streamable HTTP</dd>
+        <dt>Sign-in</dt>
+        <dd>OAuth, with your Briefed account. Briefed then asks you to tick what the assistant may do.</dd>
+      </dl>
+    </section>
+
+    <section id="permissions" aria-labelledby="permissions-title" class="doc-section">
+      <h2 id="permissions-title">What a connected assistant can do</h2>
+      <h3>With the permissions you tick, it can</h3>
+      <ul>
+        {#each can as item (item)}<li>{item}</li>{/each}
+      </ul>
+      <h3>It cannot</h3>
+      <ul>
+        {#each cannot as item (item)}<li>{item}</li>{/each}
+      </ul>
+      <p>
+        By default, an assistant's edits and deletes wait until you approve them in Briefed. New records save at once,
+        unless you turn on approval for them too.
+      </p>
+      <p>
+        You can see what each assistant did, and disconnect it, in Settings, Connected apps. The full list of permissions
+        and tools is in Briefed, after you sign in.
+      </p>
+      <Button href="{APP_ORIGIN}/settings/mcp" variant="outline" class="mt-4 min-h-11" target="_blank" rel="noopener"
+        >See every permission (sign in needed)<span class="sr-only"> (opens in a new tab)</span></Button
+      >
+    </section>
+  </DocsNav>
 </main>
 
 <style>

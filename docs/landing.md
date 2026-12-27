@@ -37,7 +37,9 @@ is now in `how-it-works`), and `assistants` held the MCP address, transport and 
 ## Docs page
 
 `/docs` (`DocsPage.svelte`) takes the setup details the landing page leaves out: starting, the prompt
-for an assistant, connecting over MCP, and what a connected assistant can and cannot do. The full list
+for an assistant, connecting over MCP, and what a connected assistant can and cannot do. Its list
+of sections is Product Kit's `DocsNav`: a bar on the left from 1024 px, "On this page" under the header below
+that. A new section goes in `sections` too. Chrome and Edge mark the section being read; other browsers don't. The full list
 of permissions and tools stays in the app (`/settings/mcp`), which needs a sign-in, so its link says
 so. There is no detailed architecture diagram: Briefed has nothing to install, and the landing page's
 simple one covers what a visitor meets.

@@ -23,11 +23,13 @@ body {
 }
 
 /* In-page links stop a little below the top edge, and on phones below the header, which stays at the
-   top there. On body, because body scrolls, not the window (app.css). */
+   top there. Body is what scrolls (app.css); Product Kit asks for html too. */
+html,
 body {
   scroll-padding-top: 1rem;
 }
 @media (max-width: 640px) {
+  html,
   body {
     scroll-padding-top: 72px;
   }
