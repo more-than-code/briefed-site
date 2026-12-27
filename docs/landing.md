@@ -6,13 +6,16 @@ Button and label wording follows `ux-copy`; `persuasion-audit` checked the draft
 answers: project file `briefed-site/landing-spec.md` (2026-12-21: build on the recommended answers).
 Every claim on the page and in `static/llms.txt` has a row in [claims.md](claims.md).
 
-`scripts/check-site.mjs` runs after every build (`pnpm build`) and fails it when the built pages
-drift from the tables below.
+The header, footer, head tags, video player and Updated date are Product Kit's `site` package (its README,
+"Landing page frame"); this repo holds only their look (`src/site.css`) and words. After every build
+(`pnpm build`), the kit's `site-check` compares the built pages with `frame` in `site-check.config.mjs`,
+and `scripts/check-site.mjs` fails when the tables below and `frame` differ. A change to a table changes
+`frame` too.
 
 ## Section ranking table
 
 Page order. A change to the page's sections changes this table in the same PR, with Joe's OK for a
-new rank. The order check reads the rows between the markers.
+new rank, and `frame.sections`. The check reads the rows between the markers.
 
 <!-- sections:start -->
 | Section id | Question it answers | Rank | Weight |
@@ -46,11 +49,13 @@ video (Joe approved the first cut on 2026-12-23, DD ak5m). It is part of the her
 
 - Files, in `static/marketing/`: `pitch-3.mp4` (1920x1080, H.264 and AAC, 6.9 MB; Cloudflare Pages
   takes files up to 25 MB), `pitch-poster-2.webp` (the still picture) and `pitch-3.en.vtt` (captions).
-- It has sound, so it never plays by itself. Safari draws a play button over the still picture, so
-  the picture has none; Chrome draws only its bottom bar, so a line above says it is a video.
+- It has sound, so it plays only when the visitor asks. The whole still picture is the kit's button: it opens
+  `/marketing/player`, a page with only the video, in a frame, and nothing of the film loads before that.
+  `static/_headers` lets this site frame that page, and `site-check` fails when it doesn't. The play sign sits
+  in the picture's empty lower part.
 - Second cut (2026-12-23, DD 5pnv): the first scene is already drawn when playback starts, instead of blank
   paper. Everything else, the sound included, is the cut Joe approved. The still is the "Your brief" scene
-  without its title, which nearly repeated the headline, and with its lower part empty for the player's bar.
+  without its title, which nearly repeated the headline, and with its lower part empty for the play sign.
 - Third cut (2026-12-23, DD ycn6): one minute at most, as Joe asked. Five silent seconds of the night scene are
   gone; every spoken line stays. The film opens on the still picture and turns that page, so pressing play
   doesn't jump. A new still means a new first frame. It carries the new logo.
@@ -77,14 +82,13 @@ video (Joe approved the first cut on 2026-12-23, DD ak5m). It is part of the her
 <!-- header:end -->
 
 The brand is `static/brand/lockup-light.svg` in light and `lockup-dark.svg` in dark: the mark with the
-name drawn in outlined Inter, the same as in the app. HEADER.md asks for the name as text, so the name
-is also there as hidden text. The masters and how the files are made are in bfd-backend,
+name drawn in outlined Inter, the same as in the app. The link's label says the name to a screen reader. The masters and how the files are made are in bfd-backend,
 `web/docs/brand/logo/README.md`.
 
 ## Other exceptions to the skill
 
-- **Phone menu:** a line of script closes it when a link in it is tapped, so it doesn't cover the section
-  it opens. Without script it works and stays open.
+- **Phone menu:** script closes it when a link in it is tapped, so it doesn't cover the section
+  it opens. Without script it works, and a tap outside closes it.
 - **Client JavaScript:** the job-ad box and its starters need a small script to open Create account
   with the text in the address fragment (DD mfz3); the theme reader in `app.html` stays too (Joe,
   2026-12-21). Everything else on the page works without script, including the header menu and the FAQ
@@ -104,7 +108,7 @@ script, numbers in the PR). Status colours are the app's `success`, `warning`, `
 
 ## Link previews and llms.txt
 
-- `SiteHead.svelte` sets title, description, canonical, Open Graph and the X large card on every
+- `SiteHead.svelte` (the kit's, with what every page shares) sets title, description, canonical, Open Graph and the X large card on every
   page. The image is `static/marketing/og-image.png` (1200x630), rendered from `og-image.svg` with
   `NODE_PATH=$(npm root -g) node scripts/render-og.mjs`.
 - `static/llms.txt` mirrors the pages' claims. The Docs page's MCP URL and prompt come from
@@ -114,8 +118,8 @@ script, numbers in the PR). Status colours are the app's `success`, `warning`, `
 ## Dates
 
 The footer's "Updated" date is the last commit that changed `src/` or `static/` (UTC), read from git
-at build time (`vite.config.ts`). CI checks out full history; a shallow clone falls back to HEAD's
-commit day, never the build clock.
+at build time (`siteUpdated` in `vite.config.ts`). Cloudflare Pages clones one commit, so the build fetches the
+rest of the history from GitHub, and fails when it can't: never the build clock.
 
 ## Icons
 

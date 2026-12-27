@@ -83,6 +83,7 @@ Other `<name>.briefed.cv` addresses are [public CV pages](#public-cv-pages).
 | `/_app/*`, `/brand/*`, `/marketing/*`, `/robots.txt`, `/sitemap.xml` | the file; `/_app/immutable/*` cached for a year |
 | a missing file under `/_app/`, `/brand/` or `/marketing/` | 404 with `static/404.html`, `Cache-Control: no-store`, see [Missing files](#missing-files) |
 | `/privacy/`, `/terms.html`, `/index.html` | 308 to this site's page |
+| `/marketing/player` | the video's page (`build/marketing/player.html`); `_headers` lets this site, and no other, show it in a frame |
 | anything else (`/login`, `/s/...`, `/job-postings/shared/...`, `/api/...`, `/mcp`, `/oauth/...`, mail links) | 308 to the same path and query on `https://app.briefed.cv` |
 
 The redirect is a Pages Function (`functions/[[path]].ts`, logic in `functions/redirect.ts`), not

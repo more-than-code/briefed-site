@@ -62,4 +62,4 @@ export const SITE_SOURCE_URL = 'https://github.com/more-than-code/briefed-site';
 export const SUPPORT_EMAIL = 'support@briefed.cv';
 
 /** The link-preview card: one 1200x630 image for every page (static/marketing/og-image.svg is its source). */
-export const OG_IMAGE_URL = `${SITE_ORIGIN}/marketing/og-image.png`;
+export const OG_IMAGE_PATH = '/marketing/og-image.png';
