@@ -79,6 +79,7 @@ video (Joe approved the first cut on 2026-12-23, DD ak5m). It is part of the her
 | Open-source part (GitHub label) | none |
 | Main product repo | private (more-than-code/bfd-backend) |
 | Page links, in order | How it works, Docs |
+| Page link icons | the kit's `steps` and `docs`, from 800 px wide and in the phone menu |
 | Sign in | `https://app.briefed.cv/login` |
 | Exceptions to HEADER.md | No GitHub entry: Briefed's product repo is private (Joe, 2026-12-21). This site's public repo is in the footer as "Site source". |
 <!-- header:end -->
