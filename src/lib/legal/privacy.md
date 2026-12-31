@@ -145,9 +145,10 @@ Briefed's use and transfer of information received from Google APIs adheres to t
 
 ## Who processes your data
 
-- **Amazon Web Services** hosts our server, with the web app, the API and the database where your account and content are kept, and the database's backups. Both are in Sydney, Australia.
+- **Amazon Web Services** hosts our server, with the web app, the API and the database where your account and content are kept, and the database's backups. All of it is in Sydney, Australia.
 - **Cloudflare** runs the briefed.cv domain and the network in front of it, so every request to Briefed passes through it with your IP address. It stores the files you upload. We ask it to keep them in Oceania, but it doesn't guarantee that. It also hosts the public pages (the landing page, the Docs page, this policy and the terms), counts visits to them (see Usage statistics on our public pages), and forwards email sent to support@briefed.cv.
-- **Supabase** hosted the database and the uploaded files before we moved them. It still holds the copy from the day of the move, which nothing in Briefed uses any more. We delete that copy within 30 days of the move.
+- **Supabase** hosted the database and the uploaded files until we moved them on 31 December 2026. It still holds the copy from that day, which nothing in Briefed uses any more. We delete it by 30 January 2027.
+- **Vercel** ran the app until the same day. It may still hold request records and page statistics from before the move, for as long as its own rules keep them. It gets nothing new from Briefed.
 - **Google** provides Google sign-in, if you choose it, and Gmail, if you connect it.
 - **Resend** sends account emails, such as email verification.
 - **Anthropic** runs the Claude models that generate assistant replies, as described above.
