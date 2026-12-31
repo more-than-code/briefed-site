@@ -2,7 +2,7 @@
 
 This repo is Briefed's public site. Cloudflare Pages builds it from `main` and serves it at the
 apex `briefed.cv` (and `www.briefed.cv`, which redirects to the apex). The app is on
-`app.briefed.cv` (Go, Vercel project `bfd-backend-go`); MCP and OAuth are on `mcp.briefed.cv`.
+`app.briefed.cv` (Go, a container on a server of our own); MCP and OAuth are on `mcp.briefed.cv`.
 Background: bfd-backend phase 7 spec, sections 2 and 7 (DD ev6j).
 
 ## Pages project settings
@@ -142,8 +142,9 @@ curl -sI http://<name>.briefed.cv/ | head -1                                    
 ```
 
 The visitor's address must not reach the app. The Worker sets `x-real-ip`, which Cloudflare also uses for `cf-connecting-ip` on requests
-inside one zone, so **`api` has to stay proxied in this zone**. To check, open a page nobody opened in the last minute and look at that
-request in the app's Vercel log: your own address must not be in it.
+inside one zone, so **`api` has to stay proxied in this zone**. The app's log never holds an address, so it can't show whether this works.
+To check, let the server's reverse proxy log the `X-Real-Ip`, `X-Forwarded-For` and `CF-Connecting-IP` headers for a minute, for the `api`
+address only, open a page nobody opened in the last minute, and look at that request: your own address must not be in it. Then turn that logging off and delete what it wrote.
 
 To take the whole thing down, unset `CV_PAGES_DOMAIN` on the app and redeploy it (every page answers 404 about a minute after that). To undo the address,
 delete the `*` record and the six routes.
