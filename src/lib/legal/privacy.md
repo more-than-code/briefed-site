@@ -159,7 +159,7 @@ Each provider processes data only to provide its service to Briefed. Your data m
 
 ## How long we keep it
 
-We keep your data for as long as your account exists. When you delete content, it is removed from Briefed. To delete your account and everything in it, email us from the address on the account and we will do so within 30 days. Deleted data can remain in database backups, server logs and Supabase's old copy for up to 30 more days before it is overwritten or deleted. A report you sent about Briefed stays in Defect Drainer with its pictures, without your name or email unless a picture shows them.
+We keep your data for as long as your account exists. When you delete content, it is removed from Briefed. To delete your account and everything in it, email us from the address on the account and we will do so within 30 days. Deleted data can remain in database backups and Supabase's old copy for up to 30 more days before it is overwritten or deleted. Our servers also keep technical logs to find and fix faults, and these have no limit in days. Most are limited by size: when the space is full, the oldest entries are deleted. Each time we install a new version, we also keep up to 50 log lines from that moment, with no end date. A log entry can contain something you entered, for example when saving it fails. A report you sent about Briefed stays in Defect Drainer with its pictures, without your name or email unless a picture shows them.
 
 We delete our own copy of a picture 90 days after you add it to a report, or after a day if you never send it.
 
